@@ -1,0 +1,452 @@
+[
+  {
+    "id": "01",
+    "path": "/docs",
+    "file": "01-Orca是什么.md",
+    "group": "入门"
+  },
+  {
+    "id": "02",
+    "path": "/docs/install",
+    "file": "02-安装.md",
+    "group": "入门"
+  },
+  {
+    "id": "03",
+    "path": "/docs/first-session",
+    "file": "03-第一次同时运行三个智能体.md",
+    "group": "入门"
+  },
+  {
+    "id": "04",
+    "path": "/docs/migrate-from-conductor",
+    "file": "04-从Conductor迁移.md",
+    "group": "入门"
+  },
+  {
+    "id": "05",
+    "path": "/docs/model/worktrees",
+    "file": "05-工作树.md",
+    "group": "Orca 核心概念"
+  },
+  {
+    "id": "06",
+    "path": "/docs/model/multi-repo-projects",
+    "file": "06-多仓库项目与任务文件夹.md",
+    "group": "Orca 核心概念"
+  },
+  {
+    "id": "07",
+    "path": "/docs/model/orca-yaml",
+    "file": "07-orca.yaml与.worktreeinclude.md",
+    "group": "Orca 核心概念"
+  },
+  {
+    "id": "08",
+    "path": "/docs/model/secrets-and-environment",
+    "file": "08-环境变量与密钥.md",
+    "group": "Orca 核心概念"
+  },
+  {
+    "id": "09",
+    "path": "/docs/model/tabs-panes-splits",
+    "file": "09-标签页、窗格与分屏布局.md",
+    "group": "Orca 核心概念"
+  },
+  {
+    "id": "10",
+    "path": "/docs/model/agents-sessions",
+    "file": "10-智能体与会话.md",
+    "group": "Orca 核心概念"
+  },
+  {
+    "id": "11",
+    "path": "/docs/model/session-restore",
+    "file": "11-会话恢复.md",
+    "group": "Orca 核心概念"
+  },
+  {
+    "id": "12",
+    "path": "/docs/model/quick-open",
+    "file": "12-快速打开与跳转面板.md",
+    "group": "Orca 核心概念"
+  },
+  {
+    "id": "13",
+    "path": "/docs/agents/supported",
+    "file": "13-支持的智能体.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "14",
+    "path": "/docs/agents/claude-code",
+    "file": "14-在Orca中使用ClaudeCode.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "15",
+    "path": "/docs/agents/glm-agent",
+    "file": "15-如何在Orca中使用GLM-5.2.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "16",
+    "path": "/docs/agents/codex",
+    "file": "16-在Orca中使用Codex.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "17",
+    "path": "/docs/agents/cursor-cli",
+    "file": "17-在Orca中使用CursorCLI.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "18",
+    "path": "/docs/agents/codex-hot-swap",
+    "file": "18-热切换Codex账号.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "19",
+    "path": "/docs/agents/antigravity",
+    "file": "19-设置AntigravityCLI.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "20",
+    "path": "/docs/agents/antigravity-accounts",
+    "file": "20-Antigravity账号.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "21",
+    "path": "/docs/agents/hermes",
+    "file": "21-设置HermesAgent.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "22",
+    "path": "/docs/agents/native-chat",
+    "file": "22-聊天界面（原生聊天）.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "23",
+    "path": "/docs/agents/mcp-servers",
+    "file": "23-MCP服务器.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "24",
+    "path": "/docs/agents/session-history",
+    "file": "24-智能体会话历史.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "25",
+    "path": "/docs/agents/hibernation",
+    "file": "25-智能体休眠.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "26",
+    "path": "/docs/agents/usage-tracking",
+    "file": "26-用量与速率限制跟踪.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "27",
+    "path": "/docs/agents/hooks-memory",
+    "file": "27-智能体钩子与记忆.md",
+    "group": "使用智能体"
+  },
+  {
+    "id": "28",
+    "path": "/docs/review/diff-viewer",
+    "file": "28-差异查看器.md",
+    "group": "代码评审与交付"
+  },
+  {
+    "id": "29",
+    "path": "/docs/review/annotate-ai-diff",
+    "file": "29-标注AI生成的差异.md",
+    "group": "代码评审与交付"
+  },
+  {
+    "id": "30",
+    "path": "/docs/review/attribution",
+    "file": "30-代码来源归属.md",
+    "group": "代码评审与交付"
+  },
+  {
+    "id": "31",
+    "path": "/docs/review/commit-push",
+    "file": "31-在Orca中提交和推送.md",
+    "group": "代码评审与交付"
+  },
+  {
+    "id": "32",
+    "path": "/docs/review/github",
+    "file": "32-托管平台上的代码审查、议题与Actions.md",
+    "group": "代码评审与交付"
+  },
+  {
+    "id": "33",
+    "path": "/docs/review/linear",
+    "file": "33-Linear事项抽屉.md",
+    "group": "代码评审与交付"
+  },
+  {
+    "id": "34",
+    "path": "/docs/review/jira",
+    "file": "34-Jira事项抽屉.md",
+    "group": "代码评审与交付"
+  },
+  {
+    "id": "35",
+    "path": "/docs/editing/monaco",
+    "file": "35-Monaco编辑器与自动保存.md",
+    "group": "编辑与预览"
+  },
+  {
+    "id": "36",
+    "path": "/docs/editing/markdown",
+    "file": "36-Markdown富文本编辑器.md",
+    "group": "编辑与预览"
+  },
+  {
+    "id": "37",
+    "path": "/docs/editing/viewers",
+    "file": "37-HTML、Mermaid、PDF与图片查看器.md",
+    "group": "编辑与预览"
+  },
+  {
+    "id": "38",
+    "path": "/docs/editing/file-explorer",
+    "file": "38-文件资源管理器与外部拖放.md",
+    "group": "编辑与预览"
+  },
+  {
+    "id": "39",
+    "path": "/docs/browser/overview",
+    "file": "39-工作树专属浏览器.md",
+    "group": "浏览器与设计模式"
+  },
+  {
+    "id": "40",
+    "path": "/docs/browser/design-mode",
+    "file": "40-设计模式.md",
+    "group": "浏览器与设计模式"
+  },
+  {
+    "id": "41",
+    "path": "/docs/browser/profiles",
+    "file": "41-浏览器配置.md",
+    "group": "浏览器与设计模式"
+  },
+  {
+    "id": "42",
+    "path": "/docs/plugins/overview",
+    "file": "42-安装和管理插件.md",
+    "group": "插件"
+  },
+  {
+    "id": "43",
+    "path": "/docs/plugins/catalogs",
+    "file": "43-添加自定义插件目录.md",
+    "group": "插件"
+  },
+  {
+    "id": "44",
+    "path": "/docs/plugins/publish",
+    "file": "44-构建插件和插件目录.md",
+    "group": "插件"
+  },
+  {
+    "id": "45",
+    "path": "/docs/bots",
+    "file": "45-机器人快速入门.md",
+    "group": "机器人"
+  },
+  {
+    "id": "46",
+    "path": "/docs/bots/use-cases",
+    "file": "46-机器人的使用场景.md",
+    "group": "机器人"
+  },
+  {
+    "id": "47",
+    "path": "/docs/bots/connectors",
+    "file": "47-机器人的连接器.md",
+    "group": "机器人"
+  },
+  {
+    "id": "48",
+    "path": "/docs/bots/import",
+    "file": "48-导入机器人.md",
+    "group": "机器人"
+  },
+  {
+    "id": "49",
+    "path": "/docs/bots/security",
+    "file": "49-机器人的安全性.md",
+    "group": "机器人"
+  },
+  {
+    "id": "50",
+    "path": "/docs/terminal",
+    "file": "50-终端.md",
+    "group": "终端"
+  },
+  {
+    "id": "51",
+    "path": "/docs/ways-to-run",
+    "file": "51-Orca的运行方式.md",
+    "group": "远程运行与 SSH"
+  },
+  {
+    "id": "52",
+    "path": "/docs/ssh",
+    "file": "52-SSH工作树.md",
+    "group": "远程运行与 SSH"
+  },
+  {
+    "id": "53",
+    "path": "/docs/remote-servers",
+    "file": "53-远程Orca服务器.md",
+    "group": "远程运行与 SSH"
+  },
+  {
+    "id": "54",
+    "path": "/docs/wsl-hosts",
+    "file": "54-WSL主机.md",
+    "group": "远程运行与 SSH"
+  },
+  {
+    "id": "55",
+    "path": "/docs/cli/overview",
+    "file": "55-OrcaCLI概览.md",
+    "group": "命令行与自动化"
+  },
+  {
+    "id": "56",
+    "path": "/docs/cli/reference",
+    "file": "56-OrcaCLI命令参考.md",
+    "group": "命令行与自动化"
+  },
+  {
+    "id": "57",
+    "path": "/docs/cli/orchestration",
+    "file": "57-多智能体编排.md",
+    "group": "命令行与自动化"
+  },
+  {
+    "id": "58",
+    "path": "/docs/cli/automations",
+    "file": "58-定时自动化.md",
+    "group": "命令行与自动化"
+  },
+  {
+    "id": "59",
+    "path": "/docs/cli/computer-use",
+    "file": "59-操作计算机.md",
+    "group": "命令行与自动化"
+  },
+  {
+    "id": "60",
+    "path": "/docs/cli/worktree-checkpoints",
+    "file": "60-工作树检查点.md",
+    "group": "命令行与自动化"
+  },
+  {
+    "id": "61",
+    "path": "/docs/cli/skills",
+    "file": "61-Orca技能注册表与MCP.md",
+    "group": "命令行与自动化"
+  },
+  {
+    "id": "62",
+    "path": "/docs/mobile",
+    "file": "62-移动端配套应用.md",
+    "group": "移动端"
+  },
+  {
+    "id": "63",
+    "path": "/docs/android-apk",
+    "file": "63-在Android上安装OrcaMobile.md",
+    "group": "移动端"
+  },
+  {
+    "id": "64",
+    "path": "/docs/notifications",
+    "file": "64-通知与收件箱.md",
+    "group": "通知与收件箱"
+  },
+  {
+    "id": "65",
+    "path": "/docs/activity",
+    "file": "65-智能体动态.md",
+    "group": "通知与收件箱"
+  },
+  {
+    "id": "66",
+    "path": "/docs/recipes/parallel-agents",
+    "file": "66-让三个智能体同时尝试同一任务.md",
+    "group": "实操教程"
+  },
+  {
+    "id": "67",
+    "path": "/docs/recipes/review-ai-diff",
+    "file": "67-逐行评审AI差异.md",
+    "group": "实操教程"
+  },
+  {
+    "id": "68",
+    "path": "/docs/recipes/jump-worktrees",
+    "file": "68-在10个工作树之间切换.md",
+    "group": "实操教程"
+  },
+  {
+    "id": "69",
+    "path": "/docs/recipes/design-mode-fix",
+    "file": "69-使用设计模式修复界面缺陷.md",
+    "group": "实操教程"
+  },
+  {
+    "id": "70",
+    "path": "/docs/recipes/remote-worktrees",
+    "file": "70-通过SSH在远程机器上工作.md",
+    "group": "实操教程"
+  },
+  {
+    "id": "71",
+    "path": "/docs/settings",
+    "file": "71-设置参考.md",
+    "group": "设置参考"
+  },
+  {
+    "id": "72",
+    "path": "/docs/managed-configuration",
+    "file": "72-托管配置（MDM）.md",
+    "group": "设置参考"
+  },
+  {
+    "id": "73",
+    "path": "/docs/telemetry",
+    "file": "73-隐私与遥测.md",
+    "group": "隐私与遥测"
+  },
+  {
+    "id": "74",
+    "path": "/docs/troubleshooting",
+    "file": "74-故障排查与常见问题.md",
+    "group": "故障排查与常见问题"
+  },
+  {
+    "id": "75",
+    "path": "/docs/github-errors",
+    "file": "75-排查GitHub错误.md",
+    "group": "故障排查与常见问题"
+  }
+]
