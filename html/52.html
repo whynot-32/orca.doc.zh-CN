@@ -36,6 +36,7 @@
 <li>同步文件事件，让编辑器、差异视图和浏览器保持接近本地的使用体验。</li>
 </ul>
 <p>首次连接时，Orca 会通过你自己的 SSH 连接在主机上安装由 Orca 管理的服务器。可以在设置的 <strong>Orca on your SSH hosts</strong>（SSH 主机上的 Orca）下查看这些服务器。代码和文件保留在原处，只有 Orca 的项目、标签页和终端列表会迁到主机上。</p>
+<p>由于 Orca 管理的服务器运行在 SSH 主机上，只要主机、客户端和智能体都支持结构化会话，就可以用<a href="22.html">结构化聊天界面</a>打开会话，智能体在 SSH 主机上运行。如果通过 SSH 直连且未使用 Orca 托管服务器，会话会使用基于终端的聊天界面或直接使用终端。所选智能体或启动方式不支持结构化会话时也是如此。</p>
 <h2 id="advanced-connection-options">高级连接选项</h2>
 <p>如果主机需要代理、跳板机，或要单独调整 SSH 多路复用设置，请打开 <strong>Settings → SSH</strong>，编辑目标并展开 <strong>Advanced Connection</strong>（高级连接）。Orca 默认启用 <strong>Reuse SSH connection for faster setup</strong>（复用 SSH 连接以加快设置）。该功能在 macOS 和 Linux 上使用 OpenSSH 连接复用，免去每条设置命令重新进行 SSH 握手的开销。仅当主机的 SSH 策略拒绝复用会话时才需关闭。</p>
 <p><strong>Reconnect on launch</strong>（启动时重新连接）默认开启，退出时仍连接的主机会在 Orca 启动时重新连接。对于只想按需连接的主机（如经常休眠或离线的机器），可以关闭此选项。这样，Orca 启动时会让该主机及通过它访问的所有 Orca 服务器保持断开，相关工作区会显示 <strong>Connect</strong>（连接），直到你主动连接。在此之前，该主机上的定时自动化任务会被跳过。</p>

@@ -85,7 +85,7 @@ orca computer drag --app &lt;app&gt; --from-element-index 3 --to-element-index 9
 <p>在 KDE Plasma 上，Orca 向 KWin 查询窗口位置，通过 <code>xdg-desktop-portal</code>（配合 <code>xdg-desktop-portal-kde</code>）获取桌面截图，再裁剪到窗口范围。门户会将截图保存到“图片”文件夹，Orca 读取后将其删除。首次截图时，桌面会询问是否允许应用截图。请答复后再次运行 <code>get-app-state</code>。如果在 <code>get-app-state</code> 等待超时后才答复，门户可能将这一次截图留在“图片”文件夹中。如果拒绝，后续截图都会失败，直到在桌面权限设置中重新允许。若 KDE 窗口被其他窗口遮挡，系统会返回截图错误，避免截到其他窗口。</p>
 <p>GNOME 不向应用提供窗口位置，因此会返回截图错误。在任何 Wayland 桌面上，如果窗口最小化、位于其他工作区、匹配到多个窗口，或尺寸与辅助功能报告的边界不一致，<code>get-app-state</code> 会返回辅助功能树并附带截图错误。</p>
 <h2 id="use-it-from-an-agent">从智能体中使用</h2>
-<p>随附的 <code>orca-computer-use</code> 技能提供了相同的命令接口及安全使用说明。将其安装到智能体的技能目录中。</p>
+<p>随附的 <code>orca-computer-use</code> 技能提供了相同的命令接口及安全使用说明。请使用 <a href="61.html#installable-orca-skills">Node.js 22.20 或更高版本</a> 将其安装到智能体的技能目录中。</p>
 <div class="sample"><pre><code>npx skills add https://github.com/stablyai/orca --skill orca-computer-use
 </code></pre></div>
 <p>关于智能体如何发现技能，参见<a href="61.html">技能注册表与 MCP</a>。</p>

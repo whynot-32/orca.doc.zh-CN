@@ -10,6 +10,7 @@
 <main id="top" class="document"><article><div class="crumb"><a href="../index.html#g55">命令行与自动化</a>　/　61  /  75</div><h1>Orca 技能注册表与 MCP</h1><p class="summary">使用 npx skills add 安装 Orca 智能体技能。轻量的混合式入口通过 orca skills get 加载与版本匹配的指南，Orca 更新这些入口时无需使用 npx。</p><p>Orca 提供可安装到智能体技能目录的<strong>技能</strong>。公开安装包采用<strong>混合式技能入口</strong>，用简短的 <code>SKILL.md</code> 文件告诉智能体何时使用 Orca，以及如何从当前运行的 CLI 加载完整指南。命令选项随可执行文件提供，与应用版本始终一致。</p>
 <h2 id="installable-orca-skills">可安装的 Orca 技能</h2>
 <p>用 <code>npx skills add</code> 指定 Orca 公开仓库和技能名称。默认的智能体设置通常安装 <code>orca-cli</code>、<code>orca-computer-use</code> 和 <code>orchestration</code>。</p>
+<p><code>npx skills add</code> 需要 <a href="https://github.com/vercel-labs/skills#quick-start">Node.js 22.20 或更高版本</a>。</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>

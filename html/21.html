@@ -55,7 +55,7 @@
 <li>内嵌可视化内容（<code>::orca-visual{file=...}</code>）也通过 Orca 的 Hermes 插件传递。每个聊天都有独立的临时文件夹（<code>ORCA_CHAT_SCRATCH_DIR</code>）和内嵌可视化提示词段落，无需向工作区写入 <code>.hermes.md</code>。请使用支持插件提示词段落的 Hermes 0.23.1 或更高版本，在 Orca 中为 Hermes 启用智能体状态钩子，并开启 <strong>Settings → Chat UI → Inline visuals</strong>。</li>
 </ul>
 <h2 id="remote-hosts">远程主机</h2>
-<p>请在运行工作区的机器（如<a href="53.html">远程 Orca 服务器</a>）上安装并登录 Hermes。SSH 工作区无法使用聊天界面。</p>
+<p>请在运行工作区的机器上安装并登录 Hermes，例如运行着 Orca 托管服务器的 <a href="52.html">SSH 主机</a>或<a href="53.html">远程 Orca 服务器</a>。如果通过 SSH 直连工作区，且主机上没有运行 Orca 托管服务器，就无法使用 Hermes 聊天。</p>
 <h2 id="known-limits">已知限制</h2>
 <ul>
 <li>Hermes 未通过 ACP 提供提问工具，因而无法在聊天界面提出选择题。</li>

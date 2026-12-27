@@ -21,10 +21,10 @@
 <ul>
 <li><code>agy</code> 在每台机器上只保留一份登录信息，因此在同一台机器上新开的所有 Antigravity 终端都会使用当前选中的账号。运行中的会话可能继续沿用先前的账号，但不能将两个新会话同时固定到两个不同账号。</li>
 <li>即使保存多个账号，也无法同时获得相互隔离的身份。Orca 也不会合并各账号的配额。</li>
-<li>Antigravity 用量表显示当前登录 <code>agy</code> 的账号用量（通过 <code>agy -p /usage</code> 获取）。要查看其他账号的配额，请先选择相应账号，再刷新用量。</li>
+<li><a href="26.html">Antigravity 用量表</a>显示当前登录 <code>agy</code> 的账号用量。要查看其他账号的配额，请先选择相应账号，再刷新用量。</li>
 </ul>
 <h2 id="antigravity-chats">Antigravity 聊天</h2>
-<p><a href="22.html">聊天界面</a>中的 Antigravity 使用独立的登录信息，与 <code>agy</code> 账号分开。已保存的 <code>agy</code> 账号不会决定聊天使用哪个账号。请在同一设置分区的 <strong>Antigravity</strong> 聊天行中登录。</p>
+<p>使用 Google 账号登录时，<a href="22.html">聊天界面</a>中的 Antigravity 与 CLI 共用同一个 <code>agy</code> 账号。切换到已保存的账号后，新建的聊天也会使用该账号。如果聊天配置了 Gemini API 密钥或 Google Agent Platform，则会使用相应的认证方式。</p>
 <h2 id="where-accounts-live">账号存放位置</h2>
 <ul>
 <li>账号归属于运行 <code>agy</code> 的机器。使用<a href="53.html">远程 Orca 服务器</a>时，请在该服务器上保存并选择账号。</li>

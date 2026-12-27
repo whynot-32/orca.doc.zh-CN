@@ -8,7 +8,7 @@ Orca CLI 是名为 `orca` 的命令行接口，可以从任意 shell 通过脚�
 
 CLI 随桌面应用提供，请在 [Settings → General → Orca CLI](71-设置参考.md) 下注册。Linux 上的命令名为 `orca-ide`，因为 GNOME Orca 屏幕阅读器已经占用了 `/usr/bin/orca`，参阅[安装 → Linux](02-安装.md#linux)。即使 shell 启动文件将较旧的全局安装加入路径，Orca 也会确保自身的 `orca` 命令在终端的 `PATH` 中优先，使脚本和智能体调用的 CLI 与正在运行的应用版本相匹配。
 
-智能体可以使用以下命令安装配套的 Orca CLI 技能。没有图形界面或设置界面时，可使用第二条命令。
+智能体可以使用以下命令安装配套的 Orca CLI 技能。其中，`npx` 命令需要 [Node.js 22.20 或更高版本](61-Orca技能注册表与MCP.md#installable-orca-skills)。没有图形界面或设置界面时，可使用第二条命令。
 
 ```bash
 npx skills add https://github.com/stablyai/orca --skill orca-cli

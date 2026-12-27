@@ -143,7 +143,7 @@
 <ul>
 <li>可按服务商保存账号，支持 Claude、Codex、OpenCode、Devin、Antigravity 和 GLM Coding Plan。未保存账号时，Orca 使用现有的登录信息。可在服务商的账号列表中搜索，并通过活跃徽标找到当前账号。在 Linux 上，若保存的凭据未能加密，这里会显示警告。</li>
 <li><strong>Claude</strong> 和 <strong>Codex</strong>。点击 <strong>Add Account</strong> 可登录一个独立隔离的账号。切换后对新会话生效。每个 Claude 账号都有自己的配置文件夹。如果默认浏览器已登录另一个 Claude 邮箱，添加账号时可选择 <strong>Copy sign-in link instead</strong> 来复制登录链接。参见<a href="18.html">热切换 Codex 账号</a>。</li>
-<li><strong>Antigravity</strong>。使用 <strong>Save current account</strong> 记住当前 <code>agy</code> 登录信息，再用 <strong>Select</strong> 将本机共享的 <code>agy</code> 登录信息切换回该账号。此功能仅支持切换，无法让多个账号并行运行。Antigravity 聊天使用独立的登录信息。Antigravity 所在行还会显示聊天运行时的安装状态，并允许你在该主机上安装或移除运行时。参见 <a href="20.html">Antigravity 账号</a>。</li>
+<li><strong>Antigravity</strong>。使用 <strong>Save current account</strong> 记住当前 <code>agy</code> 登录信息，再用 <strong>Select</strong> 将本机共享的 <code>agy</code> 登录信息切换回该账号。此功能仅支持切换，无法让多个账号并行运行。通过 Google 登录时，Antigravity 聊天和命令行使用同一个 <code>agy</code> 账号。Antigravity 所在行还会显示聊天运行时的安装状态，并允许你在该主机上安装或移除运行时。参见 <a href="20.html">Antigravity 账号</a>。</li>
 <li><strong>Automatic account switching</strong>（自动切换账号）。在 <strong>Accounts</strong> 下开启 <strong>Switch accounts automatically</strong> 并确认。当智能体达到已确认的用量上限时，Orca 会在该主机上选中下一个符合条件的已保存账号，并可通过它重新启动符合条件的 Codex 终端和执行者。参见<a href="26.html">用量跟踪</a>。</li>
 <li><strong>OpenCode Go session cookie</strong>。要显示 Go 的速率限制，需要提供 <code>opencode.ai</code> 完整的 Cookie 请求头，其中包含 <code>__Host-console_session</code>。仅提供 <code>auth</code> Cookie 不够。</li>
 </ul>
