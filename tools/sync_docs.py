@@ -17,7 +17,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote
 
-from . import upstream
+from . import release_notes, upstream
 from .check_docs import MD, require, verify
 from .render_docs import render
 from .upstream import asset_path, cache_key, dump, sha, write
@@ -126,6 +126,8 @@ def prepare(pages, assets, head):
         return
     work = CACHE / "drafts" / sha((head + dump(new)).encode())[:16]
     catalog = make_catalog(load(ROOT / PAGES), new["pages"])
+    fields = release_notes.template(diff, old["pages"], new["pages"])
+    release_notes.init_draft(work, fields)
     if not (work / "catalog.json").exists():
         write(work / "catalog.json", dump(catalog))
     for item, source in zip(catalog, pages, strict=True):
@@ -280,7 +282,10 @@ def build(apply=False):
             require(sha(data) == expected, f"媒体校验失败 {url}")
             (stage / rel).parent.mkdir(parents=True, exist_ok=True)
             (stage / rel).write_bytes(data)
+        fields = release_notes.template(diff, before["pages"], new["pages"])
+        notes = release_notes.read_notes(work / "notes.json", fields)
         navigation(stage, catalog, day)
+        title, body = release_notes.describe(stage, catalog, diff, notes, day)
         write(stage / STATE, dump(new))
         write(stage / PAGES, dump(catalog))
         render(stage, catalog, day)
@@ -293,14 +298,19 @@ def build(apply=False):
             live = ROOT / rel
             if not live.exists() or file.read_bytes() != live.read_bytes():
                 changed.append(rel)
+        require(Path("README.md") in changed, "README 缺少本次更新，请写明与上一批次的区别。")
         print("校验通过。待更新文件：", len(changed))
+        print("PR 标题：", title)
+        print(body)
         if apply:
             require(clean_head() == head, "构建期间本地有改动，停止发布。")
             for rel in changed:
                 (ROOT / rel).parent.mkdir(exist_ok=True, parents=True)
                 (ROOT / rel).write_bytes((stage / rel).read_bytes())
             write(CACHE / "publish-files.txt", "".join(p.as_posix() + "\n" for p in changed))
-            print("已更新工作区。请审阅差异后仅提交发布清单内的文件。")
+            write(CACHE / "pr-title.txt", title + "\n")
+            write(CACHE / "pr-body.md", body)
+            print("已更新工作区。请按 SYNC.md 审阅变更，创建发布分支和 PR，合并后核对 main。")
 
 
 if __name__ == "__main__":
