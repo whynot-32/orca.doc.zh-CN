@@ -108,7 +108,7 @@ orca automations edit &lt;automationId&gt; --enabled --json
 <div class="sample"><pre><code class="language-bash">orca automations run &lt;automationId&gt; --json
 orca automations runs --id &lt;automationId&gt; --json
 </code></pre></div>
-<p>如果在打开工作区或重新连接目标前就失败，请在 Orca 中打开该运行记录，点击 <strong>Rerun</strong>（重新运行）。重试会保留原计划时间、时区和事件并告知智能体，因此日报中的“昨天”仍指失败任务原定日期的前一天。若提示词为 <code>/goal clear</code> 这样的斜杠命令，系统会原样发送，不附加说明。<strong>Run now</strong> 和 <code>orca automations run</code> 始终按当前时间发起一次新运行。</p>
+<p>如果在打开工作区或重新连接目标前就失败，请在 Orca 中打开该运行记录，点击 <strong>Rerun</strong>（重新运行）。重试会保留原计划时间、时区和事件并告知智能体，因此日报中的“昨天”仍指失败任务原定日期的前一天。若提示词为 <code>/goal clear</code> 这样的斜杠命令，且本次运行没有关联事件，系统会原样发送命令，不附加说明。若本次运行关联了事件（包括通过 <strong>Run now</strong> 重放的事件），系统会在命令后附上事件详情和上述说明。<strong>Run now</strong> 和 <code>orca automations run</code> 始终按当前时间发起一次新运行。</p>
 <h2 id="next-steps">下一步</h2>
 <ul>
 <li><a href="55.html">Orca CLI 概览</a>介绍其他工作树、终端和浏览器控制命令。</li>

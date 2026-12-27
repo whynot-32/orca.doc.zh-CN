@@ -17,7 +17,7 @@
 <li>在 <strong>Agents</strong> 标签页查看所有已连接桌面端的智能体，将它们标为已读或从列表中清除。活动状态由各桌面端提供。</li>
 <li>查看每个工作树、其中的智能体及当前状态（工作中、已完成或等待输入）。移动端在同一视图中列出所有已连接主机（本地桌面和远程 Orca 服务器）的工作树，切换工作树无须切换设备。SSH 主机上的工作区会在对应行的标记中显示主机健康状况，措辞与桌面端一致，一眼就能看出哪台机器掉线。</li>
 <li>在工作区列表中查看桌面端的项目组。</li>
-<li>在手机上浏览工作区的完整文件树，包括嵌套很深的路径，随时跳转到任意文件，无须等到回到电脑前。视频和音乐文件可以在手机预览界面中播放。</li>
+<li>在手机上浏览工作区的完整文件树，包括嵌套很深的路径，随时跳转到任意文件，无须等到回到电脑前。视频和音乐文件可以在手机预览界面中播放。在 Android 10 或更高版本上，打开工作区中某个视频的预览菜单，选择 <strong>Save video</strong>（保存视频），即可将视频复制到手机相册。</li>
 <li>使用 <strong>Chat UI</strong>（聊天式对话记录）或原始终端打开受支持的智能体会话。在 Settings → Chat UI 中设置设备默认值，或长按会话标签页只切换该标签页。</li>
 <li>加载近期终端回滚记录，查看智能体做了什么或提出了什么问题。终端数据流结束后，视图可以接收新快照，避免停留在过时内容上。聊天式视图能够渲染 Markdown 消息中的 <strong>Mermaid</strong> 图表。原生聊天还会显示与桌面端相同的内嵌图形和子智能体行。</li>
 <li>在移动终端视图中选择、复制和粘贴文本。长按选择文本，通过系统分享面板粘贴到回复中。</li>
@@ -76,6 +76,9 @@
 <p>在智能体的 Home 页面中，<strong>Needs you</strong> 汇总了工具批准和访问权限请求。打开请求即可审核并回应。在智能体设置中，<strong>Tools</strong> 允许你添加、检查、登录或移除工具。部分登录流程会要求你将浏览器回调地址粘贴回 Orca。</p>
 <p>桌面端无法访问时，待发送的聊天消息会在手机上排队，重新连接后依次发送。重新启动应用后，在手机重新连接期间也能看到最近的聊天消息。聊天草稿、附件、未发送的消息、自动化草稿、任务、新工作区草稿以及提交、PR 和审查文本在应用重启后仍会保留。如果应用被强制终止，Orca 还会提示恢复未保存的文件和 Markdown 编辑。</p>
 <p>Android 手机以及运行 iOS 26 或更高版本的 iPhone 可以在本机执行听写，必要时由电脑处理。手机、桌面端和已配对的网页客户端可以同时听写。通过悬浮的听写控件，即使切换到应用内的其他页面也可以继续说话。使用这些功能前，请同时更新移动应用和桌面端。</p>
+<h2 id="bots">机器人</h2>
+<p>iOS 和 Android 版应用都支持<a href="45.html">机器人</a>。在主页打开 <strong>Bots</strong> 标签页，即可查看已配对电脑上的机器人。轻点机器人即可打开聊天窗口。要创建机器人，请轻点 <strong>New bot</strong>（新建机器人），然后选择运行它的电脑。机器人会一直在所选电脑上运行，不会在手机上运行。</p>
+<p>如果看到 <strong>Update Orca on</strong> 后面跟着电脑名称，请更新那台电脑上的 Orca。如果看到 <strong>Update Orca Mobile</strong>，请更新手机上的应用。</p>
 <h2 id="quick-commands">快捷命令</h2>
 <p>快捷命令（Quick Commands）与桌面端共用同一份已保存的列表，并双向同步。</p>
 <ul>
@@ -176,4 +179,4 @@
 </blockquote>
 <div class="next"><a href="61.html"><small>上一篇</small>Orca 技能注册表与 MCP</a><a href="63.html"><small>下一篇</small>在 Android 上安装 Orca Mobile</a></div>
 <footer><a href="../index.html">文档目录</a> · <a href="../LICENSE">MIT 许可</a> · 非官方中文译本　<a href="#top">回到顶部 ↑</a></footer>
-</article><aside><span>本页目录</span><a class="h2" href="#what-you-can-do-from-mobile">移动端能做什么</a><a class="h2" href="#files-and-projects">文件和项目</a><a class="h2" href="#pairing">配对</a><a class="h3" href="#access-and-trust">访问权限与信任</a><a class="h3" href="#revoke-a-phone-or-respond-to-a-lost-device">撤销手机授权或处理设备丢失</a><a class="h2" href="#chat-ui">聊天界面</a><a class="h2" href="#quick-commands">快捷命令</a><a class="h2" href="#session-tabs">会话标签页</a><a class="h2" href="#account-switcher">账号切换器</a><a class="h2" href="#create-a-workspace">创建工作区</a><a class="h2" href="#edit-a-paired-host">编辑配对主机</a><a class="h2" href="#source-control-on-mobile">移动端源代码管理</a><a class="h2" href="#browser-links">浏览器链接</a><a class="h2" href="#browser-view-on-mobile">移动端浏览器视图</a><a class="h2" href="#appearance-and-language">外观和语言</a><a class="h2" href="#terminal-settings">终端设置</a><a class="h2" href="#troubleshooting">故障排查</a><a class="h3" href="#firewalls-and-orca-relay">防火墙与 Orca Relay</a><a class="h3" href="#crash-reports">崩溃报告</a><a class="h3" href="#common-issues">常见问题</a></aside></main></body></html>
+</article><aside><span>本页目录</span><a class="h2" href="#what-you-can-do-from-mobile">移动端能做什么</a><a class="h2" href="#files-and-projects">文件和项目</a><a class="h2" href="#pairing">配对</a><a class="h3" href="#access-and-trust">访问权限与信任</a><a class="h3" href="#revoke-a-phone-or-respond-to-a-lost-device">撤销手机授权或处理设备丢失</a><a class="h2" href="#chat-ui">聊天界面</a><a class="h2" href="#bots">机器人</a><a class="h2" href="#quick-commands">快捷命令</a><a class="h2" href="#session-tabs">会话标签页</a><a class="h2" href="#account-switcher">账号切换器</a><a class="h2" href="#create-a-workspace">创建工作区</a><a class="h2" href="#edit-a-paired-host">编辑配对主机</a><a class="h2" href="#source-control-on-mobile">移动端源代码管理</a><a class="h2" href="#browser-links">浏览器链接</a><a class="h2" href="#browser-view-on-mobile">移动端浏览器视图</a><a class="h2" href="#appearance-and-language">外观和语言</a><a class="h2" href="#terminal-settings">终端设置</a><a class="h2" href="#troubleshooting">故障排查</a><a class="h3" href="#firewalls-and-orca-relay">防火墙与 Orca Relay</a><a class="h3" href="#crash-reports">崩溃报告</a><a class="h3" href="#common-issues">常见问题</a></aside></main></body></html>

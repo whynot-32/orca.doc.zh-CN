@@ -12,6 +12,8 @@ Orca 提供可安装到智能体技能目录的**技能**。公开安装包采�
 
 用 `npx skills add` 指定 Orca 公开仓库和技能名称。默认的智能体设置通常安装 `orca-cli`、`orca-computer-use` 和 `orchestration`。
 
+`npx skills add` 需要 [Node.js 22.20 或更高版本](https://github.com/vercel-labs/skills#quick-start)。
+
 | 技能 | 安装命令 | 用途 |
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | [`orca-cli`](#orca-cli) | `npx skills add https://github.com/stablyai/orca --skill orca-cli --global` | 工作树、终端、文件、自动化和内置浏览器。 |
