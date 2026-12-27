@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用量与速率限制跟踪 · Orca 中文文档</title>
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/search.js"></script><script defer src="../assets/reader.js"></script></head>
+<body data-base=""><header><button id="toggle" aria-label="切换目录" aria-expanded="false">☰</button><a class="logo" href="../index.html"><b>Orca</b><span>中文文档</span></a>
+<div id="finder"><input id="orca-search" aria-label="全文搜索" type="search" placeholder="搜索文档、命令或设置…" autocomplete="off"><kbd>/</kbd><div id="results" aria-live="polite" hidden></div></div>
+<div class="toplinks"><a href="../docs/26-用量与速率限制跟踪.md">Markdown</a> <a href="https://orca.dev/docs/agents/usage-tracking">英文原文 ↗</a></div></header>
+<nav aria-label="全部章节"><a href="../index.html" class="home">全部文档 <i>75</i></a><p>入门</p><a href="01.html"><i>01</i><span>Orca 是什么？</span></a><a href="02.html"><i>02</i><span>安装</span></a><a href="03.html"><i>03</i><span>第一次同时运行三个智能体</span></a><a href="04.html"><i>04</i><span>从 Conductor 迁移</span></a><p>Orca 核心概念</p><a href="05.html"><i>05</i><span>工作树</span></a><a href="06.html"><i>06</i><span>多仓库项目与任务文件夹</span></a><a href="07.html"><i>07</i><span>orca.yaml 与 .worktreeinclude</span></a><a href="08.html"><i>08</i><span>环境变量与密钥</span></a><a href="09.html"><i>09</i><span>标签页、窗格与分屏布局</span></a><a href="10.html"><i>10</i><span>智能体与会话</span></a><a href="11.html"><i>11</i><span>会话恢复</span></a><a href="12.html"><i>12</i><span>快速打开与跳转面板</span></a><p>使用智能体</p><a href="13.html"><i>13</i><span>支持的智能体</span></a><a href="14.html"><i>14</i><span>在 Orca 中使用 Claude Code</span></a><a href="15.html"><i>15</i><span>如何在 Orca 中使用 GLM-5.2</span></a><a href="16.html"><i>16</i><span>在 Orca 中使用 Codex</span></a><a href="17.html"><i>17</i><span>在 Orca 中使用 Cursor CLI</span></a><a href="18.html"><i>18</i><span>热切换 Codex 账号</span></a><a href="19.html"><i>19</i><span>设置 Antigravity CLI</span></a><a href="20.html"><i>20</i><span>Antigravity 账号</span></a><a href="21.html"><i>21</i><span>设置 Hermes Agent</span></a><a href="22.html"><i>22</i><span>聊天界面（原生聊天）</span></a><a href="23.html"><i>23</i><span>MCP 服务器</span></a><a href="24.html"><i>24</i><span>智能体会话历史</span></a><a href="25.html"><i>25</i><span>智能体休眠</span></a><a aria-current="page" href="26.html"><i>26</i><span>用量与速率限制跟踪</span></a><a href="27.html"><i>27</i><span>智能体钩子与记忆</span></a><p>代码评审与交付</p><a href="28.html"><i>28</i><span>差异查看器</span></a><a href="29.html"><i>29</i><span>标注 AI 生成的差异</span></a><a href="30.html"><i>30</i><span>代码来源归属</span></a><a href="31.html"><i>31</i><span>在 Orca 中提交和推送</span></a><a href="32.html"><i>32</i><span>托管平台上的代码审查、议题与 Actions</span></a><a href="33.html"><i>33</i><span>Linear 事项抽屉</span></a><a href="34.html"><i>34</i><span>Jira 事项抽屉</span></a><p>编辑与预览</p><a href="35.html"><i>35</i><span>Monaco 编辑器与自动保存</span></a><a href="36.html"><i>36</i><span>Markdown 富文本编辑器</span></a><a href="37.html"><i>37</i><span>HTML、Mermaid、PDF 与图片查看器</span></a><a href="38.html"><i>38</i><span>文件资源管理器与外部拖放</span></a><p>浏览器与设计模式</p><a href="39.html"><i>39</i><span>工作树专属浏览器</span></a><a href="40.html"><i>40</i><span>设计模式</span></a><a href="41.html"><i>41</i><span>浏览器配置</span></a><p>插件</p><a href="42.html"><i>42</i><span>安装和管理插件</span></a><a href="43.html"><i>43</i><span>添加自定义插件目录</span></a><a href="44.html"><i>44</i><span>构建插件和插件目录</span></a><p>机器人</p><a href="45.html"><i>45</i><span>机器人快速入门</span></a><a href="46.html"><i>46</i><span>机器人的使用场景</span></a><a href="47.html"><i>47</i><span>机器人的连接器</span></a><a href="48.html"><i>48</i><span>导入机器人</span></a><a href="49.html"><i>49</i><span>机器人的安全性</span></a><p>终端</p><a href="50.html"><i>50</i><span>终端</span></a><p>远程运行与 SSH</p><a href="51.html"><i>51</i><span>Orca 的运行方式</span></a><a href="52.html"><i>52</i><span>SSH 工作树</span></a><a href="53.html"><i>53</i><span>远程 Orca 服务器</span></a><a href="54.html"><i>54</i><span>WSL 主机</span></a><p>命令行与自动化</p><a href="55.html"><i>55</i><span>Orca CLI 概览</span></a><a href="56.html"><i>56</i><span>Orca CLI 命令参考</span></a><a href="57.html"><i>57</i><span>多智能体编排</span></a><a href="58.html"><i>58</i><span>定时自动化</span></a><a href="59.html"><i>59</i><span>操作计算机</span></a><a href="60.html"><i>60</i><span>工作树检查点</span></a><a href="61.html"><i>61</i><span>Orca 技能注册表与 MCP</span></a><p>移动端</p><a href="62.html"><i>62</i><span>移动端配套应用</span></a><a href="63.html"><i>63</i><span>在 Android 上安装 Orca Mobile</span></a><p>通知与收件箱</p><a href="64.html"><i>64</i><span>通知与收件箱</span></a><a href="65.html"><i>65</i><span>智能体动态</span></a><p>实操教程</p><a href="66.html"><i>66</i><span>让三个智能体同时尝试同一任务</span></a><a href="67.html"><i>67</i><span>逐行评审 AI 差异</span></a><a href="68.html"><i>68</i><span>在 10 个工作树之间切换</span></a><a href="69.html"><i>69</i><span>使用设计模式修复界面缺陷</span></a><a href="70.html"><i>70</i><span>通过 SSH 在远程机器上工作</span></a><p>设置参考</p><a href="71.html"><i>71</i><span>设置参考</span></a><a href="72.html"><i>72</i><span>托管配置（MDM）</span></a><p>隐私与遥测</p><a href="73.html"><i>73</i><span>隐私与遥测</span></a><p>故障排查与常见问题</p><a href="74.html"><i>74</i><span>故障排查与常见问题</span></a><a href="75.html"><i>75</i><span>排查 GitHub 错误</span></a></nav>
+<main id="top" class="document"><article><div class="crumb"><a href="../index.html#g13">使用智能体</a>　/　26  /  75</div><h1>用量与速率限制跟踪</h1><p class="summary">在 Orca 中实时跟踪 Claude、Codex、Gemini、Antigravity、Cursor、OpenCode、DeepSeek 等服务的限额、重置倒计时和余额。</p><p>Orca 会跟踪 Claude Code、Codex、Muse Code、Gemini、Antigravity、OpenCode / OpenCode Go、Kimi Code、MiniMax、Grok、Cursor、DeepSeek、GitHub Copilot CLI、ZCode 和 GLM Coding Plan 的用量并显示在状态栏中，让你在智能体因限流停下之前，了解离上限还有多远。</p>
+<p>Antigravity 的用量通过 <code>agy -p /usage</code> 读取（需要 <code>agy</code> 1.1.11 或更高版本）。安装了 <code>agy</code> 就会默认显示。要停止后台用量检查，请从状态栏菜单（<strong>Settings → Appearance → Status bar</strong>）隐藏 Antigravity，或禁用该智能体。此选择对运行 Antigravity 的主机生效。</p>
+<p>在 Claude 或 Antigravity 结构化聊天中输入 <code>/usage</code>，即可在对话里查看账号及剩余额度。</p>
+<h2 id="whats-shown">显示哪些信息</h2>
+<ul>
+<li>当前账号在其套餐中的用量。</li>
+<li>距离 5 小时、每日、每周及 Claude Fable 每周计量窗口重置的时间（若适用）。</li>
+<li>用量超过某项上限的 80% 时显示警告标记。</li>
+<li>服务商提供的点数余额。Claude 用量点数、OpenCode Zen 余额和 Codex 点数会与使用上限一同显示。若服务商未返回余额，则显示不可用，不记为零。</li>
+<li>在 <strong>Settings → Stats &amp; Usage</strong> 中开启用量跟踪后，使用受支持 API 密钥登录的账号会显示今日预估支出。WSL 上的 Claude 和 Codex 登录账号除外。如果当天用量没有已知价格，状态标签可以改为显示词元数。</li>
+</ul>
+<h2 id="how-it-works">工作原理</h2>
+<p>数据来源取决于服务商。对于大多数服务商，Orca 使用智能体已有的登录状态，或你在 Orca 设置中添加的密钥或会话 Cookie，通过网络获取用量。如果服务商提供本地状态，例如 Muse Code 的本地会话日志，Orca 就在本地读取。Muse 的用量仅在本地统计词元，不估算价格。</p>
+<ul>
+<li><strong>OpenCode Go</strong> 的用量来自控制台 API，需要在 <strong>Settings → AI Provider Accounts</strong> 中提供完整的 <code>opencode.ai</code> Cookie 请求头，包括 <code>__Host-console_session</code>。仅有 <code>auth</code> Cookie 不够。</li>
+<li><strong>Cursor</strong> 使用电脑上现有的 Cursor 登录状态。Orca 会在状态栏、Usage 弹窗和 <strong>Settings → AI Provider Accounts → Cursor</strong> 中显示套餐月用量。Orca 不会代你登录。如果保存的会话过期，请运行 <code>cursor-agent login</code>。用量请求遭拒会显示为用量获取失败，不会被视为登录已过期。</li>
+<li><strong>DeepSeek 预付费余额</strong> 需要在 <strong>Settings → AI Provider Accounts → DeepSeek API</strong> 中添加 API 密钥。若未在 Orca 中保存密钥，Orca 也会使用 <code>DEEPSEEK_API_KEY</code>。余额显示在 Usage 弹窗和已配对移动端的 Accounts 页面中。</li>
+<li><strong>GitHub Copilot CLI</strong> 的 AI 点数显示在状态栏和 Accounts 中。</li>
+<li><strong>ZCode</strong> 的 <strong>Coding Plan</strong> 额度与从磁盘对话记录中读取的会话历史一起显示。</li>
+<li><strong>GLM Coding Plan</strong> 可直接在 <strong>Settings → AI Provider Accounts → GLM Coding Plan</strong> 中关联。选择套餐所属站点（Z.AI 或智谱 BigModel），保存套餐 API 密钥即可。无须登录 ZCode CLI。已保存的密钥优先于 ZCode CLI 登录状态。该套餐和其他服务商一样出现在用量列表中。</li>
+</ul>
+<h3 id="claude-usage-polling">Claude 用量轮询</h3>
+<p><strong>Settings → AI Provider Accounts → Claude → Claude usage polling</strong> 默认开启。关闭后，Orca 将停止向 <code>https://api.anthropic.com/api/oauth/usage</code> 发起请求，包括手动刷新、切换账号、预览非活动账号以及从移动端或网页客户端发起的刷新。关闭时会取消待处理的用量请求并清除相关缓存数据，保留终端实时报出的读数。已经发出的请求无法撤回。</p>
+<p>关闭轮询时，用量表改用 Claude Code 的<a href="https://code.claude.com/docs/en/statusline#rate-limit-usage">状态行数据</a>，包括 5 小时和每周用量百分比及重置时间。这需要受支持的 Claude Code 版本和 Orca 的状态行数据源。Orca 会保留用户自己设置的状态行，因此此类会话不会提供该数据源。尚无读数时，在终端会话报告用量前，用量会显示为不可用。特定模型的每周窗口、点数和非活动账号读数均需要开启轮询。</p>
+<p>停用轮询时，持久化设置值为 <code>claudeOAuthUsageEnabled: false</code>。它对运行智能体的主机生效，包括无界面的 Orca 服务器。请分别配置每台主机。是否隐藏状态栏中的 Claude 项目由独立的显示设置控制。</p>
+<p>开启轮询后，Orca 使用现有 Claude Code 登录的令牌。以下情况会触发用量请求。</p>
+<ul>
+<li>启动后 Orca 窗口首次激活时检查一次。只要窗口保持可见且有焦点，之后约每 15 分钟检查一次。</li>
+<li>窗口切回前台时，如果距上次检查已超过 5 分钟，就会再次检查。上次检查失败时，间隔会更短。</li>
+<li>切换当前 Claude 账号或其所在的运行时。</li>
+<li>从 <strong>Usage</strong> 弹窗或可刷新所有用量的设置控件中刷新，或更改 OpenCode Go、MiniMax 或 GLM Coding Plan 的用量凭据或设置。这些操作会刷新所有服务商，包括 Claude。</li>
+<li>展开状态栏 Claude 账号切换器中的账号列表。此操作会获取你保存的其他 Claude 账号的用量。如果某个账号需要登录，列表会默认展开。</li>
+<li>Orca Mobile 或网页客户端连接此主机或刷新用量。这也会获取你保存的其他 Claude 账号的用量。</li>
+</ul>
+<h2 id="multi-account-accounting">多账号用量统计</h2>
+<p>状态栏始终显示_当前使用的_账号。其他已配置账号及其各自的用量可在账号切换器中查看。</p>
+<p>开启 <strong>Switch accounts automatically</strong> 后，一旦确认达到上限，符合条件的 Codex 聊天、终端或工作进程即可切换到该主机上保存的下一个账号。如果已保存合适的备用账号，Codex 聊天的限额卡片上会提供 <strong>Auto-switch</strong>。打开它会恢复聊天并启用自动切换。Orca 会等待当前轮次结束，再使用选定账号重启会话。处理期间，聊天会显示 <strong>Switching accounts automatically</strong>。终端只有在自身达到上限时才会切换，其他终端可以继续使用各自的账号。手动切换账号仍遵循服务商正常的重启规则。</p>
+<h2 id="usage-roster">用量列表</h2>
+<p>单击状态栏的用量区域打开 <strong>Usage</strong> 弹窗。这里列出所有正在跟踪的服务商，包括图标、名称、套餐、最近一次即将到来的重置时间和各窗口的用量条。最接近上限的排在最前面。使用标题栏的刷新控件重新获取用量，也可单独刷新某一行。</p>
+<p>符合条件的账号有可用的用量重置机会时，在用量行选择 <strong>Use reset</strong> 即可使用。<strong>Settings → AI Provider Accounts</strong> 中已保存的 Claude 和 Codex 账号卡片也显示用量并提供刷新功能。如果账号已达到可通过重置补充的上限，卡片还会显示 <strong>Use reset</strong>。</p>
+<p>窗口较窄时，状态栏会先隐藏迷你用量条和标签，接着为每个服务商只显示一个百分比，以保持单行显示。如果空间仍然不够，部分服务商标签会合并为 <strong>+N</strong>。单击它即可在 <strong>Usage</strong> 弹窗中查看所有服务商。用量达到或超过 80% 的服务商会最后折叠。若服务商提供余额，余额会显示在其上限旁边。在狭窄的 <strong>Compact</strong> 区域中，达到套餐上限的服务商会显示仍可用于付费的余额。</p>
+<ul>
+<li><strong>Detailed</strong> 显示每个计量窗口的完整用量条、标签和百分比。</li>
+<li><strong>Compact</strong> 仅显示各服务商最接近上限的窗口。</li>
+</ul>
+<p>在<a href="71.html">设置 → 外观</a>中选择 <strong>% used</strong>（已用百分比）或 <strong>% remaining</strong>（剩余百分比），即可指定这些数字的显示方式。</p>
+<p>没有实时数据的行会显示简短状态，例如 <strong>Loading usage…</strong>、<strong>not signed in</strong>、<strong>Usage unavailable</strong>、<strong>No usage data</strong> 或服务商特有的错误。可以从 Claude 和 Codex 所在行进入账号切换界面，选择 <strong>Manage accounts</strong> 则会打开设置。</p>
+<h3 id="mobile">移动端</h3>
+<p>在配套应用中，打开主机的 <strong>Accounts</strong> 页面即可使用同样的账号切换器并查看用量。如果 Codex 获得了<strong>速率限制重置</strong>点数，可以在该页面消费一个点数进行重置（参见<a href="62.html">移动端配套应用</a>）。</p>
+<h2 id="estimated-cost-stats">预估费用（Stats）</h2>
+<p>Stats 明细可以为已知模型系列显示<strong>预估费用</strong>，包括 Claude Opus 5.5、Fable 5.1，以及 Codex 的 GPT-5.6 和 GPT-6 Astra、Sol、Luna。Orca 使用本地价格表进行计算，数据并非服务商的实时账单。<strong>• inferred pricing</strong> 表示估算时所用的模型由 Orca 推断。若 Codex 费用标有 <strong>• excludes unpriced models</strong>，则估算未包含价格未知的模型，Overview 也会标明总额仅涵盖部分用量。实际支出以服务商控制台为准。</p>
+<div class="next"><a href="25.html"><small>上一篇</small>智能体休眠</a><a href="27.html"><small>下一篇</small>智能体钩子与记忆</a></div>
+<footer><a href="../index.html">文档目录</a> · <a href="../LICENSE">MIT 许可</a> · 非官方中文译本　<a href="#top">回到顶部 ↑</a></footer>
+</article><aside><span>本页目录</span><a class="h2" href="#whats-shown">显示哪些信息</a><a class="h2" href="#how-it-works">工作原理</a><a class="h3" href="#claude-usage-polling">Claude 用量轮询</a><a class="h2" href="#multi-account-accounting">多账号用量统计</a><a class="h2" href="#usage-roster">用量列表</a><a class="h3" href="#mobile">移动端</a><a class="h2" href="#estimated-cost-stats">预估费用（Stats）</a></aside></main></body></html>

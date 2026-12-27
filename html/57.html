@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多智能体编排 · Orca 中文文档</title>
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/search.js"></script><script defer src="../assets/reader.js"></script></head>
+<body data-base=""><header><button id="toggle" aria-label="切换目录" aria-expanded="false">☰</button><a class="logo" href="../index.html"><b>Orca</b><span>中文文档</span></a>
+<div id="finder"><input id="orca-search" aria-label="全文搜索" type="search" placeholder="搜索文档、命令或设置…" autocomplete="off"><kbd>/</kbd><div id="results" aria-live="polite" hidden></div></div>
+<div class="toplinks"><a href="../docs/57-多智能体编排.md">Markdown</a> <a href="https://orca.dev/docs/cli/orchestration">英文原文 ↗</a></div></header>
+<nav aria-label="全部章节"><a href="../index.html" class="home">全部文档 <i>75</i></a><p>入门</p><a href="01.html"><i>01</i><span>Orca 是什么？</span></a><a href="02.html"><i>02</i><span>安装</span></a><a href="03.html"><i>03</i><span>第一次同时运行三个智能体</span></a><a href="04.html"><i>04</i><span>从 Conductor 迁移</span></a><p>Orca 核心概念</p><a href="05.html"><i>05</i><span>工作树</span></a><a href="06.html"><i>06</i><span>多仓库项目与任务文件夹</span></a><a href="07.html"><i>07</i><span>orca.yaml 与 .worktreeinclude</span></a><a href="08.html"><i>08</i><span>环境变量与密钥</span></a><a href="09.html"><i>09</i><span>标签页、窗格与分屏布局</span></a><a href="10.html"><i>10</i><span>智能体与会话</span></a><a href="11.html"><i>11</i><span>会话恢复</span></a><a href="12.html"><i>12</i><span>快速打开与跳转面板</span></a><p>使用智能体</p><a href="13.html"><i>13</i><span>支持的智能体</span></a><a href="14.html"><i>14</i><span>在 Orca 中使用 Claude Code</span></a><a href="15.html"><i>15</i><span>如何在 Orca 中使用 GLM-5.2</span></a><a href="16.html"><i>16</i><span>在 Orca 中使用 Codex</span></a><a href="17.html"><i>17</i><span>在 Orca 中使用 Cursor CLI</span></a><a href="18.html"><i>18</i><span>热切换 Codex 账号</span></a><a href="19.html"><i>19</i><span>设置 Antigravity CLI</span></a><a href="20.html"><i>20</i><span>Antigravity 账号</span></a><a href="21.html"><i>21</i><span>设置 Hermes Agent</span></a><a href="22.html"><i>22</i><span>聊天界面（原生聊天）</span></a><a href="23.html"><i>23</i><span>MCP 服务器</span></a><a href="24.html"><i>24</i><span>智能体会话历史</span></a><a href="25.html"><i>25</i><span>智能体休眠</span></a><a href="26.html"><i>26</i><span>用量与速率限制跟踪</span></a><a href="27.html"><i>27</i><span>智能体钩子与记忆</span></a><p>代码评审与交付</p><a href="28.html"><i>28</i><span>差异查看器</span></a><a href="29.html"><i>29</i><span>标注 AI 生成的差异</span></a><a href="30.html"><i>30</i><span>代码来源归属</span></a><a href="31.html"><i>31</i><span>在 Orca 中提交和推送</span></a><a href="32.html"><i>32</i><span>托管平台上的代码审查、议题与 Actions</span></a><a href="33.html"><i>33</i><span>Linear 事项抽屉</span></a><a href="34.html"><i>34</i><span>Jira 事项抽屉</span></a><p>编辑与预览</p><a href="35.html"><i>35</i><span>Monaco 编辑器与自动保存</span></a><a href="36.html"><i>36</i><span>Markdown 富文本编辑器</span></a><a href="37.html"><i>37</i><span>HTML、Mermaid、PDF 与图片查看器</span></a><a href="38.html"><i>38</i><span>文件资源管理器与外部拖放</span></a><p>浏览器与设计模式</p><a href="39.html"><i>39</i><span>工作树专属浏览器</span></a><a href="40.html"><i>40</i><span>设计模式</span></a><a href="41.html"><i>41</i><span>浏览器配置</span></a><p>插件</p><a href="42.html"><i>42</i><span>安装和管理插件</span></a><a href="43.html"><i>43</i><span>添加自定义插件目录</span></a><a href="44.html"><i>44</i><span>构建插件和插件目录</span></a><p>机器人</p><a href="45.html"><i>45</i><span>机器人快速入门</span></a><a href="46.html"><i>46</i><span>机器人的使用场景</span></a><a href="47.html"><i>47</i><span>机器人的连接器</span></a><a href="48.html"><i>48</i><span>导入机器人</span></a><a href="49.html"><i>49</i><span>机器人的安全性</span></a><p>终端</p><a href="50.html"><i>50</i><span>终端</span></a><p>远程运行与 SSH</p><a href="51.html"><i>51</i><span>Orca 的运行方式</span></a><a href="52.html"><i>52</i><span>SSH 工作树</span></a><a href="53.html"><i>53</i><span>远程 Orca 服务器</span></a><a href="54.html"><i>54</i><span>WSL 主机</span></a><p>命令行与自动化</p><a href="55.html"><i>55</i><span>Orca CLI 概览</span></a><a href="56.html"><i>56</i><span>Orca CLI 命令参考</span></a><a aria-current="page" href="57.html"><i>57</i><span>多智能体编排</span></a><a href="58.html"><i>58</i><span>定时自动化</span></a><a href="59.html"><i>59</i><span>操作计算机</span></a><a href="60.html"><i>60</i><span>工作树检查点</span></a><a href="61.html"><i>61</i><span>Orca 技能注册表与 MCP</span></a><p>移动端</p><a href="62.html"><i>62</i><span>移动端配套应用</span></a><a href="63.html"><i>63</i><span>在 Android 上安装 Orca Mobile</span></a><p>通知与收件箱</p><a href="64.html"><i>64</i><span>通知与收件箱</span></a><a href="65.html"><i>65</i><span>智能体动态</span></a><p>实操教程</p><a href="66.html"><i>66</i><span>让三个智能体同时尝试同一任务</span></a><a href="67.html"><i>67</i><span>逐行评审 AI 差异</span></a><a href="68.html"><i>68</i><span>在 10 个工作树之间切换</span></a><a href="69.html"><i>69</i><span>使用设计模式修复界面缺陷</span></a><a href="70.html"><i>70</i><span>通过 SSH 在远程机器上工作</span></a><p>设置参考</p><a href="71.html"><i>71</i><span>设置参考</span></a><a href="72.html"><i>72</i><span>托管配置（MDM）</span></a><p>隐私与遥测</p><a href="73.html"><i>73</i><span>隐私与遥测</span></a><p>故障排查与常见问题</p><a href="74.html"><i>74</i><span>故障排查与常见问题</span></a><a href="75.html"><i>75</i><span>排查 GitHub 错误</span></a></nav>
+<main id="top" class="document"><article><div class="crumb"><a href="../index.html#g55">命令行与自动化</a>　/　57  /  75</div><h1>多智能体编排</h1><p class="summary">通过 Orca 编排 CLI 协调多智能体运行、任务、受监督的执行智能体、消息和决策关卡。</p><p>Orca 的编排功能为多智能体协作提供了结构化机制，包括<strong>运行（Run）</strong>（命名空间和协调者收件箱）、<strong>任务（Task）</strong>、<strong>分派（Dispatch）</strong>、受监督的<strong>执行智能体（worker）</strong>、消息和决策关卡。</p>
+<p>需要明确归属、跟踪完成情况或使用有向无环图（DAG）时可以使用编排。只需单向发消息给另一个智能体时，使用 <code>orca orchestration send --to &lt;terminal handle or orca_session_id:&lt;id&gt;&gt; --subject "&lt;topic&gt;" --body "&lt;message&gt;"</code> 即可，无需创建运行或任务。如需移交全部责任且无需监督，请使用 <code>worktree create --agent</code> 或 <code>agent launch</code>，两者都来自 <code>orca-cli</code> 技能。</p>
+<blockquote>
+<p><strong>实验功能</strong>。使用这些命令前，请在“设置 → 实验功能”中启用编排。实验性的
+编排面板和对应开关暂时不可用。CLI 需要与正在运行的 Orca 通信，
+因此应先确认 <code>orca status --json</code> 执行成功。</p>
+</blockquote>
+<blockquote>
+<p><strong>旧命令已停用</strong>。<code>orca orchestration run</code> 和 <code>run-stop</code>（以及 <code>coordinator-start</code> 和 <code>coordinator-stop</code>）
+<strong>不会执行任何操作</strong>，只返回指向 <code>orca skills get orchestration --full</code> 的恢复说明。
+请按下文流程创建运行并使用 worker-start。</p>
+</blockquote>
+<p>执行智能体可启动辅助智能体，嵌套层数上限取决于设置中的 <strong>Nested worker depth</strong>。默认值为 4。之前设为 1 的配置会一次性更新为 4，后续选择将保留。停止执行智能体时，其辅助智能体也会停止。</p>
+<h2 id="output">输出</h2>
+<p>每条编排命令默认显示简要结果，包括下一条命令所需的 ID 和状态，最后列出下一步操作。<code>--json</code> 将相同字段输出为单行 JSON（<code>{"ok":true,"result":{...}}</code>）。<code>--full --json</code> 将 Orca 返回的完整记录输出为格式化 JSON。单独使用 <code>--full</code> 可查看详细文本回执。操作失败或无法确认结果时，退出码非零，并向标准错误写入 <code>error: &lt;code&gt;: &lt;message&gt;</code>。</p>
+<h2 id="core-model">核心概念</h2>
+<ul>
+<li><strong>运行（Run）</strong> 提供持久命名空间和主收件箱，不负责调度执行智能体或选择其运行位置。</li>
+<li><strong>任务（Task）</strong> 包含任务说明、依赖关系和状态，状态可为 <code>pending</code>、<code>ready</code>、<code>dispatched</code>、<code>completed</code>、<code>failed</code> 或 <code>blocked</code>。</li>
+<li><strong>分派（Dispatch）</strong> 表示在终端上执行一次任务的尝试，决定 <code>worker_done</code> 的生命周期。</li>
+<li><strong>消息（Message）</strong> 即收件箱中的邮件（<code>status</code>、<code>dispatch</code>、<code>worker_done</code>、<code>escalation</code>、<code>question</code>、<code>heartbeat</code> 等）。</li>
+<li><strong>决策关卡（Decision gate）</strong> 由协调者负责，在问题解决前阻塞任务。</li>
+</ul>
+<p>完成任务的权限取决于当前有效的分派上下文。执行智能体的完成消息应同时包含 <code>taskId</code> 和 <code>dispatchId</code>。</p>
+<p>终端输出的任务 ID（如 <code>task_...</code>）是可点击的链接。点击后，Orca 会向运行时查询任务当前的分派，并聚焦分配的终端。远程运行时或 SSH 运行时中的任务也支持此功能。</p>
+<h2 id="preferred-supervised-loop">推荐的监督流程</h2>
+<div class="sample"><pre><code class="language-bash">orca orchestration run-create --objective "Split checkout QA and summarize blockers"
+orca orchestration task-create --spec "Audit billing settings for mobile layout" --task-title "Billing audit"
+orca orchestration worker-start --task &lt;taskId&gt; --worktree current --agent codex
+# or new worktree:
+orca orchestration worker-start --task &lt;taskId&gt; --worktree new-child --name billing-audit --agent codex --setup run
+# optional per-worker model / effort (Claude, Codex, Copilot, Cursor, Antigravity, Grok, Muse, Pi; not with --terminal):
+orca orchestration worker-start --task &lt;taskId&gt; --worktree current --agent claude --model &lt;opaque-model-id&gt; --effort high
+</code></pre></div>
+<p><code>--agent</code> 接受执行服务器上已启用的任意 Orca 智能体 ID，如 <code>claude</code>、<code>codex</code>、<code>copilot</code>、<code>cursor</code>、<code>antigravity</code>、<code>muse</code>、<code>opencode</code> 或 <code>opencode2</code>。对于 Claude、Codex、Copilot、Cursor、Antigravity、Grok、Muse 和 Pi，<code>--model</code> 原样接受服务商的模型 ID（例如 <code>--agent muse --model muse-spark-1.3</code>，Antigravity 可用 <code>agy models</code> 列出的模型短名）。Pi 接受 <code>provider/id</code> 选择器，将 <code>--effort</code> 映射到自己的 <code>--thinking</code> 级别（off、minimal、low、medium、high、xhigh、max）。OpenCode 仅在现有工作树中且执行主机能验证 CLI 版本和模型可用性时，才允许为单次启动指定模型，设置只影响该执行智能体，不改变默认值。还可选用 <code>--effort</code>（<code>none</code>、<code>minimal</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code>、<code>default</code>，在终端中选用非默认强度要求 OpenCode 2.x）。其他智能体沿用各自配置中的模型。<code>--effort</code> 需要同时传入 <code>--model</code>，且仅在智能体和模型支持该级别时生效。对于比 Orca 内置列表更新的 Codex 模型，只要已安装的 Codex 支持，<code>--effort</code> 就能接受所有已知的级别（包括 <code>max</code> 和 <code>ultra</code>）。这两个选项都不能与 <code>--terminal</code>（复用现有窗格）同时使用。覆盖值仅影响本次启动，启动回执中显示为 <code>model</code> 和 <code>effort</code>（<code>--full --json</code> 显示 <code>launch.requested</code> 和 <code>launch.effective</code>）。对于 Copilot，<code>launch.effective.savedArguments</code> 列出从已保存的 Arguments 设置传给本次启动的选项。因值可能含有密钥，只列名称。<code>[]</code> 表示没有传递任何已保存选项，Orca 无法判断或服务器较旧时会省略该字段。终端执行智能体的列表包含保存的 <code>--model</code> 或 <code>--reasoning-effort</code>，聊天执行智能体则将其显示为 <code>model</code> 和 <code>effort</code>。Orca 根据权限设置添加的选项不在列表中。跨主机启动要求执行主机声明支持启动偏好设置。</p>
+<p>创建工作树时可省略 <code>--name</code>，由 Orca 自动生成名称。如果同一仓库已有未完成的执行智能体用过相同的 <code>--name</code>，新的执行智能体仍会在带编号的工作树（如 <code>billing-audit-2</code>）中启动，回执的 <code>warning</code> 会指出另一项分派。</p>
+<p>新执行智能体通常遵循该智能体新建标签页时的<a href="22.html">聊天或 CLI 偏好</a>。从机器人主聊天启动时，只要智能体和主机支持，就会使用结构化聊天，即使已选择 CLI 也一样。它启动的其他执行智能体、重试和后续任务均遵循同一规则。启动回执会显示模式和回退到终端的原因。</p>
+<p>关于如何用长期运行的机器人协调一个或多个仓库的功能开发，参见<a href="46.html#coordinate-a-feature-across-one-or-more-repos">跨一个或多个仓库协调功能开发</a>。</p>
+<p>使用现有终端智能体时，通过 <code>--terminal &lt;handle&gt;</code> 传入句柄，系统将复用正在运行的智能体。<code>worker-start</code> 没有强制新建终端的选项。</p>
+<p>Orca 会在启动执行智能体前为本地 Antigravity 子工作树配置信任。这种方式不支持通过 SSH 监督 Antigravity。其常规功能见<a href="13.html">支持的智能体</a>。</p>
+<p>启动执行智能体后，结束当前轮次。执行智能体汇报、提问或停止时，Orca 会唤醒协调者。聊天中每条消息都会完整送达，收到后直接处理即可。如果唤醒通知指定了 <code>check</code> 命令（终端或消息过长无法一次送达的聊天），请执行该命令并处理输出的每一条消息。</p>
+<div class="sample"><pre><code class="language-bash">orca orchestration check --run &lt;runId&gt;
+</code></pre></div>
+<p>执行智能体完成时，在其窗格内执行以下命令，带上注入的 ID。</p>
+<div class="sample"><pre><code class="language-bash">orca orchestration send \
+  --type worker_done \
+  --subject "Completed mobile audit" \
+  --body "Fixed footer overlap; no follow-ups." \
+  --task-id &lt;taskId&gt; \
+  --dispatch-id &lt;dispatchId&gt; \
+  --outcome succeeded \
+  --files-modified "src/app/settings/Billing.tsx"
+</code></pre></div>
+<p><code>worker_done</code> 必须指定 <code>--outcome succeeded|failed</code>。<code>failed</code> 仅表示执行智能体无法完成任务（例如无权访问仓库）。如果工作已完成，即使结果不理想（例如测试发现缺陷）也应标为 <code>succeeded</code>，并在正文列出问题。</p>
+<p>检查与恢复</p>
+<div class="sample"><pre><code class="language-bash">orca orchestration worker-show --dispatch &lt;dispatchId&gt;
+orca orchestration worker-read --dispatch &lt;dispatchId&gt; --limit 50
+orca orchestration worker-stop --dispatch &lt;dispatchId&gt;
+# After an accepted worker_done: reuse the same terminal for a follow-up Dispatch, or release it
+# (archives inspectable output, then closes only that coordinator-owned agent terminal):
+orca orchestration worker-release --dispatch &lt;dispatchId&gt;
+# Keep a worker open after it finishes (or start it with worker-start --keep-open):
+orca orchestration worker-keep-open --dispatch &lt;dispatchId&gt;
+# --retry-of reuses the failed worker's workspace unless --worktree is passed (repeat --on for another computer):
+orca orchestration worker-start --task &lt;taskId&gt; --retry-of &lt;dispatchId&gt; --agent codex
+</code></pre></div>
+<p>当执行智能体停在权限提示上时，上报消息会指出具体提示。默认只有用户能批准。请继续其他工作，等待该提示的结束消息。如果它阻碍任务，给出理由并拒绝，执行智能体会换一种方式继续。</p>
+<div class="sample"><pre><code class="language-bash">orca orchestration deny --dispatch &lt;dispatchId&gt; --prompt &lt;approvalId&gt; --reason "&lt;what to do instead&gt;"
+</code></pre></div>
+<p>若用户在 Orca 编排设置中开启 <strong>Let coordinators approve worker permission prompts</strong>（允许协调者批准执行智能体的权限请求），协调者也可以说明理由并批准。用户仍能看到“允许”和“拒绝”，先答复者生效。实际采用执行智能体所在机器的设置。</p>
+<div class="sample"><pre><code class="language-bash">orca orchestration approve --dispatch &lt;dispatchId&gt; --prompt &lt;approvalId&gt; --reason "&lt;reason&gt;"
+</code></pre></div>
+<p>不必为了重读输出而保留已完成任务的终端。用 <code>worker-read</code> 就能读取之前通过 <code>worker-release</code> 释放的终端的输出。请勿使用范围更广的 <code>terminal close</code> 来处理释放操作返回的 <code>release_pending</code> 或 <code>release_unknown</code>，按回执中的恢复指引处理。</p>
+<h2 id="federated-workers-optional">跨主机执行智能体（可选）</h2>
+<p>如需在其他项目或指定机器上创建工作树，先运行 <code>orca host list --json</code>（只有 <code>kind: environment</code> 行表示配对服务器。若用户提供的名称与多种主机类型匹配，例如同时匹配 SSH 目标和服务器，请向用户确认）。对每台配对服务器，将 <code>orca project setups --environment local --json</code> 与 <code>orca project setups --environment &lt;server-id&gt; --json</code> 的结果进行比较。按 <code>projectId</code> 匹配，在响应机器上选择满足以下条件的记录：<code>setupState: ready</code>、<code>repoId</code> 非空、<code>kind</code> 不是 <code>folder</code>，且 <code>hostId: local</code>。取该行的 <code>repoId</code>，按 <code>--repo id:&lt;repoId&gt;</code> 传入。如果某行的 <code>hostId</code> 不是 <code>local</code>，它表示服务器后方的 SSH 目标，不能通过 <code>--on</code> 在其上新建工作树。若这是唯一配置，或指定机器没有可用配置，请勿启动，并告诉用户注册位置和不可用的原因。在现有工作区工作时，直接使用精确的工作树选择器，无需 <code>--repo</code>。</p>
+<p>尊重用户对机器的选择。完整选择顺序和在任务说明中记录运行位置的方法见 <code>orca skills get orchestration --reference references/placement-and-remote.md</code>。</p>
+<div class="sample"><pre><code class="language-bash">orca orchestration worker-start \
+  --task &lt;taskId&gt; \
+  --on windows \
+  --worktree new-top-level \
+  --repo id:&lt;repoId&gt; \
+  --name remote-worker \
+  --agent codex \
+  --setup run
+orca orchestration send --to dispatch:&lt;dispatchId&gt; --subject "Follow-up" --body "…"
+</code></pre></div>
+<p>改用 <code>--worktree new-child</code> 可在侧边栏将服务器上的工作树嵌套在你的工作区下。服务器版本太旧而不支持跨机器嵌套时，仍会在顶层启动执行智能体，并在回执中给出 <code>warning</code>。</p>
+<p>后续命令按分派 ID 路由，无需再次传入 <code>--on</code>。</p>
+<h2 id="low-level-dispatch-custom-topology">底层分派（自定义拓扑）</h2>
+<div class="sample"><pre><code class="language-bash">orca worktree create --name billing-audit --agent codex --json
+orca terminal wait --terminal &lt;workerHandle&gt; --for tui-idle --timeout-ms 60000 --json
+orca orchestration dispatch --task &lt;taskId&gt; --to &lt;workerHandle&gt; --inject
+</code></pre></div>
+<h2 id="messaging-notes">消息说明</h2>
+<ul>
+<li>默认情况下，<code>check</code> 按先进先出顺序将已绑定运行中最早的未读邮件作为一次投递（Delivery）返回，并标为已处理。<code>--ack &lt;deliveryId&gt;</code> 用于确认不会自动标记投递的旧版 Orca 中的消息。单独使用它不会读取新邮件，配合 <code>--wait</code> 则会在确认后等待并取出下一次投递。</li>
+<li><code>--peek</code> 和 <code>--all</code> 不消耗邮件，也不返回 <code>deliveryId</code>，因此无法单独用于清空邮箱。<code>--all</code> 和运行级别的 <code>--peek</code> 最多显示 100 行。要取完邮件，请重复执行不带选项的 <code>check</code>，直到输出 <code>No messages.</code>（使用 <code>--json</code> 时，直到 <code>messages</code> 为空）。旧版 Orca 如要求 <code>--ack &lt;deliveryId&gt;</code>，请先确认每次投递，否则 <code>check</code> 会再次返回同一封邮件。</li>
+<li>群组地址有 <code>@all</code>、<code>@idle</code>、<code>@claude</code>、<code>@codex</code>、<code>@opencode</code>、<code>@gemini</code>、<code>@droid</code>、<code>@grok</code>、<code>@cursor</code>、<code>@worktree:&lt;id&gt;</code>。禁止用于 <code>worker_done</code>。</li>
+<li>除 <code>@worktree:&lt;id&gt;</code> 外，所有群组都指向发送者所属运行中仍在活动的分派。邮件投递到分派邮箱，嵌套协调者则投递到子运行邮箱。未加入运行的发送者会被拒绝。<code>--run</code> 必须与收件范围匹配，不能用于获得成员资格。</li>
+<li>运行群组不包含所属协调者。执行智能体上报阻塞问题时应发给 <code>run:&lt;id&gt;</code>。<code>@worktree:&lt;id&gt;</code> 包括该工作区内的协调者。</li>
+<li>在 PowerShell 中，群组地址需用引号包裹，例如 <code>--to "@all"</code>。</li>
+<li><code>send</code> 会唤醒收件人。如需汇报常规进度而不发信或唤醒对方，活动中的执行智能体可使用 <code>orca orchestration task-update --id &lt;taskId&gt; --note "..."</code>（最多 500 个字符）。备注显示在执行智能体视图中，旧运行时可能不支持。</li>
+</ul>
+<div class="sample"><pre><code class="language-bash">orca orchestration send --to @all --subject "Heads up" --body "Pausing dispatches for a review."
+orca orchestration send --to @idle --subject "Anyone free?"
+orca orchestration send --to @codex --subject "Codex workers in this Run only"
+</code></pre></div>
+<p>等待期间，CLI 每 15 秒向标准错误输出一行简短的 JSON 心跳信息。标准输出仅保留最终命令结果。</p>
+<h2 id="worker-contract">执行智能体约定</h2>
+<p>被分派任务的执行智能体会收到一段说明，告诉它如何与协调者沟通。</p>
+<ul>
+<li>无论成功还是失败，都要且只能发送一次 <code>worker_done</code>，并附上 <code>--outcome</code>。</li>
+<li>在 <code>--body</code> 中简述已完成的工作、发现和遗留事项。</li>
+<li>同时提供任务 ID 和分派 ID，防止过期的重试错误地完成其他分派。</li>
+<li>使用 <code>orca orchestration ask</code> 提问，避免在本地终端界面中弹出提示，然后结束当前轮次。Orca 会以邮件形式带着答复唤醒你。除非内容过长，聊天中会收到完整消息。只要唤醒通知指定了 <code>check</code> 命令，就应执行它。</li>
+</ul>
+<div class="sample"><pre><code class="language-bash">orca orchestration ask \
+  --question "Should I update the shared component or only this page?" \
+  --options "shared,page-only"
+</code></pre></div>
+<p><code>ask</code> 记录问题后立即返回 <code>pending: true</code>。添加 <code>--wait</code>（或 <code>--resume &lt;message_id&gt;</code>）可阻塞到收到答复。使用 <code>--json</code> 时，可用 <code>jq -r .result.answer</code> 读取答案。</p>
+<h2 id="decision-gates">决策关卡</h2>
+<p>执行智能体向协调者提问时用 <code>ask</code>。如果协调者已创建任务依赖图，希望在记录决策前阻塞任务，请显式设置关卡。</p>
+<div class="sample"><pre><code class="language-bash">orca orchestration gate-create \
+  --task &lt;taskId&gt; \
+  --question "Merge the shared button change into the task branch?" \
+  --options '["yes","no"]'
+
+orca orchestration gate-resolve --id &lt;gateId&gt; --resolution "yes"
+</code></pre></div>
+<p>系统保留第一次决策。重复提交相同决策会成功，提交不同决策将报 <code>answer_conflict</code>。</p>
+<h2 id="recovery">恢复</h2>
+<div class="sample"><pre><code class="language-bash">orca orchestration dispatch-show --task &lt;taskId&gt;
+orca orchestration dispatch-show --task &lt;taskId&gt; --preamble
+orca orchestration task-list
+orca orchestration task-update --id &lt;taskId&gt; --status blocked --result '{"reason":"waiting on credentials"}'
+</code></pre></div>
+<p>仅在确定要放弃编排状态时才执行重置。</p>
+<div class="sample"><pre><code class="language-bash">orca orchestration reset --tasks
+orca orchestration reset --messages
+orca orchestration reset --all
+</code></pre></div>
+<p><code>reset</code> 影响整个运行时的编排状态。如果还有其他协调者在活动，除非确实要清理其状态，否则不要执行。</p>
+<h2 id="when-a-worker-ends">执行智能体结束时</h2>
+<ul>
+<li><strong>已结算（Settled）</strong> 表示本次分派已有结果，若收到了 <code>worker_done</code>，任务也已有结果。<code>worker_done</code> 会将两者同时标为成功（<code>succeeded</code>）或失败（<code>failed</code>）。终端执行智能体未汇报就退出时，Orca 将分派标为失败，把任务退回 <code>ready</code> 状态（熔断器触发时则将任务标为失败），并给协调者发邮件。<code>exited</code> 类型的 <code>stopReason</code> 表示已确认进程退出。<code>lost</code> 类型的 <code>stopReason</code> 可能由窗格关闭、重启恢复时无法确认退出或继续运行、其他连接丢失情况引起。原智能体可能仍在运行，发信或重试前请检查 <code>worker-show</code>。</li>
+<li><strong>已结束（Ended）</strong> 表示会话处于休眠状态，仍可恢复。除非要求保持打开（<code>--keep-open</code> 或 <code>worker-keep-open</code>），任务完成后执行智能体可在空闲时自动关闭，任务结果不变，记录也会保留。在本地 Orca 和声明支持 <code>orchestration.remote-owned-workers.v1</code> 的配对服务器上，<code>send --to dispatch:&lt;id&gt;</code> 可复用符合条件且已打开的智能体、重新打开可恢复的会话，或启动后续任务。回执会说明实际操作。只有旧式配对服务器连接会拒绝 <code>send</code> 并返回 <code>dispatch_inactive</code>，此时用 <code>worker-start --on &lt;server&gt;</code> 启动新工作。</li>
+<li><strong>已销毁（Destroyed）</strong> 需要证据确认进程已不存在。<code>worker-stop</code> 仅在确认停止或退出后才会结算未结算的执行智能体，否则返回退出码 1 和 <code>stop_unknown</code>（再次操作前请检查 <code>worker-show</code>）。使用 <code>worker-start --terminal</code> 附加到并非由本次启动创建的终端（例如由 <code>orca terminal create</code> 创建）时，系统会隔离该执行智能体并标为 <code>processAction: none</code>，终端保持打开。若要停止，请运行 <code>orca terminal close --terminal &lt;handle&gt;</code>，句柄取自 <code>worker-show</code>。<code>worker-release</code> 清理已结算的执行智能体，也会回收启动失败后遗留的活动终端。<code>release_pending</code> 会在清点资源或重连后重试，<code>release_unknown</code> 则以状态码 1 退出。此时请检查 <code>worker-show</code>，重试时省略 <code>--retry-request</code>，以使用新的请求 ID。批量清理已结算的执行智能体只会释放已确认退出的资源。</li>
+</ul>
+<p>没有响应、超时或存活状态为 <code>unverifiable</code> 都无法证明进程已退出。已结算的任务仍可能持有活动资源或状态无法验证的资源。<code>worker-abandon</code> 会隔离分派，既不终止进程，也不证明进程已退出。完整状态词汇表可通过 <code>orca skills get orchestration --reference references/worker-teardown.md</code> 查看。</p>
+<h2 id="choosing-the-right-command">选择合适的命令</h2>
+<p>使用 <code>orca orchestration send</code> 向另一个智能体单向发信。普通邮件会连同发件人信息完整投递到聊天中（过长时会提示运行 <code>orca orchestration check</code>）。Orca 不会将邮件内容输入终端智能体的输入框，终端智能体通过 <code>check</code> 取信。回执只表示已存储，不能证明已读。在本地 Orca 或支持 <code>orchestration.remote-owned-workers.v1</code> 的配对服务器上，向已完成任务的执行智能体的 <code>dispatch:&lt;id&gt;</code> 发信，可能触发后续任务。回执会说明实际操作。分派后续任务时不要传入 <code>--on</code>。只有旧式配对服务器连接会拒绝 <code>send</code> 并返回 <code>dispatch_inactive</code>，此时请用 <code>worker-start --on &lt;server&gt;</code> 启动新工作。<code>orca terminal send</code> 适用于 Shell、开发服务器和 REPL，切勿用来给智能体发消息。</p>
+<p>使用 <code>orca orchestration worker-start</code>（或 <code>dispatch --inject</code>）可以要求执行智能体汇报 <code>worker_done</code>、通过协调者提问并按任务 ID 跟踪。</p>
+<p>需要持久的运行命名空间和受监督的多智能体流程时，请用 <code>orca orchestration run-create</code> 配合任务和执行智能体。旧的 <code>orchestration run</code> 命令已停用。</p>
+<h2 id="full-guide">完整指南</h2>
+<p>命令选项会随应用更新。安装后，智能体应运行以下命令。</p>
+<div class="sample"><pre><code class="language-bash">orca skills get orchestration --full
+</code></pre></div>
+<div class="next"><a href="56.html"><small>上一篇</small>Orca CLI 命令参考</a><a href="58.html"><small>下一篇</small>定时自动化</a></div>
+<footer><a href="../index.html">文档目录</a> · <a href="../LICENSE">MIT 许可</a> · 非官方中文译本　<a href="#top">回到顶部 ↑</a></footer>
+</article><aside><span>本页目录</span><a class="h2" href="#output">输出</a><a class="h2" href="#core-model">核心概念</a><a class="h2" href="#preferred-supervised-loop">推荐的监督流程</a><a class="h2" href="#federated-workers-optional">跨主机执行智能体（可选）</a><a class="h2" href="#low-level-dispatch-custom-topology">底层分派（自定义拓扑）</a><a class="h2" href="#messaging-notes">消息说明</a><a class="h2" href="#worker-contract">执行智能体约定</a><a class="h2" href="#decision-gates">决策关卡</a><a class="h2" href="#recovery">恢复</a><a class="h2" href="#when-a-worker-ends">执行智能体结束时</a><a class="h2" href="#choosing-the-right-command">选择合适的命令</a><a class="h2" href="#full-guide">完整指南</a></aside></main></body></html>

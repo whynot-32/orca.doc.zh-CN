@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>构建插件和插件目录 · Orca 中文文档</title>
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/search.js"></script><script defer src="../assets/reader.js"></script></head>
+<body data-base=""><header><button id="toggle" aria-label="切换目录" aria-expanded="false">☰</button><a class="logo" href="../index.html"><b>Orca</b><span>中文文档</span></a>
+<div id="finder"><input id="orca-search" aria-label="全文搜索" type="search" placeholder="搜索文档、命令或设置…" autocomplete="off"><kbd>/</kbd><div id="results" aria-live="polite" hidden></div></div>
+<div class="toplinks"><a href="../docs/44-构建插件和插件目录.md">Markdown</a> <a href="https://orca.dev/docs/plugins/publish">英文原文 ↗</a></div></header>
+<nav aria-label="全部章节"><a href="../index.html" class="home">全部文档 <i>75</i></a><p>入门</p><a href="01.html"><i>01</i><span>Orca 是什么？</span></a><a href="02.html"><i>02</i><span>安装</span></a><a href="03.html"><i>03</i><span>第一次同时运行三个智能体</span></a><a href="04.html"><i>04</i><span>从 Conductor 迁移</span></a><p>Orca 核心概念</p><a href="05.html"><i>05</i><span>工作树</span></a><a href="06.html"><i>06</i><span>多仓库项目与任务文件夹</span></a><a href="07.html"><i>07</i><span>orca.yaml 与 .worktreeinclude</span></a><a href="08.html"><i>08</i><span>环境变量与密钥</span></a><a href="09.html"><i>09</i><span>标签页、窗格与分屏布局</span></a><a href="10.html"><i>10</i><span>智能体与会话</span></a><a href="11.html"><i>11</i><span>会话恢复</span></a><a href="12.html"><i>12</i><span>快速打开与跳转面板</span></a><p>使用智能体</p><a href="13.html"><i>13</i><span>支持的智能体</span></a><a href="14.html"><i>14</i><span>在 Orca 中使用 Claude Code</span></a><a href="15.html"><i>15</i><span>如何在 Orca 中使用 GLM-5.2</span></a><a href="16.html"><i>16</i><span>在 Orca 中使用 Codex</span></a><a href="17.html"><i>17</i><span>在 Orca 中使用 Cursor CLI</span></a><a href="18.html"><i>18</i><span>热切换 Codex 账号</span></a><a href="19.html"><i>19</i><span>设置 Antigravity CLI</span></a><a href="20.html"><i>20</i><span>Antigravity 账号</span></a><a href="21.html"><i>21</i><span>设置 Hermes Agent</span></a><a href="22.html"><i>22</i><span>聊天界面（原生聊天）</span></a><a href="23.html"><i>23</i><span>MCP 服务器</span></a><a href="24.html"><i>24</i><span>智能体会话历史</span></a><a href="25.html"><i>25</i><span>智能体休眠</span></a><a href="26.html"><i>26</i><span>用量与速率限制跟踪</span></a><a href="27.html"><i>27</i><span>智能体钩子与记忆</span></a><p>代码评审与交付</p><a href="28.html"><i>28</i><span>差异查看器</span></a><a href="29.html"><i>29</i><span>标注 AI 生成的差异</span></a><a href="30.html"><i>30</i><span>代码来源归属</span></a><a href="31.html"><i>31</i><span>在 Orca 中提交和推送</span></a><a href="32.html"><i>32</i><span>托管平台上的代码审查、议题与 Actions</span></a><a href="33.html"><i>33</i><span>Linear 事项抽屉</span></a><a href="34.html"><i>34</i><span>Jira 事项抽屉</span></a><p>编辑与预览</p><a href="35.html"><i>35</i><span>Monaco 编辑器与自动保存</span></a><a href="36.html"><i>36</i><span>Markdown 富文本编辑器</span></a><a href="37.html"><i>37</i><span>HTML、Mermaid、PDF 与图片查看器</span></a><a href="38.html"><i>38</i><span>文件资源管理器与外部拖放</span></a><p>浏览器与设计模式</p><a href="39.html"><i>39</i><span>工作树专属浏览器</span></a><a href="40.html"><i>40</i><span>设计模式</span></a><a href="41.html"><i>41</i><span>浏览器配置</span></a><p>插件</p><a href="42.html"><i>42</i><span>安装和管理插件</span></a><a href="43.html"><i>43</i><span>添加自定义插件目录</span></a><a aria-current="page" href="44.html"><i>44</i><span>构建插件和插件目录</span></a><p>机器人</p><a href="45.html"><i>45</i><span>机器人快速入门</span></a><a href="46.html"><i>46</i><span>机器人的使用场景</span></a><a href="47.html"><i>47</i><span>机器人的连接器</span></a><a href="48.html"><i>48</i><span>导入机器人</span></a><a href="49.html"><i>49</i><span>机器人的安全性</span></a><p>终端</p><a href="50.html"><i>50</i><span>终端</span></a><p>远程运行与 SSH</p><a href="51.html"><i>51</i><span>Orca 的运行方式</span></a><a href="52.html"><i>52</i><span>SSH 工作树</span></a><a href="53.html"><i>53</i><span>远程 Orca 服务器</span></a><a href="54.html"><i>54</i><span>WSL 主机</span></a><p>命令行与自动化</p><a href="55.html"><i>55</i><span>Orca CLI 概览</span></a><a href="56.html"><i>56</i><span>Orca CLI 命令参考</span></a><a href="57.html"><i>57</i><span>多智能体编排</span></a><a href="58.html"><i>58</i><span>定时自动化</span></a><a href="59.html"><i>59</i><span>操作计算机</span></a><a href="60.html"><i>60</i><span>工作树检查点</span></a><a href="61.html"><i>61</i><span>Orca 技能注册表与 MCP</span></a><p>移动端</p><a href="62.html"><i>62</i><span>移动端配套应用</span></a><a href="63.html"><i>63</i><span>在 Android 上安装 Orca Mobile</span></a><p>通知与收件箱</p><a href="64.html"><i>64</i><span>通知与收件箱</span></a><a href="65.html"><i>65</i><span>智能体动态</span></a><p>实操教程</p><a href="66.html"><i>66</i><span>让三个智能体同时尝试同一任务</span></a><a href="67.html"><i>67</i><span>逐行评审 AI 差异</span></a><a href="68.html"><i>68</i><span>在 10 个工作树之间切换</span></a><a href="69.html"><i>69</i><span>使用设计模式修复界面缺陷</span></a><a href="70.html"><i>70</i><span>通过 SSH 在远程机器上工作</span></a><p>设置参考</p><a href="71.html"><i>71</i><span>设置参考</span></a><a href="72.html"><i>72</i><span>托管配置（MDM）</span></a><p>隐私与遥测</p><a href="73.html"><i>73</i><span>隐私与遥测</span></a><p>故障排查与常见问题</p><a href="74.html"><i>74</i><span>故障排查与常见问题</span></a><a href="75.html"><i>75</i><span>排查 GitHub 错误</span></a></nav>
+<main id="top" class="document"><article><div class="crumb"><a href="../index.html#g42">插件</a>　/　44  /  75</div><h1>构建插件和插件目录</h1><p class="summary">创建 Orca 主题、生成锁定版本的发布包、验证 orca-catalog.json，并与团队共享自定义 Git 目录或发布社区插件。</p><p>本教程会在同一个 Git 仓库中创建名为 <strong>Dusk</strong> 的主题和名为 <strong>Acme Plugins</strong> 的插件目录。团队成员只需添加一次仓库，此后你就可以通过同一目录发布更多插件和更新。</p>
+<p>你需要安装 Git 和 <a href="55.html">Orca CLI</a>，并在本地克隆一个你有权推送的仓库。请从仓库根目录运行命令。Linux 用户请将 <code>orca</code> 替换为 <code>orca-ide</code>。示例使用 <code>acme/orca-plugins</code> 的 <code>main</code> 分支，请将全文中的所有者、仓库 URL 和分支替换为你自己的值。</p>
+<h2 id="create-a-theme">创建主题</h2>
+<div class="sample"><pre><code class="language-bash">orca plugin create ./plugins/dusk --template theme --name "Dusk"
+orca plugin validate ./plugins/dusk
+orca plugin inspect ./plugins/dusk
+</code></pre></div>
+<p>打开 <code>plugins/dusk/orca-plugin.json</code>。此清单指定插件 ID（<code>dusk</code>）、版本、最低 Orca 版本和主题文件路径。在 <code>plugins/dusk/themes/dark.json</code> 中编辑颜色。要试用主题，请在 <strong>Settings → Plugins → ⋯ → Development folders…</strong> 中添加 <code>plugins/dusk</code>，然后在 <strong>Appearance</strong> 中选择 <strong>Dusk</strong>。</p>
+<p>已有插件时，在下文命令中使用它的目录即可。如果插件在单独的仓库中，请先在那里运行发布命令，再回到目录仓库编辑插件目录。</p>
+<h2 id="generate-a-release">生成发布条目</h2>
+<p>生成发布条目<strong>之前</strong>，请先验证修改并提交插件。Orca 从当前 Git 提交（<code>HEAD</code>）中读取文件。未提交的更改不会包含在内。</p>
+<div class="sample"><pre><code class="language-bash">orca plugin validate ./plugins/dusk
+git add plugins/dusk
+git commit -m "Add the Dusk theme"
+orca plugin release-entry ./plugins/dusk
+</code></pre></div>
+<p>CLI 会输出源路径和一个 JSON 发布对象。提交标识准确指定要下载的修订版本。内容哈希可供 Orca 在安装前校验插件目录中的文件。</p>
+<h2 id="write-the-catalog">编写插件目录</h2>
+<p>在仓库根目录下创建 <code>orca-catalog.json</code>，使其与 <code>plugins</code> 目录同级。<strong>请用你运行命令得到的 JSON 对象替换 <code>releases</code> 中的整个对象。</strong> 下方示例中的提交和哈希值来自本地示例。</p>
+<div class="sample"><pre><code class="language-json">{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-catalog.v2.schema.json",
+  "catalogVersion": 2,
+  "name": "Acme Plugins",
+  "owner": "acme",
+  "plugins": [
+    {
+      "id": "acme.dusk",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/acme/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/dusk"
+      },
+      "description": "A dark app theme with violet accents.",
+      "categories": ["themes"],
+      "releases": [
+        {
+          "version": "0.1.0",
+          "commit": "9b496af612708954f05bfcae7b9d3e65f3eb9906",
+          "contentHash": "3971aefce7cc4be19bb0c0ba5b488d64d54e9914e8029881cdd7d82dc425e04e",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Dusk",
+          "contributes": [{ "kind": "themes", "name": "Dusk" }]
+        }
+      ]
+    }
+  ]
+}
+</code></pre></div>
+<ul>
+<li><strong>标识。</strong> 使用插件仓库所有者的小写名称，后接清单中的 ID，例如 <code>acme.dusk</code>。不要在清单中填写 <code>publisher</code>。<code>stablyai</code> 等名称以及以 <code>orca-</code> 开头的插件 ID 为保留项。</li>
+<li><strong>位置。</strong> 将 <code>source.url</code> 设为插件仓库的克隆 URL。将 <code>source.path</code> 设为清单所在目录相对于该仓库根目录的路径。如果清单位于根目录，省略 <code>path</code>。</li>
+<li><strong>版本。</strong> 将生成的各字段作为一个整体保留。<code>source.ref</code> 可以填写分支或标签。每个发布条目的 <code>commit</code> 都需要填写完整提交 SHA。</li>
+</ul>
+<h2 id="validate-and-share">验证并分享</h2>
+<div class="sample"><pre><code class="language-bash">orca plugin validate ./orca-catalog.json
+git add orca-catalog.json
+git commit -m "List Dusk in the plugin catalog"
+git push origin main
+</code></pre></div>
+<p>如果插件位于另一个仓库，请先将发布提交推送到那个仓库。使用者需要拥有两个仓库的访问权限。</p>
+<ol>
+<li>使用你的仓库 URL 和 <code>main</code> <a href="43.html#connect-a-catalog">添加插件目录</a>。</li>
+<li>按 <strong>Acme Plugins</strong> 筛选，打开 <strong>Dusk</strong>。验证来源和版本后安装。如果已加载开发副本，请先从 <strong>Development folders…</strong> 中移除对应文件夹，以便单独测试发布的版本。</li>
+<li>将克隆 URL 和引用分享给团队。如果目录使用 <code>main</code> 分支，还可以直接分享某个插件条目的链接。请将示例中的插件 ID 和 URL 替换为自己的值。</li>
+</ol>
+<div class="sample"><pre><code class="language-text">orca://plugins/acme.dusk?catalog=https%3A%2F%2Fgithub.com%2Facme%2Forca-plugins.git
+</code></pre></div>
+<p>添加陌生的插件目录前，Orca 会先询问。接收者可以在安装前检查插件。</p>
+<h2 id="add-another-plugin-or-update-dusk">添加另一个插件或更新 Dusk</h2>
+<p>要添加<strong>另一个插件</strong>，请为它分配单独的目录和唯一 ID。提交后，针对其目录运行 <code>orca plugin release-entry</code>，再向 <code>plugins</code> 追加一个新对象，其中包含该插件自己的来源和发布条目。</p>
+<p>要发布<strong>新版本</strong>，请在插件清单中提高 <code>version</code>，提交更改并生成新的发布条目。将其插入现有插件的 <code>releases</code> 数组的<strong>首位</strong>。Orca 提供第一个兼容的发布版本，因此当你提高最低 Orca 版本要求时，保留之前的发布条目可让旧客户端继续安装旧版本。</p>
+<p>无论哪种情况，都应重新验证插件目录，提交并推送，然后在 Orca 中使用 <strong>Refresh catalogs</strong> 检查上架条目。</p>
+<h2 id="publish-to-the-community-catalog">发布到社区插件目录</h2>
+<p>如果插件面向公众，请阅读<a href="https://github.com/stablyai/orca/blob/main/docs/reference/plugin-listing-policy.md">上架政策</a>。将 <code>orca-plugin.json</code> 放在公开 GitHub 仓库的根目录，使用 <code>orca plugin validate .</code> 验证，再推送已提交的插件。为该提交打上与清单版本匹配的标签（例如 <code>v0.1.0</code>），推送标签，并为 GitHub 仓库添加 <code>orca-plugin</code> 主题。</p>
+<p><a href="https://github.com/stablyai/orca-community-plugins">社区插件目录</a>自动生成。要发布更改，请在自己的仓库中发布新版本。私有插件请保留在自己的插件目录中。</p>
+<h2 id="examples-and-references">示例与参考</h2>
+<ul>
+<li>对照浏览<a href="https://github.com/stablyai/orca-plugins/blob/main/orca-catalog.json">官方插件目录文件</a>和<a href="https://github.com/stablyai/orca-plugins/tree/main/plugins">各插件文件夹</a>，了解如何通过同一个仓库分发多个插件。</li>
+<li>对比 <a href="https://github.com/stablyai/orca-plugins/tree/main/plugins/midnight-theme">Orca Midnight</a>、<a href="https://github.com/stablyai/orca-plugins/tree/main/plugins/gleam">Gleam 语法高亮</a>和 <a href="https://github.com/stablyai/orca-plugins/tree/main/plugins/excalidraw">Excalidraw 编辑器</a>这些可用示例。</li>
+<li>查阅<a href="https://github.com/stablyai/orca/blob/main/docs/reference/plugin-manifest.md">清单字段</a>和<a href="https://github.com/stablyai/orca/blob/main/docs/reference/plugin-catalog.md">目录字段</a>，包括上架图片和截图。</li>
+<li>开发面板和工作进程时，可参照<a href="https://github.com/stablyai/orca/blob/main/docs/reference/plugin-authoring.md">插件编写指南</a>，或为智能体提供<a href="61.html#orca-plugin-authoring">插件编写技能</a>。</li>
+</ul>
+<div class="next"><a href="43.html"><small>上一篇</small>添加自定义插件目录</a><a href="45.html"><small>下一篇</small>机器人快速入门</a></div>
+<footer><a href="../index.html">文档目录</a> · <a href="../LICENSE">MIT 许可</a> · 非官方中文译本　<a href="#top">回到顶部 ↑</a></footer>
+</article><aside><span>本页目录</span><a class="h2" href="#create-a-theme">创建主题</a><a class="h2" href="#generate-a-release">生成发布条目</a><a class="h2" href="#write-the-catalog">编写插件目录</a><a class="h2" href="#validate-and-share">验证并分享</a><a class="h2" href="#add-another-plugin-or-update-dusk">添加另一个插件或更新 Dusk</a><a class="h2" href="#publish-to-the-community-catalog">发布到社区插件目录</a><a class="h2" href="#examples-and-references">示例与参考</a></aside></main></body></html>

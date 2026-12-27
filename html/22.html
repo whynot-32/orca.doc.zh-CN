@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聊天界面（原生聊天） · Orca 中文文档</title>
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/search.js"></script><script defer src="../assets/reader.js"></script></head>
+<body data-base=""><header><button id="toggle" aria-label="切换目录" aria-expanded="false">☰</button><a class="logo" href="../index.html"><b>Orca</b><span>中文文档</span></a>
+<div id="finder"><input id="orca-search" aria-label="全文搜索" type="search" placeholder="搜索文档、命令或设置…" autocomplete="off"><kbd>/</kbd><div id="results" aria-live="polite" hidden></div></div>
+<div class="toplinks"><a href="../docs/22-聊天界面（原生聊天）.md">Markdown</a> <a href="https://orca.dev/docs/agents/native-chat">英文原文 ↗</a></div></header>
+<nav aria-label="全部章节"><a href="../index.html" class="home">全部文档 <i>75</i></a><p>入门</p><a href="01.html"><i>01</i><span>Orca 是什么？</span></a><a href="02.html"><i>02</i><span>安装</span></a><a href="03.html"><i>03</i><span>第一次同时运行三个智能体</span></a><a href="04.html"><i>04</i><span>从 Conductor 迁移</span></a><p>Orca 核心概念</p><a href="05.html"><i>05</i><span>工作树</span></a><a href="06.html"><i>06</i><span>多仓库项目与任务文件夹</span></a><a href="07.html"><i>07</i><span>orca.yaml 与 .worktreeinclude</span></a><a href="08.html"><i>08</i><span>环境变量与密钥</span></a><a href="09.html"><i>09</i><span>标签页、窗格与分屏布局</span></a><a href="10.html"><i>10</i><span>智能体与会话</span></a><a href="11.html"><i>11</i><span>会话恢复</span></a><a href="12.html"><i>12</i><span>快速打开与跳转面板</span></a><p>使用智能体</p><a href="13.html"><i>13</i><span>支持的智能体</span></a><a href="14.html"><i>14</i><span>在 Orca 中使用 Claude Code</span></a><a href="15.html"><i>15</i><span>如何在 Orca 中使用 GLM-5.2</span></a><a href="16.html"><i>16</i><span>在 Orca 中使用 Codex</span></a><a href="17.html"><i>17</i><span>在 Orca 中使用 Cursor CLI</span></a><a href="18.html"><i>18</i><span>热切换 Codex 账号</span></a><a href="19.html"><i>19</i><span>设置 Antigravity CLI</span></a><a href="20.html"><i>20</i><span>Antigravity 账号</span></a><a href="21.html"><i>21</i><span>设置 Hermes Agent</span></a><a aria-current="page" href="22.html"><i>22</i><span>聊天界面（原生聊天）</span></a><a href="23.html"><i>23</i><span>MCP 服务器</span></a><a href="24.html"><i>24</i><span>智能体会话历史</span></a><a href="25.html"><i>25</i><span>智能体休眠</span></a><a href="26.html"><i>26</i><span>用量与速率限制跟踪</span></a><a href="27.html"><i>27</i><span>智能体钩子与记忆</span></a><p>代码评审与交付</p><a href="28.html"><i>28</i><span>差异查看器</span></a><a href="29.html"><i>29</i><span>标注 AI 生成的差异</span></a><a href="30.html"><i>30</i><span>代码来源归属</span></a><a href="31.html"><i>31</i><span>在 Orca 中提交和推送</span></a><a href="32.html"><i>32</i><span>托管平台上的代码审查、议题与 Actions</span></a><a href="33.html"><i>33</i><span>Linear 事项抽屉</span></a><a href="34.html"><i>34</i><span>Jira 事项抽屉</span></a><p>编辑与预览</p><a href="35.html"><i>35</i><span>Monaco 编辑器与自动保存</span></a><a href="36.html"><i>36</i><span>Markdown 富文本编辑器</span></a><a href="37.html"><i>37</i><span>HTML、Mermaid、PDF 与图片查看器</span></a><a href="38.html"><i>38</i><span>文件资源管理器与外部拖放</span></a><p>浏览器与设计模式</p><a href="39.html"><i>39</i><span>工作树专属浏览器</span></a><a href="40.html"><i>40</i><span>设计模式</span></a><a href="41.html"><i>41</i><span>浏览器配置</span></a><p>插件</p><a href="42.html"><i>42</i><span>安装和管理插件</span></a><a href="43.html"><i>43</i><span>添加自定义插件目录</span></a><a href="44.html"><i>44</i><span>构建插件和插件目录</span></a><p>机器人</p><a href="45.html"><i>45</i><span>机器人快速入门</span></a><a href="46.html"><i>46</i><span>机器人的使用场景</span></a><a href="47.html"><i>47</i><span>机器人的连接器</span></a><a href="48.html"><i>48</i><span>导入机器人</span></a><a href="49.html"><i>49</i><span>机器人的安全性</span></a><p>终端</p><a href="50.html"><i>50</i><span>终端</span></a><p>远程运行与 SSH</p><a href="51.html"><i>51</i><span>Orca 的运行方式</span></a><a href="52.html"><i>52</i><span>SSH 工作树</span></a><a href="53.html"><i>53</i><span>远程 Orca 服务器</span></a><a href="54.html"><i>54</i><span>WSL 主机</span></a><p>命令行与自动化</p><a href="55.html"><i>55</i><span>Orca CLI 概览</span></a><a href="56.html"><i>56</i><span>Orca CLI 命令参考</span></a><a href="57.html"><i>57</i><span>多智能体编排</span></a><a href="58.html"><i>58</i><span>定时自动化</span></a><a href="59.html"><i>59</i><span>操作计算机</span></a><a href="60.html"><i>60</i><span>工作树检查点</span></a><a href="61.html"><i>61</i><span>Orca 技能注册表与 MCP</span></a><p>移动端</p><a href="62.html"><i>62</i><span>移动端配套应用</span></a><a href="63.html"><i>63</i><span>在 Android 上安装 Orca Mobile</span></a><p>通知与收件箱</p><a href="64.html"><i>64</i><span>通知与收件箱</span></a><a href="65.html"><i>65</i><span>智能体动态</span></a><p>实操教程</p><a href="66.html"><i>66</i><span>让三个智能体同时尝试同一任务</span></a><a href="67.html"><i>67</i><span>逐行评审 AI 差异</span></a><a href="68.html"><i>68</i><span>在 10 个工作树之间切换</span></a><a href="69.html"><i>69</i><span>使用设计模式修复界面缺陷</span></a><a href="70.html"><i>70</i><span>通过 SSH 在远程机器上工作</span></a><p>设置参考</p><a href="71.html"><i>71</i><span>设置参考</span></a><a href="72.html"><i>72</i><span>托管配置（MDM）</span></a><p>隐私与遥测</p><a href="73.html"><i>73</i><span>隐私与遥测</span></a><p>故障排查与常见问题</p><a href="74.html"><i>74</i><span>故障排查与常见问题</span></a><a href="75.html"><i>75</i><span>排查 GitHub 错误</span></a></nav>
+<main id="top" class="document"><article><div class="crumb"><a href="../index.html#g13">使用智能体</a>　/　22  /  75</div><h1>聊天界面（原生聊天）</h1><p class="summary">为受支持的编程智能体使用结构化聊天界面，在回复中查看图表、用斜杠调用技能、排队发送追问、查看子智能体并与终端交接。</p><p>聊天界面（Chat UI）包含对话记录、消息输入框和智能体控件。为支持聊天的智能体选择 Chat 后，符合条件的新会话会使用 Orca 的<strong>结构化聊天</strong>。这种模式能与智能体直接通信，并在 Orca 内保存会话状态，以便应用重启后恢复标签页和对话。</p>
+<p>结构化聊天支持 <strong>Claude</strong>、<strong>Codex</strong>、<strong>Grok</strong>、<strong>OpenCode</strong>（含 2.x）、<strong>Pi</strong>、<strong>OMP</strong>、<strong>Antigravity</strong>、<strong>GitHub Copilot</strong>、<strong>Kimi Code</strong>、<strong>Cursor</strong>、<strong>Hermes</strong>、<strong>Kiro</strong>、<strong>Goose</strong>、<strong>Auggie</strong>、<strong>Gemini CLI</strong>、<strong>Factory Droid</strong>、<strong>Kilo Code</strong>、<strong>MiMo Code</strong>、<strong>Qwen Code</strong>、<strong>Muse Code</strong> 和 <strong>DeepSeek Harness</strong>。尚未实现结构化聊天的智能体以及 WSL 或 SSH 会话使用基于终端的聊天界面或直接使用终端。</p>
+<p>已有的基于终端的聊天会把终端中运行的智能体输出展示为对话记录。这些会话会保留原有形式。更改某个智能体的 Chat 或 CLI 选项不会转换现有会话。</p>
+<h2 id="choose-chat-or-cli">选择 Chat 或 CLI</h2>
+<p>所有人都可以使用聊天界面。打开 <strong>Settings → Chat UI</strong> 或 <strong>Settings → Agents</strong>，为各个支持的智能体选择 Chat 或 CLI。<strong>Installed</strong> 列表的每一行都有 <strong>Chat | CLI</strong> 选项，也可以为未单独指定的智能体设置全局默认值。</p>
+<p>在首次启动的引导流程中，你可以选择 Chat UI 或 Terminal，选择智能体，并为该配置安装技能。首次引导默认选中 Chat。老用户保留原有的启动偏好，现有对话保留原有界面。各智能体的选择适用于桌面端发起的启动操作，包括通过 CLI、编排功能或手机转发的启动请求。某些智能体（如 Claude 和 Codex）的聊天功能依赖 Orca 下载的程序，展开对应行即可查看下载信息。</p>
+<h2 id="structured-chat">结构化聊天</h2>
+<p>结构化聊天适用于本地 macOS、Linux 和原生 Windows 上符合条件的会话，也适用于由已配对的<a href="53.html">远程 Orca 服务器</a>管理的工作区。WSL 和 SSH 会话继续使用基于终端的聊天界面，尚未实现结构化聊天的智能体继续使用终端。已有终端会话保持不变。</p>
+<h3 id="agent-specific-requirements--behavior">各智能体的要求和行为</h3>
+<ul>
+<li><strong>GitHub Copilot</strong> 需要安装 Copilot CLI 1.0.88 或更高版本并登录。启动后会显示模型，无法选择模型的套餐使用 <strong>Auto</strong>。在受支持的 Copilot CLI 终端会话中，可以选择 <strong>Resume in New Chat</strong>。Copilot 聊天提供 Build 和 Plan 模式。<strong>Approve for me</strong> 需要 CLI 1.0.119 或更高版本。</li>
+<li><strong>Kimi Code</strong> 需要安装 Kimi Code 2.5.0 或更高版本并登录。</li>
+<li><strong>Qwen Code</strong> 需要 Qwen Code 0.16.0 或更高版本，沿用主机的 Qwen 设置和登录状态。权限选项包括 Ask、Accept edits、Approve for me 和 Full access。</li>
+<li><strong>Muse Code</strong> 需要 Muse Code 1.4.25 或更高版本，使用主机上 <code>muse login</code> 的登录状态。权限选项包括 Ask 和 Full access。选择 Ask 时，请求会交给你处理，跳过 Muse 的自动审核。Muse 在执行 Shell 命令前会询问你，编辑工作区和临时目录中的文件时则不会询问。即使你已批准某条命令，沙盒仍可能阻止它写入其他位置。Muse 仅在已信任的文件夹中加载项目规则和 MCP 服务器。请在 Muse 中选择推理强度。</li>
+<li><strong>Kiro</strong> 需要 Kiro CLI 3.1.0 或更高版本，沿用主机的 Kiro 登录状态。</li>
+<li><strong>Gemini CLI</strong> 需要 Gemini CLI 0.68.0 或更高版本。如果尚未登录，请先通过 CLI 登录。</li>
+<li><strong>Goose 和 Auggie</strong> 的聊天功能分别使用主机上配置的 Goose 服务商和凭据，以及主机的 Auggie 登录状态。Auggie 聊天不提供权限模式选项。</li>
+<li><strong>DeepSeek Harness</strong> 通过官方的 <code>@deepseek-ai/dsh</code>（<code>dsh --profile acp</code>）运行结构化聊天和机器人。</li>
+<li><strong>Hermes</strong> 需要在工作区主机上安装 Hermes 0.23.0 或更高版本。从 New Tab 菜单启动，或在<a href="24.html">智能体会话历史</a>中对终端对话使用 <strong>Resume in New Chat</strong>，即可在原工作区和原配置下恢复。导入很长的对话时，界面显示近期消息，Hermes 仍保留完整对话。SSH 工作区不支持 Hermes 聊天，已配对的远程 Orca 服务器支持。Hermes 网关停止后，首次启动聊天可能需要一分钟。</li>
+<li><strong>Cursor</strong> 沿用主机的 Cursor 登录状态。必要时选择 <strong>Sign in</strong>，然后在输入框中选择模型以及该模型提供的推理强度和 Fast 选项。Ask 模式会在执行命令前询问，Full access 则会自动批准命令。参见<a href="17.html">在 Orca 中使用 Cursor CLI</a>。</li>
+<li><strong>Antigravity</strong> 使用 Google 的 <code>agy</code> CLI（参见<a href="19.html">配置 Antigravity CLI</a>）。如果聊天主机尚未安装 <code>agy</code>，可以在聊天中选择 <strong>Install</strong>，在终端中运行 Google 的安装程序，然后选择 <strong>Check again</strong>。在 <strong>Settings → Antigravity → Sign in with</strong> 中，可以选择 Google 账号、<strong>Gemini API key</strong>（粘贴并保存，或在启动环境中提供 <code>GEMINI_API_KEY</code>）或使用应用默认凭据的 <strong>Google Agent Platform</strong>（在聊天主机上运行 <code>gcloud auth application-default login</code>，项目和位置可选）。Orca 在该主机上加密存储已保存的密钥。保存或移除密钥会重启正在运行的 Antigravity 聊天。</li>
+</ul>
+<h3 id="environment-appearance-and-permissions">环境、外观和权限</h3>
+<p><strong>Use your shell environment</strong> 决定新建或恢复结构化聊天时传入哪些变量。此设置默认开启，聊天会收到登录 Shell 导出的变量。关闭后，除了 <code>PATH</code>、区域设置、<code>SSH_AUTH_SOCK</code> 等基本 Shell 变量外，只允许传入你指定名称的变量。基于终端的聊天继续使用终端的 Shell。</p>
+<p>结构化聊天会使用<a href="71.html#agents">设置 → 智能体</a>中为相应智能体保存的 <strong>Command</strong> 和 <strong>Arguments</strong> 来启动它。可在<a href="71.html#chat">设置 → 聊天界面</a>中调整结构化聊天的字体、文字大小、代码字号、宽度和对比度，也可开启 <strong>Match terminal interface</strong> 来跟随终端字体和颜色，包括后续的主题变化。该窗格中的 <strong>Inline visuals</strong> 允许智能体直接在回复中绘制图表、示意图和设计草图，桌面和手机端都能使用。需要更大空间时，可以在独立标签页中打开图形。深色模式下，Mermaid 图表会跟随聊天主题。内嵌图形支持 Claude、Codex、Pi、OMP、Grok、OpenCode、Copilot、Antigravity、Cursor、Auggie、Droid、Kiro、Kilo Code、MiMo Code、DeepSeek Harness、Qoder CLI China 和 <a href="21.html#the-hermes-gateway">Hermes</a>（Hermes 0.23.1 及以上版本，需要 Orca 的 Hermes 钩子和插件提示词区段支持）。某些智能体的指令需要写入工作区的持久文件（<code>GEMINI.md</code>、<code>QWEN.md</code>、<code>.goosehints</code>、<code>.cline/rules</code>、<code>.kimi-code/AGENTS.md</code>、<code>AGENTS.local.md</code>、<code>CODEBUDDY.local.md</code>）。Orca 对这些智能体跳过内嵌图形功能，避免在仓库中引入额外改动。</p>
+<p>在 <strong>Settings → Agents</strong> 中，为 Claude 和 Codex 新建的终端和结构化聊天会话选择 <strong>Manual</strong>、<strong>Auto</strong> 或 <strong>Yolo</strong>。<strong>Auto</strong> 允许支持该模式的智能体自行批准常规操作。对于不支持 Auto 的智能体，可在 <strong>Other agents</strong> 中选择 Manual 或 Yolo。更改默认值或切换模型时，已有聊天会保留自己的模式。</p>
+<ul>
+<li>如果 Codex 自动审核拒绝了某项操作，聊天中会解释原因，并提供 <strong>Approve once</strong>，允许你仅批准此次操作。</li>
+<li>在 Claude 聊天中，<strong>Full access</strong> 还会批准由你自己的 <code>ask</code> 规则或返回 <code>ask</code> 的钩子发起的请求。返回 <code>deny</code> 的钩子仍然可以阻止操作。如果某条 <code>ask</code> 规则或钩子保护着重要内容，请使用 <strong>Approve for me</strong> 或其他仍会将 Claude 请求交给你处理的模式。</li>
+<li>在 <strong>Ask</strong> 模式的 Codex 聊天中，Orca 会将工作区访问权限保持为只读，直到 Codex 提出编辑请求。批准后即可执行编辑，也可以在工作需要时以 <strong>Approve for me</strong> 或 <strong>Full access</strong> 模式启动聊天。权限选择在下一轮生效，正在执行的工作沿用启动时的权限。</li>
+</ul>
+<h3 id="restart-resume-and-deleting-chats">重启后恢复和删除聊天</h3>
+<p>全新安装时，Orca 重启后默认自动恢复工作中的聊天。老用户保留已保存的选择，从未选择过的配置仍为关闭状态。可在 <strong>Settings → Chat UI → Behavior</strong> 中更改。关闭自动恢复后，重新连接时 Orca 会询问是否恢复中断的结构化聊天。你可以先关闭对话框，稍后通过状态栏中的 <strong>chats to resume</strong> 重新打开。没有可恢复的聊天时，该项会消失。主动关闭的聊天标签页会保持关闭，不会在右侧重新出现。</p>
+<p>你可以从侧边栏中的聊天行、机器人的 <strong>Chats</strong> 标签页或<a href="24.html">智能体会话历史</a>永久删除 Orca 聊天。删除正在运行的聊天会使其停止，但由它启动的工作进程会继续运行。机器人的活动 Home Chat 和群聊房间无法这样删除。</p>
+<h2 id="fork-a-response-and-use-plan-mode">从回复创建分支和使用 Plan 模式</h2>
+<p>在结构化聊天中，将鼠标悬停在已完成轮次的最后一条回复上，选择 <strong>Fork from this response</strong>。Orca 会在原聊天旁打开新聊天，保留截至该轮的对话，并沿用相同的工作区、智能体、模型和权限模式。如果智能体自身无法从回复创建分支，Orca 会将对话带入新聊天。移动端的分支操作位于 Copy 旁边。原聊天保持不变。</p>
+<p>使用 <code>/fork</code> 可从最新回复创建分支。在支持的聊天中，使用 <code>/btw</code> 或 <code>/side</code> 可在原聊天旁的分支中追问其他问题，原聊天会继续运行。输入框会为草稿显示 <strong>Side chat</strong> 标签。若聊天创建了拉取请求或向其推送了更改，对话中还可以显示其 CI 结果。</p>
+<p>在 Claude 或 Codex 结构化聊天中，从斜杠菜单选择 <code>/plan</code> 可进入 <strong>Plan</strong> 模式。此选择从下一个新轮次开始生效，重新打开聊天时仍会保留。使用 Plan 标签上的退出操作可返回 Build 模式，Codex 还提供 <code>/default</code>。Plan 模式与权限相互独立，请按工作需要选择权限级别。聊天偏好设置参见<a href="71.html#chat">设置 → 聊天界面</a>。</p>
+<p>你也可以输入 <code>/plan</code> 并紧接着写下提示词，一步完成进入 Plan 模式和发送消息。在 Codex 聊天中，输入 <code>/default</code> 并附上提示词即可返回 Build 模式并发送提示词。</p>
+<h2 id="continue-a-conversation-in-chat-or-the-terminal">在聊天或终端中继续对话</h2>
+<p>要以另一种形式打开已保存的对话，请按以下步骤操作。</p>
+<ol>
+<li>在右侧边栏打开 <strong>Agent Session History</strong>。</li>
+<li>打开对话的菜单。</li>
+<li>对于受支持的 CLI 对话，选择 <strong>Resume in New Chat</strong>。对于受支持的聊天对话，选择 <strong>Resume in New Terminal</strong>。</li>
+</ol>
+<p>这两项操作都会在新标签页打开对话副本，原对话保持不变。例如，<strong>Resume in New Terminal</strong> 会将 Claude 或 Codex 聊天复制到新的 CLI 会话。能否使用取决于智能体、已保存的对话和执行主机，并非所有会话都支持。对话一旦由结构化聊天专用，请从聊天中继续该会话，不要使用终端的 <strong>Resume</strong>。较早的 Orca 版本将这两项操作称为 <strong>Resume in New Native Chat</strong> 和 <strong>Resume in New CLI</strong>。</p>
+<p>也可以右键单击已打开的智能体标签页。</p>
+<ul>
+<li>在结构化聊天标签页中，<strong>Open a copy in terminal</strong> 会使用对话副本启动新的终端智能体。原聊天会保留自己的会话和所有正在进行的工作。</li>
+<li>在受支持的终端智能体标签页中，<strong>Resume in New Chat</strong> 会将对话转移到新的结构化聊天。如果智能体仍在运行，其终端将关闭。终端窗格标题栏中也有执行相同操作的聊天按钮。</li>
+</ul>
+<p>这些续接操作也适用于已配对且支持从对话历史恢复的<strong>远程 Orca 服务器</strong>上的对话。聊天及其历史记录会留在该服务器上。没有 Orca 运行时的直连 SSH 工作区不支持此操作。如果旧服务器上无法使用，请同时更新服务器和客户端。</p>
+<p>如果终端智能体仍占用该对话，Orca 会要求你先将其停止或退出，再从 <strong>Agent Session History</strong> 继续。选择在聊天中继续不会强制终止终端智能体。</p>
+<p>使用聊天标题栏或标签页右键菜单中的 <strong>Hand off to agent</strong> 可以把工作交给另一个智能体。Claude 或 Codex 聊天达到用量上限且已知重置时间时，<strong>Settings → Chat UI → Behavior</strong> 下的 <strong>Continue chats automatically when a usage limit resets</strong> 默认开启。用量重置后，Orca 会发送继续执行的消息。可在用量限制提示中选择 <strong>Don't continue</strong>，取消该聊天的自动继续。此设置属于运行智能体的主机。已关闭的聊天或休眠中的工作区会等到重新打开或唤醒后再继续。用量重置已超过 24 小时时，需要手动继续。</p>
+<h2 id="switch-an-existing-terminal-backed-chat">切换现有的基于终端的聊天</h2>
+<p>结构化聊天标签页没有可直接切换的终端视图。请使用上文的 <strong>Open a copy in terminal</strong>。</p>
+<p>基于终端的聊天用于展示正在终端中运行的智能体，因此切换视图不会创建新会话。使用窗格标题栏的 <strong>Show terminal</strong> 按钮，或标签页菜单中的 <strong>Continue in terminal</strong>，即可返回终端。在支持此功能的终端窗格中右键单击，可选择 <strong>Continue in chat</strong>，以对话记录形式查看同一个终端会话，不会创建结构化聊天。</p>
+<p>也可以通过 <strong>Settings → Shortcuts</strong> 中的 <strong>Switch between Chat UI and terminal</strong> 切换同一个基于终端的会话。macOS 默认快捷键为 <code>Cmd+Shift+J</code>，Windows/Linux 为 <code>Ctrl+Shift+F11</code>。在 Windows/Linux 上，若 <strong>Search everything</strong> 没有占用 <code>Ctrl+Shift+J</code>，或在终端优先的快捷键策略下从终端输入该组合键，也能完成切换。</p>
+<h2 id="composer">消息输入框</h2>
+<ul>
+<li>输入并发送消息，也可以停止正在执行的轮次。主机支持时，可以附加文件或图片。把文件从文件树或桌面拖到输入框或聊天窗格内的任意位置，就能以智能体可读的路径添加它们。新版本地 Codex 聊天支持通过应用菜单或剪贴板粘贴图片。发送前，待发送的图片显示为可移除的缩略图，打开缩略图可放大预览。附加文件会以文件名标签显示在输入框中。只要主机支持恢复，未发送的草稿文字和附件会在断开和重新连接后保留在该窗格中。同一会话重新连接时，已加载完成的对话记录也会留在屏幕上，无须面对空白页面等待重新加载。桌面端和移动端均支持此功能。</li>
+<li>打开聊天中的图片，选择 <strong>Annotate</strong>，可以放置带编号的标记点或画框并添加备注。关闭查看器后，标注后的图片和备注会添加到草稿中。准备好后再发送消息。</li>
+<li>对于聊天回复中链接的本地视频，在媒体查看器中打开链接，暂停在某个时刻，选择 <strong>Annotate</strong> 即可添加标记点或方框并写下备注。关闭查看器后，每个带备注的视频帧都会生成一张标注图片，随备注一同添加到草稿中。准备好后再发送消息。远程聊天或在输入框中附加的视频不支持视频帧备注。</li>
+<li>在文件编辑器或终端中选中文字，从右键菜单选择 <strong>Add to chat</strong>，或在 Markdown 预览中选中文字后使用浮动的 <strong>Add to chat</strong> 按钮。选择工作区中的智能体或 <strong>New agent</strong>。Orca 会将引用的选区及其来源插入目标输入框，暂不发送。在启用了右键粘贴的终端中，使用 <code>Ctrl</code> 加右键单击打开菜单。</li>
+<li>在草稿中输入 <code>@</code>，选择工作区文件或文件夹，将其作为智能体可读的路径插入。桌面端与移动端的聊天界面会显示相同的建议弹窗。</li>
+<li>要回复某条已送达的消息，请在消息上或其右键菜单中选择 <strong>Reply</strong>。输入框会显示回复栏，单击可返回原消息，使用 <strong>×</strong> 或 <code>Escape</code> 可取消回复并保留草稿。Orca 会随下一条消息发送一段简短的引用。</li>
+<li>在 macOS 上按 <code>Cmd+F</code>，在 Windows/Linux 上按 <code>Ctrl+F</code>，可搜索该聊天已保存的全部历史记录。选中智能体回复的一部分并选择 <strong>Add to chat</strong>，即可将其引用到输入框中。草稿为空时按上下方向键可以调出发过的各条提示词。</li>
+<li>按 <code>Enter</code> 发送，按 <code>Shift+Enter</code> 或 <code>Option+Enter</code> / <code>Alt+Enter</code> 换行。为避免编写较长提示词时提前发送，可在 <strong>Settings → Chat UI → Behavior</strong> 中将 <strong>Send messages with</strong> 设为 <code>Cmd+Enter</code> / <code>Ctrl+Enter</code> 或 <code>Shift+Enter</code>。此后，单独按 <code>Enter</code> 即可换行，<code>Option+Enter</code> / <code>Alt+Enter</code> 也仍能换行。若选择 <code>Cmd+Enter</code> / <code>Ctrl+Enter</code>，则用 <code>Cmd+Option+Enter</code> / <code>Ctrl+Alt+Enter</code> 执行下文中 <code>Cmd+Enter</code> / <code>Ctrl+Enter</code> 的操作。</li>
+<li>默认情况下，智能体工作时按 <code>Enter</code> 发送的消息会排队，以卡片形式显示在输入框上方。消息会在本轮结束后发送。你也可以选择 <strong>Steer</strong> 将它送入正在执行的轮次，或编辑、删除它。即使智能体正在向你提问，也可以原地编辑排队的消息。拖动卡片可以调整顺序。编辑时可以使用完整的输入框功能，包括图片、技能和 <code>@</code> 文件。移动端的输入框上方也有相同的卡片。按 <code>Cmd+Enter</code> / <code>Ctrl+Enter</code> 可直接将消息发到当前轮次。输入框为空时，该快捷键会把队首消息送入当前轮次。也可以关闭 <strong>Settings → Chat UI → Behavior</strong> 中的 <strong>Queue follow-ups</strong>，将默认行为反过来。在移动端，长按 Send 可选择 Queue 或 Steer，轻点则遵循主机设置。旧版客户端或不支持队列的主机会立即发送。如果某轮失败，排队的后续消息会暂停，以免重复遇到相同错误。你可以使用 <strong>Resume</strong> 发送队首消息，单独发送某条排队消息，或发送新消息。某轮成功后，剩余队列会继续处理。再次失败时，队列会再次暂停。排队的消息会保留所选智能体及选项，应用重启后也可以恢复。</li>
+<li>支持此功能的主机有至少两条消息排队时，可在桌面端或已配对的移动端选择 <strong>Send all</strong>，按队列顺序将它们合并为一轮发送，即使智能体正在工作也可以。无法使用时，队列标题栏会说明原因。</li>
+<li><strong>Stop</strong> 会结束本轮。对于 Claude，后台任务栏中列出的后台命令和子智能体会继续运行，可以在该栏中停止它们。以下情况会使 Orca 结束整个 Claude 进程及其后台工作：任务栏中没有可停止的任务、部分后台工作未列出、定时任务或 <code>/goal</code> 正在运行、处于群聊中、使用旧版 Claude Code，或第二次点击 Stop 时回复仍在生成。如果 Codex 拒绝或一直不回应停止请求，Orca 也会将其终止。聊天明确提示未发送的消息会保持未发送状态，直到你选择 <strong>Retry</strong>。已通过 Steer 送入当前轮次的消息绝不会重复发送。发出的消息在主机确认前显示 <strong>Sending…</strong>，投递失败时显示 <strong>Not sent</strong> 及原因。因 Orca 崩溃或退出而中断的回复会显示为已结束的轮次，并附上一条说明。如果 Orca 必须主动中断回复，会注明原因并提供 <strong>Continue</strong>。继续时会先要求智能体检查上一步是否完成。</li>
+<li>在已发送消息上使用 <strong>Rewind to here</strong>（悬停操作栏中的撤销操作），可将对话回退到该处。消息会回到输入框，供你编辑后重新发送。回退要求智能体处于空闲状态，且没有事项等待你处理。Codex 会回退整个轮次。如果有可用的工作区文件快照，还可以勾选 <strong>Also rewind workspace files</strong>，这会同时撤销自该轮起智能体和人工对文件所做的修改。未勾选时，磁盘上的文件改动会保留。恢复文件前，请停止该工作区中其他正在运行的聊天。</li>
+<li>在新版 Codex 结构化聊天中，正在执行的工具调用会显示实时进度。工具完成后，其活动会收起为紧凑的一行，展开即可检查命令或结果输出。</li>
+<li>工具行会说明实际执行的操作，包括 MCP 和网页搜索等，不显示内部操作名称。可以在对应行停止单个运行中的任务，会话中的其他任务不受影响。</li>
+<li>在 Claude 和 Codex 聊天中，工具可以在调用记录下方显示交互式 MCP 应用。根据应用提供的功能，你可以与其交互、全屏打开或向聊天回传消息。桌面客户端中的应用还可能提供保存文件的选项。</li>
+<li>较长的已发送消息可通过开关展开和收起。回复之间连续的思考和工具调用会折叠成可展开的一行，便于阅读内容繁多的对话。</li>
+<li>如果智能体提出带编号选项的问题，按数字键作答即可。Orca 会进入下一题。</li>
+<li>使用窗格操作可拆分聊天界面，或将其移到其他窗格，同时保留原会话。</li>
+<li>Claude 和 Codex 成功完成的编辑可以在当前轮次中显示为包含行数的文件变更摘要。选择某个文件即可在原处加载其补丁。智能体对文件的编辑也会显示为内嵌差异卡片。单击对话记录中的文件路径或链接，可在 Orca 中打开。</li>
+<li>在结构化聊天中，<code>/clear</code> 会在同一窗格中开始新对话，将先前对话保留在历史记录里。<code>/compact</code> 要求智能体压缩当前对话的上下文，以便继续工作。Claude、Codex、Grok、OpenCode 和 OMP 均支持该命令。智能体工作期间发送的 <code>/compact</code> 会进入队列等待执行。</li>
+<li>如果发送消息时 Orca 或智能体重启，Orca 会检查服务商的对话记录。若能确认消息已送达，就会完成发送状态的更新。若能确认未送达，则会提供 <strong>Retry</strong>。如果记录不足以判断，Orca 会保留未确认标记，避免重复发送。</li>
+<li>如果 Orca 能生成名称，新聊天会根据第一条消息命名。否则会保留 <strong>Claude Chat</strong> 或 <strong>Codex Chat</strong>。默认由该聊天使用的智能体和账号生成名称。可通过 <strong>Settings → Chat UI → Chat naming → Advanced</strong> 选择其他命名智能体，也可从结构化聊天标签页的操作菜单重命名。关闭标签页后，你设置的名称仍会保留在<a href="24.html">智能体会话历史</a>、手机和其他窗口中。</li>
+<li>在草稿开头或空白字符之后输入 <code>/</code>，即可打开按组排列的斜杠命令和已发现的<strong>技能</strong>列表。选择器会插入该智能体需要的标记（Claude 使用 <code>/skill</code>，Codex 使用 <code>$skill</code>）。<code>$</code> 不再打开单独的选择器。在句子中间选择命令只会补全标记，不会发送整段草稿。命令和技能目录会根据智能体变化，并与移动端聊天界面共享。在桌面端，如果已安装的 Claude CLI 提供命令说明和参数提示，Claude 命令行会显示这些信息。</li>
+<li>在结构化聊天中选择 <code>/mcp</code>，可以在发送首条消息前查看 MCP 服务器。发送消息时才会建立连接。聊天开始后，Claude 和 Codex 会报告实时状态，其他受支持的智能体可能不报告连接状态。可在面板中使用可用操作来登录、重新连接或启用和停用服务器。在已配对的主机上登录时，可能需要粘贴浏览器回调地址。参见 <a href="23.html">MCP 服务器</a>和<a href="61.html#mcp-servers">技能注册表与 MCP</a>。</li>
+<li>智能体自身的命令会直接转发给它处理，聊天界面不会拒绝这些命令。其中包括 Claude 的 <code>/init</code>、<code>/review</code> 和 <code>/help</code>，以及 Codex 的 <code>/goal &lt;objective&gt;</code>。Orca 仍会自行处理 <code>/clear</code> 和 <code>/compact</code> 等对话命令。</li>
+<li>当智能体提供相关功能时，可以使用<strong>模型</strong>和选项标签（思考深度、<strong>Fast mode</strong> 以及其他智能体特有的会话选项）。当服务商提供许多模型时，可用 <strong>Search models…</strong> 字段筛选。快速模式开关取决于服务商和模型。只有当前智能体报告支持时，Orca 才显示该开关，并保留服务商支持的路由方式。<strong>Claude</strong> 的模型选项来自<strong>该主机上安装的 Claude CLI</strong>，没有写死在列表里。因此，更新 CLI 后即可看到新模型。<strong>Codex</strong> 支持直接从标签选择模型（发送 <code>/model &lt;id&gt;</code>）。单独输入 <code>/model</code> 仍会打开智能体的选择器，速度选项中还提供 <strong>Ultrafast</strong>。<strong>Grok</strong> 提供<strong>模型</strong>（启动时用 <code>-m</code>，会话中用 <code>/model</code>）和<strong>推理强度</strong>（启动时用 <code>--reasoning-effort</code>，会话中用 <code>/effort</code>）设置。模型列表从已登录的 Grok CLI（<code>grok models</code>）中查询，已停用的模型 ID 会自动从选择器消失。强度选项随模型变化，Grok 4.6 提供 <strong>Extra high</strong>，Grok 4.5 最高为 <strong>High</strong>。<strong>智能体进程启动之前</strong>，输入框会显示首次启动时生效的预设选项，如模型和推理强度等。进程启动后，在会话准备就绪前，仅影响运行中轮次的标签会保持禁用或显示相应提示。结构化聊天中的实时设置会传给智能体会话，基于终端的聊天则会传给当前标签页中的 CLI。</li>
+<li>在新版 <strong>Claude</strong> 结构化聊天中，模型和推理强度控件旁的圆环表示对话占用的上下文窗口比例。打开它可查看词元数量和消息、工具、记忆文件等上下文所占空间。这个圆环在轮次执行过程中实时更新，重新打开聊天后仍可查看。<strong>OMP</strong> 聊天也会显示同样的明细，每轮结束时刷新。</li>
+<li>如果 Codex、Pi 或 OMP 尚未登录，它们会在你发送消息前提示，并保持 <strong>Send</strong> 可用。你可以提前处理登录问题，无须等到该轮失败。</li>
+</ul>
+<p>在较长的结构化对话中，对话记录边缘会显示消息导航条，每条用户提示词对应一个标记。悬停或聚焦可预览提示词，选择标记即可跳回相应轮次。历史记录很长时，导航条会抽样显示，保持紧凑。</p>
+<p>在 <strong>Settings → Chat UI → Behavior</strong> 中，可以设置发送消息时是否调整滚动位置，以及空闲聊天智能体何时停止。选择 <strong>Never</strong> 即可让它们一直运行。停止空闲智能体不会删除对话。窗格标题栏还提供聊天宽度控件。</p>
+<p>向上滚动可阅读更早的消息。聊天界面会在滚动到顶部之前加载更早的历史记录。某页加载失败时，请使用该处的重试按钮。在桌面端，将鼠标悬停在已发送的文本消息上，即可使用时间戳旁的按钮复制消息。</p>
+<p>如果同一对话还在某个可能继续写入内容的终端中打开，聊天界面会避免同时发送消息。请先退出该终端中的智能体或关闭终端，再从聊天中发送。对于 Claude 和 Codex，只要 Orca 能确认终端智能体已退出，就可以保留终端标签页。</p>
+<p>聊天中的围栏代码块和 Shell 命令会进行语法高亮，每个围栏代码块都有 <strong>Copy code</strong> 按钮。它只复制代码片段，不包含周围的消息。</p>
+<h2 id="follow-agent-work">跟踪智能体的工作</h2>
+<p>在主轮次执行期间和结束后，结构化聊天都会显示委派出去的工作和后台工作。</p>
+<ul>
+<li>工作进行时，后台任务栏会一直显示。摘要会统计智能体、Shell、监视器、工作流和其他任务的数量。展开后即可分组查看名称、状态圆点和已用时间。Claude 或 Codex 的各个子任务会一直显示到自身工作结束。展开可查看任务和结果，子智能体还会作为缩进行出现在侧边栏的会话下方。在 Codex 聊天中，可以从对应行停止后台命令或子智能体，而不影响会话中的其他工作。Grok 聊天能列出和停止它留在后台运行的命令。Grok 和 Pi 也会为子智能体单独显示一行。</li>
+<li>在成员列表、活动栏或侧边栏中选择子智能体，可在专用视图中查看其任务、实时步骤和最终回复。使用 <strong>Back to main agent</strong> 或 <code>Escape</code> 可返回原来的对话记录位置。成员列表还显示模型、当前工作和结果。</li>
+<li>Claude 子智能体等待权限批准时，子行会标明正在等待，父会话也会显示为 <strong>waiting</strong>，而非 <strong>blocked</strong>。这与 CLI 报告子智能体请求批准的方式一致。</li>
+<li>如果结构化聊天在某轮中途暂停并请求批准或输入，Orca 会像对其他等待中的智能体一样发出提醒，无须一直盯着对话记录。</li>
+<li>Claude 的 <code>TodoWrite</code> 和 Codex 的 <code>update_plan</code> 更新会显示为内嵌清单。输入框上方的可折叠进度面板也会显示最新计划。</li>
+<li>当前的 Codex 目标及其状态显示在输入框上方。使用该处的目标控件可暂停、恢复、清除或展开目标。输入 <code>/goal</code> 可将接下来的草稿作为目标发送。</li>
+<li>正在运行的轮次在对话记录末尾有一条活动记录。<strong>Thinking</strong> 表示当前轮次正在推理。执行命令等服务商活动会优先显示。已完成或中断轮次的耗时在重新加载和应用重启后仍会保留。如果 Orca 未观察到轮次结束，就会省略耗时，不做估算。</li>
+<li>设置、暂停、阻塞、完成、停止或清除 Codex 目标时，变化会在对话记录中单独显示。重复的统计更新不会添加重复记录。</li>
+<li>某轮结束时，其标题栏可以汇总变更文件的去重数量以及新增和删除的行数。展开即可查看已有的差异卡片。已响应的批准卡片和问题卡片会保留下来，记录你选择的答案。</li>
+<li>完成的轮次会折叠到只显示答案。如果智能体报告某轮失败，该轮即告结束，界面不再显示为运行中。</li>
+</ul>
+<p>结构化聊天在后台成功完成时，Orca 会将它的标签页和工作区标为未读。此操作不会发送桌面通知或播放声音。其他提醒控制项参见<a href="64.html">通知与收件箱</a>。</p>
+<p>从斜杠命令选择器中选取技能后，它会以标签形式保留在草稿中。手动输入或粘贴的技能名称仍为普通文本。安装和更新方法参见 <a href="61.html">Orca 技能</a>。</p>
+<h2 id="questions-from-the-agent">智能体提出的问题</h2>
+<p>Claude 显示 <strong>AskUserQuestion</strong> 或类似的结构化权限请求或问题卡片时，聊天界面会直接在对话记录中呈现问题卡片。你可以通过输入区域作答，问题不会被折叠为普通工具调用。使用卡片上的 <strong>Submit</strong> 确认。此功能既支持本地窗格，也支持在已配对的<a href="53.html">远程 Orca 服务器</a>或无界面主机上运行的智能体。</p>
+<h2 id="availability">可用性</h2>
+<p>桌面端的聊天界面适用于受支持的本地和远程（已配对服务器）智能体会话。可用智能体和操作取决于执行主机和客户端的能力。使用较旧的配对主机或不支持的启动方式时，仍可能在终端中打开。<a href="62.html">移动端配套应用</a>为已配对的会话沿用了聊天式对话记录的展示方式，上述菜单步骤适用于桌面应用。</p>
+<blockquote>
+<p><strong>选择聊天还是终端？</strong> 聊天界面展示消息、工具活动、图形和文件链接等对话内容。终端会显示智能体输出的全部内容，包括每一行状态信息。两者都得到完整支持，你可以在 <strong>Settings → Agents</strong> 中为任意智能体切换这两种界面。</p>
+</blockquote>
+<div class="next"><a href="21.html"><small>上一篇</small>设置 Hermes Agent</a><a href="23.html"><small>下一篇</small>MCP 服务器</a></div>
+<footer><a href="../index.html">文档目录</a> · <a href="../LICENSE">MIT 许可</a> · 非官方中文译本　<a href="#top">回到顶部 ↑</a></footer>
+</article><aside><span>本页目录</span><a class="h2" href="#choose-chat-or-cli">选择 Chat 或 CLI</a><a class="h2" href="#structured-chat">结构化聊天</a><a class="h3" href="#agent-specific-requirements--behavior">各智能体的要求和行为</a><a class="h3" href="#environment-appearance-and-permissions">环境、外观和权限</a><a class="h3" href="#restart-resume-and-deleting-chats">重启后恢复和删除聊天</a><a class="h2" href="#fork-a-response-and-use-plan-mode">从回复创建分支和使用 Plan 模式</a><a class="h2" href="#continue-a-conversation-in-chat-or-the-terminal">在聊天或终端中继续对话</a><a class="h2" href="#switch-an-existing-terminal-backed-chat">切换现有的基于终端的聊天</a><a class="h2" href="#composer">消息输入框</a><a class="h2" href="#follow-agent-work">跟踪智能体的工作</a><a class="h2" href="#questions-from-the-agent">智能体提出的问题</a><a class="h2" href="#availability">可用性</a></aside></main></body></html>

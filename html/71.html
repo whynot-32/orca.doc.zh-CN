@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设置参考 · Orca 中文文档</title>
+<link rel="stylesheet" href="../assets/reader.css">
+<script defer src="../assets/search.js"></script><script defer src="../assets/reader.js"></script></head>
+<body data-base=""><header><button id="toggle" aria-label="切换目录" aria-expanded="false">☰</button><a class="logo" href="../index.html"><b>Orca</b><span>中文文档</span></a>
+<div id="finder"><input id="orca-search" aria-label="全文搜索" type="search" placeholder="搜索文档、命令或设置…" autocomplete="off"><kbd>/</kbd><div id="results" aria-live="polite" hidden></div></div>
+<div class="toplinks"><a href="../docs/71-设置参考.md">Markdown</a> <a href="https://orca.dev/docs/settings">英文原文 ↗</a></div></header>
+<nav aria-label="全部章节"><a href="../index.html" class="home">全部文档 <i>75</i></a><p>入门</p><a href="01.html"><i>01</i><span>Orca 是什么？</span></a><a href="02.html"><i>02</i><span>安装</span></a><a href="03.html"><i>03</i><span>第一次同时运行三个智能体</span></a><a href="04.html"><i>04</i><span>从 Conductor 迁移</span></a><p>Orca 核心概念</p><a href="05.html"><i>05</i><span>工作树</span></a><a href="06.html"><i>06</i><span>多仓库项目与任务文件夹</span></a><a href="07.html"><i>07</i><span>orca.yaml 与 .worktreeinclude</span></a><a href="08.html"><i>08</i><span>环境变量与密钥</span></a><a href="09.html"><i>09</i><span>标签页、窗格与分屏布局</span></a><a href="10.html"><i>10</i><span>智能体与会话</span></a><a href="11.html"><i>11</i><span>会话恢复</span></a><a href="12.html"><i>12</i><span>快速打开与跳转面板</span></a><p>使用智能体</p><a href="13.html"><i>13</i><span>支持的智能体</span></a><a href="14.html"><i>14</i><span>在 Orca 中使用 Claude Code</span></a><a href="15.html"><i>15</i><span>如何在 Orca 中使用 GLM-5.2</span></a><a href="16.html"><i>16</i><span>在 Orca 中使用 Codex</span></a><a href="17.html"><i>17</i><span>在 Orca 中使用 Cursor CLI</span></a><a href="18.html"><i>18</i><span>热切换 Codex 账号</span></a><a href="19.html"><i>19</i><span>设置 Antigravity CLI</span></a><a href="20.html"><i>20</i><span>Antigravity 账号</span></a><a href="21.html"><i>21</i><span>设置 Hermes Agent</span></a><a href="22.html"><i>22</i><span>聊天界面（原生聊天）</span></a><a href="23.html"><i>23</i><span>MCP 服务器</span></a><a href="24.html"><i>24</i><span>智能体会话历史</span></a><a href="25.html"><i>25</i><span>智能体休眠</span></a><a href="26.html"><i>26</i><span>用量与速率限制跟踪</span></a><a href="27.html"><i>27</i><span>智能体钩子与记忆</span></a><p>代码评审与交付</p><a href="28.html"><i>28</i><span>差异查看器</span></a><a href="29.html"><i>29</i><span>标注 AI 生成的差异</span></a><a href="30.html"><i>30</i><span>代码来源归属</span></a><a href="31.html"><i>31</i><span>在 Orca 中提交和推送</span></a><a href="32.html"><i>32</i><span>托管平台上的代码审查、议题与 Actions</span></a><a href="33.html"><i>33</i><span>Linear 事项抽屉</span></a><a href="34.html"><i>34</i><span>Jira 事项抽屉</span></a><p>编辑与预览</p><a href="35.html"><i>35</i><span>Monaco 编辑器与自动保存</span></a><a href="36.html"><i>36</i><span>Markdown 富文本编辑器</span></a><a href="37.html"><i>37</i><span>HTML、Mermaid、PDF 与图片查看器</span></a><a href="38.html"><i>38</i><span>文件资源管理器与外部拖放</span></a><p>浏览器与设计模式</p><a href="39.html"><i>39</i><span>工作树专属浏览器</span></a><a href="40.html"><i>40</i><span>设计模式</span></a><a href="41.html"><i>41</i><span>浏览器配置</span></a><p>插件</p><a href="42.html"><i>42</i><span>安装和管理插件</span></a><a href="43.html"><i>43</i><span>添加自定义插件目录</span></a><a href="44.html"><i>44</i><span>构建插件和插件目录</span></a><p>机器人</p><a href="45.html"><i>45</i><span>机器人快速入门</span></a><a href="46.html"><i>46</i><span>机器人的使用场景</span></a><a href="47.html"><i>47</i><span>机器人的连接器</span></a><a href="48.html"><i>48</i><span>导入机器人</span></a><a href="49.html"><i>49</i><span>机器人的安全性</span></a><p>终端</p><a href="50.html"><i>50</i><span>终端</span></a><p>远程运行与 SSH</p><a href="51.html"><i>51</i><span>Orca 的运行方式</span></a><a href="52.html"><i>52</i><span>SSH 工作树</span></a><a href="53.html"><i>53</i><span>远程 Orca 服务器</span></a><a href="54.html"><i>54</i><span>WSL 主机</span></a><p>命令行与自动化</p><a href="55.html"><i>55</i><span>Orca CLI 概览</span></a><a href="56.html"><i>56</i><span>Orca CLI 命令参考</span></a><a href="57.html"><i>57</i><span>多智能体编排</span></a><a href="58.html"><i>58</i><span>定时自动化</span></a><a href="59.html"><i>59</i><span>操作计算机</span></a><a href="60.html"><i>60</i><span>工作树检查点</span></a><a href="61.html"><i>61</i><span>Orca 技能注册表与 MCP</span></a><p>移动端</p><a href="62.html"><i>62</i><span>移动端配套应用</span></a><a href="63.html"><i>63</i><span>在 Android 上安装 Orca Mobile</span></a><p>通知与收件箱</p><a href="64.html"><i>64</i><span>通知与收件箱</span></a><a href="65.html"><i>65</i><span>智能体动态</span></a><p>实操教程</p><a href="66.html"><i>66</i><span>让三个智能体同时尝试同一任务</span></a><a href="67.html"><i>67</i><span>逐行评审 AI 差异</span></a><a href="68.html"><i>68</i><span>在 10 个工作树之间切换</span></a><a href="69.html"><i>69</i><span>使用设计模式修复界面缺陷</span></a><a href="70.html"><i>70</i><span>通过 SSH 在远程机器上工作</span></a><p>设置参考</p><a aria-current="page" href="71.html"><i>71</i><span>设置参考</span></a><a href="72.html"><i>72</i><span>托管配置（MDM）</span></a><p>隐私与遥测</p><a href="73.html"><i>73</i><span>隐私与遥测</span></a><p>故障排查与常见问题</p><a href="74.html"><i>74</i><span>故障排查与常见问题</span></a><a href="75.html"><i>75</i><span>排查 GitHub 错误</span></a></nav>
+<main id="top" class="document"><article><div class="crumb"><a href="../index.html#g71">设置参考</a>　/　71  /  75</div><h1>设置参考</h1><p class="summary">查阅 Orca 的各项设置，包括更新、外观、聊天、终端、智能体、MCP 服务器、浏览器、语音、SSH、插件和快捷键。</p><p>设置按面板分组。按 <code>Cmd-,</code> 后输入关键词，即可搜索这里的所有设置。本文档中的功能介绍页会直接链接到相应的设置面板。</p>
+<h2 id="settings-file">设置文件</h2>
+<p>Orca 在 <code>~/.orca/settings.json</code> 中保存可迁移的偏好设置，包括主题、语言、字体、终端、编辑器、差异、标签页、确认提示和聊天选项。将此文件纳入你的 dotfiles 或在各台电脑间同步，即可到处使用相同的偏好设置。</p>
+<p>此功能正逐步推出。如果 <strong>Settings → General</strong> 底部没有显示 <code>settings.json</code>，说明你使用的 Orca 尚未启用该文件。</p>
+<div class="sample"><pre><code class="language-json">{
+  // Comments and trailing commas are fine.
+  "appearance.theme": "dark",
+  "terminal.fontSize": 14,
+  "diff.defaultView": "side-by-side",
+  "confirm.deleteWorkspace": false
+}
+</code></pre></div>
+<ul>
+<li><strong>双向更新。</strong> 在设置界面修改某项偏好时，文件中对应的行会随之更新，原有注释和顺序会保留。Orca 运行时直接编辑文件也会生效。</li>
+<li><strong>未写入文件的设置采用 Orca 默认值。</strong> 第一次将偏好设为非默认值时，Orca 就会创建该文件。</li>
+<li><strong>现有偏好自动迁移。</strong> 如果文件已经存在，以其中的值为准，Orca 会补上文件里缺少的偏好。</li>
+<li><strong>支持符号链接。</strong> Orca 会通过链接保存文件并保留链接本身。</li>
+<li><strong>文件出错也能保留设置。</strong> 如果文件为空、存在错误或处于只读状态，Orca 会保留这台电脑上最近一次的偏好，待文件恢复可写后再将新改动保存进去。<strong>Settings → General</strong> 最下方的 <code>settings.json</code> 区域会显示具体问题。</li>
+<li><strong>部分设置仅保存在本机</strong>。账号、密钥、文件夹、命令、环境变量、权限和实验性功能都属于这一类。即便写入文件，Orca 也会忽略它们。</li>
+</ul>
+<p>参见<a href="#settingsjson-names">所有设置项名称和取值</a>。键盘快捷键存放在同一目录下的 <code>~/.orca/keybindings.json</code> 中。</p>
+<p>如果回退到尚不支持设置文件的 Orca 版本，应用会沿用最近的偏好，但不会更新此文件。再次升级后，仍以文件中的值为准。</p>
+<h2 id="general">常规</h2>
+<ul>
+<li><strong>Orca CLI</strong>。注册应用自带的命令行工具，供 shell 和智能体使用。</li>
+<li><strong>Update behavior</strong>（更新行为）。在 <strong>General → Updates</strong> 中选择 <strong>Off</strong>（关闭）、<strong>Check</strong>（检查）或 <strong>Install</strong>（安装）。已有安装默认使用 Check。Install 会自动下载、安装并重启。Off 停止后台检查，团队策略允许时仍可手动检查。参见<a href="02.html#updates">安装 → 更新</a>。</li>
+<li><strong>Updates</strong>（更新）。检查并安装更新。<strong>Update Delay</strong> 可指定新版本发布后等多久才推送更新。可选 None（不延迟，默认）、1、3、7、14 或 30 天。暂缓的更新会显示可用时间，选择 <strong>Skip Delay Once</strong> 可以跳过本次等待，直接检查。若延迟 14 天或 30 天，某些版本可能等不到延迟期满就已经从更新源中移除。按住修饰键点击 <strong>Check for Updates</strong> 可使用下列操作。</li>
+</ul>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shift+单击</strong></td>
+<td>同时检查最新的 <strong>RC</strong> 预发布版</td>
+</tr>
+<tr>
+<td><strong>Cmd+单击</strong>（macOS）或 <strong>Ctrl+单击</strong>（Windows/Linux）</td>
+<td>获取带 <strong>perf</strong> 标签的最新预发布版</td>
+</tr>
+<tr>
+<td><strong>Option+单击</strong>（仅 macOS）</td>
+<td>选择通过兼容性检查的<strong>本地 macOS 构建版本</strong>。失败时会显示“Could Not Use Local Build”（无法使用本地版本），并提供 <strong>Choose Another Build</strong>（选择其他版本）按钮。</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Open in menu</strong>（打开方式菜单）。选择显示在工作树 <strong>Open in</strong> 菜单中的应用。VS Code、VS Code Insiders、Cursor 和 Zed 支持通过 <strong>Remote SSH</strong> 打开 SSH 工作树，其他编辑器只能打开本地路径。</li>
+<li><strong>UI zoom</strong>（界面缩放）。为当前安装的 Orca 设置界面缩放比例。</li>
+<li><strong>Default new-worktree name</strong>（新工作树的默认名称）。使用自定义前缀或海洋生物名称。</li>
+<li><strong>Default host for new worktrees</strong>（新工作树的默认主机）。选择 <strong>Automatic</strong>，或已保存的本地、SSH、WSL、远程 Orca 服务器主机。如果该主机已配置目标项目，Orca 会在 <strong>Run on</strong> 中预选它。选择 <strong>Automatic</strong> 则可继续为每个工作区单独选择主机。</li>
+<li><strong>Format on Save</strong>（保存时格式化）。默认关闭。开启后为每个项目配置格式化工具和要包含的文件模式。参见 <a href="35.html#format-on-save">Monaco 编辑器 → 保存时格式化</a>。</li>
+<li><strong>Default Markdown view</strong>（默认 Markdown 视图）。选择 Markdown 文件的打开方式。参见 <a href="36.html">Markdown 富文本编辑器</a>。</li>
+<li><strong>Editor Word Wrap</strong>（编辑器自动换行）。设置文件编辑器的默认换行行为，默认开启。通过文件标签页的 <strong>⋯</strong> 菜单或 <code>Alt+Z</code> 切换。该选项与 <strong>Diff Word Wrap</strong> 相互独立。</li>
+<li><strong>Insert Final Newline</strong>（插入末尾换行符）。从代码编辑器保存非空文件时，若文件末尾没有换行符则自动补上。默认关闭。</li>
+<li><strong>End of Line</strong>（行尾符）。为新文件和还没有换行符的文件选择行尾符。可选 Auto（跟随文件所属工作区的运行系统，Linux、macOS 和 WSL 使用 LF，Windows 使用 CRLF）、LF 或 CRLF。已有换行符的文件保留原样。</li>
+<li><strong>Reuse a preview tab when browsing files</strong>（浏览文件时复用预览标签页）。默认开启。关闭后，每次单击文件都会在独立标签页打开，当前预览标签页不会被替换。</li>
+<li><strong>Collapse Unchanged Regions</strong>（折叠未改动区域）。在单个文件的差异视图中折叠大段未更改的内容，同时保留少量上下文。需要查看完整文件时可展开相应区域。<strong>View all changes</strong> 有自己独立的折叠布局。</li>
+</ul>
+<h2 id="appearance">外观</h2>
+<ul>
+<li><strong>Sidebar sections</strong>（侧边栏分区）。显示或隐藏 Projects（项目）、Bots（机器人）和 Threads（讨论串）。Threads 为实验性功能，默认关闭。必须至少保留一个可见分区。拖动 Threads 分区或较长的 Bots 列表，可为其分配更多空间。</li>
+<li>主题、强调色和界面密度。可在主题选择器中按名称搜索。已安装的插件可向选择器添加应用和终端主题，应用主题也可能同时提供配套的终端配色。</li>
+<li>界面字体。编辑器字体可选，留空时沿用终端字体。指定字体时，只会覆盖文件编辑器和差异视图的字体。</li>
+<li>编辑器缩略图开关。</li>
+<li><strong>Minimize to tray on close</strong>（关闭时最小化到托盘）。在 Windows 和 Linux 上，关闭窗口后让 Orca 继续在系统托盘中运行。如果 Linux 上的 Orca 无法确认有托盘宿主可用，就会改为最小化窗口。</li>
+<li>状态栏各项的显示开关，包括 <strong>Resource Manager</strong>（资源管理器）。可以查看 CPU、内存和会话，控制守护进程，扫描工作区磁盘占用。如果项目位于已配对的 Orca 服务器上，该服务器的进程会列在相应服务器名称下。</li>
+<li><strong>Usage percentages</strong>（用量百分比）。在状态栏的服务商列表中，可选择显示 <strong>% used</strong>（已用百分比）或 <strong>% remaining</strong>（剩余百分比）。若之前未选择过视图，列表默认使用较短的 <strong>Compact</strong>（紧凑）视图，也可从同一选择器切换到 <strong>Detailed</strong>（详细）视图。</li>
+<li>App Icon（应用图标）。在 Classic（经典）、Watercolor（水彩）和 Blue（蓝色）之间切换，改变程序坞和窗口切换器中显示的图标。</li>
+<li><strong>Language</strong>（语言）。位于 Interface（界面）主要控件区，可以选择 System（跟随操作系统）、English、中文（简体）、繁體中文（台灣）、한국어、日本語、Español、Français、Português (Brasil)、Русский、Türkçe 或 Deutsch。设置搜索还会匹配各语言中表示“语言”的词（语言 / 語言 / 언어 / 言語 / Idioma / Langue / Язык / Dil / Sprache），因此在界面仍为英文时也能轻松找到 Language。</li>
+</ul>
+<h2 id="chat">聊天</h2>
+<p>在本机的 <strong>Settings → Chat</strong> 或 <strong>Settings → Agents</strong> 中选择是否以聊天形式打开智能体（<a href="53.html">远程 Orca 服务器</a>的设置页面不提供该选项）。<strong>Open agents as</strong> 可设为 <strong>Chat</strong>（聊天）或 <strong>Terminal</strong>（终端），作为默认打开方式。在 <strong>Installed</strong> 列表中，每个受支持的智能体还有单独的 <strong>Chat | CLI</strong> 选项，可覆盖默认值。已有用户保留原来的启动选择，已有对话也保留原有形式。参见<a href="22.html">聊天界面</a>。</p>
+<ul>
+<li><strong>Behavior</strong>（行为）。选择后续消息是否排队、发送消息是否改变滚动位置、空闲的聊天智能体何时停止、重启后是否恢复工作中的聊天，以及达到用量上限的聊天是否在限额重置后自动继续。新会话的默认权限在 <strong>Agents</strong> 中设置，已有聊天保留自己的模式。</li>
+<li><strong>Background compaction</strong>（后台压缩）。在 Codex、Claude、Pi 以及 OpenCode 2.3.1 或更高版本工作期间预先生成上下文摘要。即使聊天在执行压缩前已结束，预先生成的摘要也计入用量。</li>
+<li><strong>Agents</strong>（智能体）。为每个支持的智能体选择 Chat 或 CLI。这些选项适用于通过本桌面端发起的启动请求，包括 CLI、编排和从手机转发的请求。如果尚未安装 Antigravity 的聊天运行时，其所在行会提供 <strong>Install</strong>。选择 <strong>Remove</strong> 会停止正在运行的 Antigravity 聊天、移除运行时，并保留聊天记录。</li>
+<li><strong>Appearance</strong>（外观）。选择聊天的 <strong>Font family</strong>（字体，提供预览和已安装字体建议）、以像素为单位的 <strong>Text size</strong>（文字大小）和 <strong>Code text size</strong>（代码字号）、<strong>Line height</strong>（行高）、<strong>Width</strong>（宽度）和 <strong>Contrast</strong>（对比度）。开启 <strong>Match terminal interface</strong> 后，整个聊天会使用终端的字体和配色，后续修改终端主题也会自动同步。开启期间无法使用字体和字号控件。选择 <strong>Reset chat appearance</strong> 可恢复默认值。</li>
+<li><strong>Inline visuals</strong>（内嵌可视化内容）。允许智能体在回复中显示图表、示意图和设计样稿。对新启动的聊天生效。</li>
+<li><strong>Chat naming</strong>（聊天命名）。新聊天默认使用自己的智能体和账号生成名称。可在 <strong>Advanced</strong> 中另选命名用的智能体。之前保存的命名命令和参数仍然有效。</li>
+</ul>
+<h2 id="git">Git</h2>
+<ul>
+<li>默认基准引用的解析方式。</li>
+<li>提交签名选项。</li>
+<li>外部 Git 工具使用的编辑器。</li>
+<li>Auto-Rename Branch From Work（根据工作内容自动重命名分支）。智能体开始工作后，重命名由 Orca 自动以海洋生物命名的分支。</li>
+<li><strong>GitHub API Budget</strong>（GitHub API 配额）。通过本地 <code>gh</code> CLI 获取剩余的 REST（core）、Search 和 GraphQL 配额。当 PR 检查或 Tasks 停止刷新时，此项很有帮助。若数字看似正常，但 GitHub 仍对实时调用限流，请参见<a href="75.html">排查 GitHub 错误</a>。</li>
+</ul>
+<h2 id="terminal">终端</h2>
+<ul>
+<li>字体、主题、光标样式和内边距。</li>
+<li><strong>Bold text in bright colors</strong>（用亮色显示粗体文本）。默认开启。在 <strong>Rendering</strong> 下关闭此项可用常规 ANSI 颜色绘制粗体文本。</li>
+<li>导入 Ghostty 设置。</li>
+<li>导入 Warp 主题。选择 <strong>Import themes from Warp</strong> 可按操作系统自动查找 Warp 的主题文件夹，导入其中的 YAML 主题。选择 <strong>Import from YAML</strong> 可从任意文件夹导入 Warp 格式的主题文件。</li>
+<li>在 macOS 日文键盘上，将 JIS 日元符号（¥）映射为反斜杠（\）。</li>
+<li><strong>Terminal shell / Default shell</strong>（终端 shell / 默认 shell）。选择新建本地终端标签页的默认 shell。留空则使用系统默认值，在 Windows 上还可选择 PowerShell、命令提示符或 WSL（如果可用）。对于自定义 Unix shell，打开 <strong>Advanced → Shell arguments / Custom args</strong>，可保留 <strong>-l (default)</strong> 或每行输入一个替代参数（留空表示不传参数）。参见<a href="50.html#macos-and-linux-shell">启动文件与参数限制</a>。</li>
+<li><strong>Remote predictive local echo</strong>（远程终端预测性本地回显）。启用后，可在远程主机回显之前先显示预测的输入内容。可选 Auto（自动）或 Always（始终），也可为每台主机单独覆盖模式，并设置预测文字样式。参见<a href="50.html#predictive-typing-on-remote-terminals">预测输入</a>。</li>
+<li><strong>Running terminal limit</strong>（运行中的终端数量上限）。在 <strong>Advanced</strong> 下按电脑分别设置。默认值为系统终端上限的一半，最多 4096。如果 Orca 无法读取系统上限，默认使用 256。修改后不会关闭正在运行的终端。更新后请新开终端以使用新的终端宿主程序。旧版远程服务器须先更新才能修改上限。</li>
+<li><strong>Allow TUI Clipboard Writes (OSC 52)</strong>（允许文本用户界面写入剪贴板）。<strong>默认开启</strong>。允许 Zellij、tmux、Neovim、fzf、Grok 等程序通过伪终端（PTY）写入系统剪贴板，SSH 连接也适用。如果希望沿用原来的限制，请关闭此项。</li>
+</ul>
+<h2 id="quick-commands">快捷命令</h2>
+<ul>
+<li>保存的终端命令和智能体提示词预设，可在全局或指定项目内使用。每行都有用于复制命令正文的控件。</li>
+<li>按作用范围筛选，方便查看和编辑命令列表。同一份列表会同步到<a href="62.html">移动端</a>。</li>
+<li>在远程或多主机环境中，命令按保存它们的 Orca 主机（<strong>Saved on</strong>）分组。命令归属的主机、全局或项目使用范围，以及实际执行位置相互独立。参见<a href="50.html#quick-commands">终端 → 快捷命令</a>。</li>
+</ul>
+<h2 id="agents">智能体</h2>
+<ul>
+<li>Installed agents（已安装的智能体）。启用或禁用已检测到的 CLI，让启动菜单只显示你想使用的工具。</li>
+<li><strong>Default agent</strong>（默认智能体）。在 <strong>New agents</strong> 下为选定主机的新会话选择 Auto（自动）、Blank Terminal（空白终端）或某个已安装的智能体。</li>
+<li><strong>Check for agent CLI updates</strong>（检查智能体 CLI 更新）。单独控制定期检查智能体 CLI 更新的行为，与 Orca 本身的更新分开。默认开启。</li>
+<li><strong>Agent CLI auto-updates</strong>（自动更新智能体 CLI）。默认情况下，在 macOS 和 Linux 上，Orca 会在 Claude 空闲时为原生安装的 Claude Code 安装更新。对其他智能体或安装方式只提供提醒。以你保存的选择和团队策略为准，也可在设置中切换到仅提醒模式。</li>
+<li><strong>Per-agent launch defaults</strong>（各智能体的默认启动设置）。可覆盖智能体的可执行文件路径或名称，编辑其默认 <strong>Command</strong>（命令）、<strong>Arguments</strong>（参数）和环境。原生结构化聊天使用相同的已保存命令和参数。这些启动设置在工作区所属主机上编辑，因此远程或 SSH 工作区会使用实际运行工作区的机器上的设置。</li>
+<li><strong>Agent permissions</strong>（智能体权限）。为新的终端和结构化聊天会话选择 <strong>Manual</strong>（手动）、<strong>Auto</strong>（自动）或 <strong>Yolo</strong>。<strong>Auto</strong> 允许支持这一模式的智能体（Claude、Claude Agent Teams 和 Codex）自行批准常规操作。选择该模式后，请在 <strong>Other agents</strong> 中为不支持 Auto 的智能体设置 Manual 或 Yolo。已有聊天保留当前模式。自定义了启动参数的智能体也不会改变，直到你用预设替换这些参数。</li>
+<li><strong>Folder trust</strong>（文件夹信任）。默认开启，让编程智能体在你添加的仓库中启动时，免去逐个确认是否信任文件夹的提示。若要在不受信任的仓库中启动智能体，请先在这里全局关闭此选项，或在该仓库设置中选择 <strong>Let each agent ask</strong>，让每个智能体自行询问。参见<a href="16.html">在 Orca 中使用 Codex</a>和<a href="13.html">支持的智能体</a>。</li>
+<li><strong>Share Codex history across accounts</strong>（跨账号共享 Codex 历史记录）。默认开启。切回系统默认账号时，Orca 托管账号的历史记录也会出现在 <code>~/.codex</code>。账号会在下次启动前迁移到共享对话存储，因此首次启动可能较慢，繁忙账号会稍后迁移。关闭共享会保留已有的共享历史。在开启共享期间开始的长对话，需要再次启用共享才能恢复。旧版 SSH 或 WSL 主机需更新后才能使用此设置。</li>
+<li><strong>Run each Codex terminal on its own server</strong>（每个 Codex 终端运行独立的服务器）。<strong>默认开启</strong>。确保 Orca 正确显示 Codex 标签页的状态并正确关闭相应标签页。若要使用 Codex 的共享服务器及其智能体概览，请关闭此项。设置对新终端生效。当你自行启动的 Codex 共享服务器时，配套的 <strong>Warn when a Codex tab shares a server</strong> 选项会发出提示。参见<a href="16.html">在 Orca 中使用 Codex</a>。</li>
+<li>按智能体分别配置启动钩子。</li>
+<li><strong>Agent status hooks</strong>（智能体状态钩子）。让 Orca 显示工作中、等待回应和已完成等状态。切换后立即生效，无需重启应用，Windows 上的 WSL 钩子中继也一样。对应的 CLI 命令为 <code>orca agent hooks on|off|status</code>。</li>
+<li><strong>Keep computer awake</strong>（保持电脑唤醒）。可选 <strong>On</strong>（持续唤醒）、<strong>Agent</strong>（智能体工作时保持唤醒）或 <strong>Off</strong>（关闭）。桌面状态栏的 <strong>Caffeinate</strong>（咖啡图标）提供相同控件。已配对的网页客户端会隐藏此项。</li>
+<li><strong>Keep the screen on</strong>（保持屏幕常亮）。默认关闭，允许在电脑保持唤醒的同时关闭并锁定屏幕。如果锁屏会妨碍智能体工作，例如密码管理器随之锁定其 SSH 代理，或者使用电池供电的 MacBook 合盖后会随外接显示器一起休眠，请开启此项。支持现代待机的 Windows 电脑和运行 257 以前版本 systemd 的 Linux 系统可能在息屏后进入睡眠，因此 Orca 保持这些设备唤醒时总会让它们的屏幕保持常亮。咖啡图标菜单中也提供此选项。</li>
+<li><strong>Skill freshness</strong>（技能更新状态）。Agents 面板和技能卡片仍显示完整状态。侧边栏导航仅为需要处理的技能显示徽标，例如 <strong>Update available</strong>（有可用更新）、<strong>Needs attention</strong>（需要关注）或待审查。正常、加载中和可选但未安装的条目不显示徽标。在对话框中使用 <strong>Update</strong> 可在后台更新全局技能，不打开终端。进度会显示在状态栏中，关闭对话框不会取消更新。参见 <a href="61.html#keep-skills-up-to-date">Orca 技能</a>。</li>
+</ul>
+<h2 id="mcp-servers">MCP 服务器</h2>
+<ul>
+<li>每台主机都有独立的 MCP 服务器列表。添加一次服务器、登录一次，再选择开放给哪些智能体和工作区即可。更改对新会话生效。参见 <a href="23.html">MCP 服务器</a>。</li>
+</ul>
+<h2 id="ai-provider-accounts">AI 服务商账号</h2>
+<ul>
+<li>可按服务商保存账号，支持 Claude、Codex、OpenCode、Devin、Antigravity 和 GLM Coding Plan。未保存账号时，Orca 使用现有的登录信息。可在服务商的账号列表中搜索，并通过活跃徽标找到当前账号。在 Linux 上，若保存的凭据未能加密，这里会显示警告。</li>
+<li><strong>Claude</strong> 和 <strong>Codex</strong>。点击 <strong>Add Account</strong> 可登录一个独立隔离的账号。切换后对新会话生效。每个 Claude 账号都有自己的配置文件夹。如果默认浏览器已登录另一个 Claude 邮箱，添加账号时可选择 <strong>Copy sign-in link instead</strong> 来复制登录链接。参见<a href="18.html">热切换 Codex 账号</a>。</li>
+<li><strong>Antigravity</strong>。使用 <strong>Save current account</strong> 记住当前 <code>agy</code> 登录信息，再用 <strong>Select</strong> 将本机共享的 <code>agy</code> 登录信息切换回该账号。此功能仅支持切换，无法让多个账号并行运行。Antigravity 聊天使用独立的登录信息。Antigravity 所在行还会显示聊天运行时的安装状态，并允许你在该主机上安装或移除运行时。参见 <a href="20.html">Antigravity 账号</a>。</li>
+<li><strong>Automatic account switching</strong>（自动切换账号）。在 <strong>Accounts</strong> 下开启 <strong>Switch accounts automatically</strong> 并确认。当智能体达到已确认的用量上限时，Orca 会在该主机上选中下一个符合条件的已保存账号，并可通过它重新启动符合条件的 Codex 终端和执行者。参见<a href="26.html">用量跟踪</a>。</li>
+<li><strong>OpenCode Go session cookie</strong>。要显示 Go 的速率限制，需要提供 <code>opencode.ai</code> 完整的 Cookie 请求头，其中包含 <code>__Host-console_session</code>。仅提供 <code>auth</code> Cookie 不够。</li>
+</ul>
+<h2 id="browser">浏览器</h2>
+<ul>
+<li>配置文件（参见<a href="41.html">浏览器使用配置</a>）。</li>
+<li><strong>密码管理器</strong>。启用、管理或导入已保存的登录信息，参见<a href="39.html#password-manager">密码管理器</a>。</li>
+<li>Default Zoom（默认缩放）。用于新打开的浏览器标签页。使用 Cmd 加滚轮对单个标签页所做的调整会单独保存。</li>
+<li>设计模式的默认设置。</li>
+<li>按需启用开发者工具。</li>
+<li><strong>Remote server workspaces</strong>（远程服务器工作区）。选择 <strong>This device</strong> 可在本机桌面渲染已配对运行时的新浏览器页面，选择 <strong>Server (streamed)</strong> 则在服务器端渲染并以流式方式传回。流量始终经过远程服务器，选项仅对新页面生效。参见<a href="39.html#remote-workspaces">工作树专属浏览器 → 远程工作区</a>。</li>
+<li><strong>Browse through SSH workspace hosts</strong>（通过 SSH 工作区主机浏览）。让浏览器流量和 DNS 请求经过各工作区的 SSH 主机。关闭后从本设备直接浏览。</li>
+<li><strong>Link Routing</strong>（链接打开方式）。选择用 Orca 浏览器还是系统浏览器打开来自终端、Markdown 和编辑器的 HTTP(S) 链接。子选项 <strong>Hold Shift…</strong> 允许按住 Shift 临时反转本次点击的默认打开方式（<code>⇧⌘-click</code> / <code>Shift+Ctrl+click</code>）。参见<a href="39.html#link-routing">工作树专属浏览器</a>。</li>
+<li><strong>Terminal URL clicks</strong>（终端 URL 点击行为）。选择直接点击 URL 时打开操作菜单、直接打开链接，还是要求按住修饰键。还可单独配置鼠标中键点击 URL 的行为。</li>
+<li><strong>Show terminal link actions</strong>（显示终端链接操作）。<strong>默认开启</strong>。直接点击终端中的链接会弹出小型操作面板。关闭后需要按住 <code>⌘</code> 或 <code>Ctrl</code> 再点击。参见<a href="50.html#link-actions">终端 → 链接操作</a>。</li>
+<li><strong>Default Search Engine</strong>（默认搜索引擎）。在浏览器地址栏或<a href="12.html#new-tab-omnibox">新标签页综合搜索框</a>中输入非 URL 文本时使用。</li>
+</ul>
+<h2 id="artifacts">共享文件（Artifacts）</h2>
+<ul>
+<li><strong>Orca account</strong>（Orca 账号）。登录后即可发布和管理共享文件，采用与 Orca Relay 相同的账号体系。</li>
+<li><strong>Allow publishing public artifact links</strong>（允许发布公开的文件链接）。<strong>新配置默认开启</strong>，在引入该默认值之前创建的配置会保留原设置。此开关对整台设备生效。开启后，你、智能体和本机上的 <code>orca</code> CLI 都能上传不超过 <strong>10 MiB</strong> 的 HTML 或 Markdown 文件，并生成公开查看链接。关闭不会删除现有链接。</li>
+<li><strong>Show Artifacts</strong>（显示共享文件）或侧边栏快捷入口。打开 Artifacts 列表，可以搜索、预览、复制或删除当前账号拥有的链接。使用筛选器和可排序的列查找文件，也可多选进行批量删除。</li>
+<li><strong>Ask Before Deleting Artifacts</strong>（删除共享文件前询问）。可选择在使公开链接失效前要求确认。</li>
+<li>在已打开的本地 HTML 页面或 Markdown 编辑器中选择 <strong>Share as artifact</strong> 来共享文件，也可使用 <code>orca artifacts …</code>。参见 <a href="56.html#artifacts">CLI 参考 → 共享文件</a>。</li>
+</ul>
+<h2 id="integrations">集成</h2>
+<ul>
+<li>GitHub 使用运行 Orca 的机器上 <code>gh</code> CLI 的登录信息（使用<a href="53.html">远程 Orca 服务器</a>时，在服务器上运行 <code>gh auth login</code>）。没有需要批准或撤销的 Orca OAuth 应用。需要 <code>repo</code>、<code>read:org</code> 和 <code>project</code> 权限范围。参见<a href="75.html">排查 GitHub 错误</a>。</li>
+<li>Linear API 令牌。</li>
+<li>Jira 支持 Cloud（电子邮箱和 API 令牌）或自托管 Server/Data Center（个人访问令牌或用户名和密码）。参见 <a href="34.html">Jira 事项抽屉</a>。</li>
+<li>Bitbucket Cloud。点击 <strong>Connect</strong>，通过 <strong>Email &amp; API token</strong>（邮箱和 API 令牌，默认方式）或 <strong>Access token</strong>（访问令牌）连接。Orca 会在保存前验证凭据。<code>ORCA_BITBUCKET_*</code> 环境变量优先级更高，设置后会隐藏 Connect / Disconnect。保存的凭据只留在本机。使用<a href="53.html">远程 Orca 服务器</a>时，请改在服务器上设置环境变量。参见<a href="32.html">托管平台上的代码审查</a>。</li>
+<li>MiniMax。填入 MiniMax 会话 Cookie（来自 <code>platform.minimax.io/console/usage</code>）后，即可在本地跟踪 MiniMax CLI 的用量和速率限制。可选的群组 ID 和用量模型字段会覆盖从 Cookie 中取得的默认值。</li>
+</ul>
+<h2 id="notifications">通知</h2>
+<ul>
+<li>在设置的主机选择器中选择已配对的服务器，查看并修改它为其智能体和终端发送的通知，包括手机推送。旧版服务器必须先更新才能修改这些开关。本地声音和按机器配置的控件作用于本机。参见<a href="64.html#per-machine">通知与收件箱</a>。</li>
+<li>智能体完成通知，包括系统通知、声音和状态提示按钮。</li>
+<li>为不同类别的桌面通知自定义提示音。</li>
+<li><strong>Machines</strong>（机器）。选择哪些机器可以在本机显示通知，包括本机、SSH 目标主机和已配对的 Orca 服务器。已配对服务器的开关也会控制通过它接入的工作。新添加的机器仍会发送通知。参见<a href="64.html#per-machine">通知与收件箱</a>。</li>
+<li>PR 检查失败提醒。</li>
+<li>有可用更新时提醒。</li>
+</ul>
+<h2 id="voice">语音</h2>
+<ul>
+<li><strong>Enable Voice Dictation / Set up</strong>（启用语音听写 / 设置）。需要麦克风权限，macOS 可能会打开“隐私与安全性”。如果尚未选中可用模型，Voice 会根据你的语言推荐本地模型。点击 <strong>Set up</strong> 即可选择并下载该模型、申请麦克风权限并启用听写。已下载的本地模型可能需要更新。依赖离线听写之前，请从语音设置或听写悬浮条启动更新。</li>
+<li><strong>Microphone</strong>（麦克风）。选择听写使用的输入设备。默认使用系统麦克风。如果不想沿用操作系统的默认选择，可指定其他设备（例如耳麦）。如果选中的麦克风被拔出或无法找到，Orca 会回退到系统默认设备，同时显示一条不打断操作的提示。</li>
+<li><strong>Test</strong>（测试）。用麦克风录一段音频并回放。语音模型就绪后，Orca 还会显示转写文本。</li>
+<li><strong>Stop After Silence</strong>（静默后停止）。在 Voice → Input 下，可选 30 秒、1 分钟、2 分钟或 Off（关闭）。停止听写时，Orca 会保留已经识别到的文字。</li>
+<li><strong>Dictation mode</strong>（听写模式）。可选 <strong>Toggle</strong>（按快捷键开始或停止）、<strong>Hold</strong>（按住快捷键说话）或 <strong>Auto</strong>（长按说话，短按切换开关）。</li>
+<li><strong>Dictation language</strong>（听写语言）。选择 Whisper、SenseVoice 和 OpenAI 听写模型使用的语言。</li>
+<li><strong>Speech Model</strong>（语音模型）。下载或选择设备端模型，也可粘贴 API 密钥后使用 OpenAI 云端模型。
+<ul>
+<li><strong>Parakeet TDT v3</strong>（推荐）。离线识别多种欧洲语言。</li>
+<li><strong>Parakeet TDT v2</strong>。支持英语，速度更快。</li>
+<li><strong>Parakeet Unified EN</strong>。仅支持英语流式识别，请在语音设置中下载。</li>
+<li><strong>Nemotron 3.5</strong>。流式转写，实时显示文字。</li>
+<li><strong>Zipformer</strong> 系列。支持中英双语流式识别、中文流式识别和 <strong>Zipformer Streaming KO</strong>（韩语）。已停止提供 <strong>Zipformer Streaming EN</strong>。先前选用该模型的用户会迁移到 Parakeet v2，可能需要下载新模型。</li>
+<li><strong>Paraformer Bilingual</strong>。支持汉语方言和英语。</li>
+<li><strong>Parakeet TDT-CTC JA</strong>。支持日语。</li>
+<li><strong>SenseVoice</strong>。支持中文、英语、日语、韩语和粤语，能自动检测语言。</li>
+<li><strong>Whisper Tiny</strong>。支持 90 多种语言，准确率稍低。</li>
+<li><strong>GPT Transcribe</strong>。云端模型，需要在同一面板中填写 OpenAI 密钥。因 OpenAI 将于 2027 年 2 月 26 日停用 GPT-4o mini 和 GPT-4o Transcribe，已选用这些模型的配置会迁移到此模型。</li>
+</ul>
+</li>
+<li>还可配置兼容 OpenAI 的转写服务，选择设备端模型是否使用 GPU，添加个人或仓库专用词汇，以及去除口头填充词。</li>
+<li>启用语音后，Orca 会在首次听写前预加载设备端语音模型。通过 <strong>Unload Speech Model</strong> 可选择何时释放这部分内存。</li>
+<li><strong>AI cleanup</strong>（AI 文本整理）是可选功能，默认关闭。它可以在插入文字前修正标点、处理说话过程中的口头更正。将听写文本、词汇表和指令发送给你选择的智能体之前，会先征求同意。如果整理失败或超时，Orca 会插入原始文字。</li>
+<li>听写期间，悬浮条会显示已确认和待确认的文字，并提供完成或取消按钮（在切换模式下，工具提示还会显示听写快捷键）。设备端听写会在你停顿时分段插入文字。若转写失败，可以对同一段录音重试。听写期间按 Enter 或点击 Send 时，应用会等文字就绪再发送。使用 Toggle 或 Auto 模式时，还可向<a href="39.html">浏览器</a>中当前获得焦点的输入框听写。Hold 模式无法在网页内检测按键松开操作。</li>
+</ul>
+<h2 id="ssh">SSH</h2>
+<ul>
+<li>管理 SSH 工作树、目标主机、密钥口令、默认身份文件和多台主机。可多选主机并一起执行 <strong>Test</strong>（测试）或 <strong>Remove</strong>（移除）。从 OpenSSH 配置列表中移除的主机会保持移除状态，直至你选择 <strong>Restore removed hosts…</strong>。</li>
+<li>高级选项包括代理或跳板机、<strong>Reuse SSH connection for faster setup</strong>（复用 SSH 连接来加快准备速度，使用系统 OpenSSH 多路复用，默认开启）、<strong>Reconnect on launch</strong>（启动时重连），以及按主机设置的 <strong>Allow this host's orca CLI to control Orca</strong>（允许该主机的 orca CLI 控制 Orca）。</li>
+<li><strong>Orca on your SSH hosts</strong>（SSH 主机上的 Orca）。Orca 会在每台 SSH 主机上安装并运行由它管理的服务器，持续保持最新版本。你可以查看各服务器的版本和终端，或对其执行 <strong>Update</strong>（更新）、<strong>Roll back</strong>（回退）、<strong>Recover</strong>（恢复）、<strong>Stop…</strong>（停止）和 <strong>Forget…</strong>（忘记）操作。所有 SSH 主机都使用此受管服务器，原先的 Runtime 选择器已移除。如果某台主机无法运行该服务器，Orca 会显示原因并停止连接。参见 <a href="52.html#managed-orca-server">SSH 工作树 → 受管 Orca 服务器</a>。</li>
+<li>对于 Kerberos 主机，由 OpenSSH 配置中的 <code>GSSAPIAuthentication</code> 控制系统 OpenSSH 的身份验证，参见 <a href="52.html">SSH 工作树</a>。</li>
+</ul>
+<h2 id="remote-orca-servers">远程 Orca 服务器</h2>
+<ul>
+<li>在统一的服务器列表中配对并连接远程 Orca 运行时。使用 <strong>Add server</strong> 可以粘贴访问链接、在 SSH 主机上安装，或设置云虚拟机。每行都显示服务器状态，较少用的操作放在该行的 <strong>⋯</strong> 菜单中。</li>
+<li>在 <strong>Share this computer</strong> 下将本机桌面应用发布为可发现的服务器，并创建可撤销的访问链接。</li>
+<li>设置与移动端配对时显示的本机 <strong>Machine name</strong>（机器名称）。留空则使用检测到的计算机名。参见<a href="62.html#pairing">移动端</a>。</li>
+<li>从设置的主机选择器中选中一台已配对服务器，打开 <strong>Mobile</strong>，可为该服务器生成手机配对二维码，也可撤销手机配对。中继配对需要服务器登录 Orca。仅本地配对使用服务器所在网络或 Tailscale 连接。</li>
+<li>在高级设置中，可为经服务器转发的项目、终端和服务商检查选择默认运行时（<strong>New projects open on</strong>）。</li>
+</ul>
+<h2 id="shortcuts">快捷键</h2>
+<ul>
+<li>完整的按键映射表，每个按键绑定都可以重新分配。</li>
+<li><strong>Terminal shortcuts</strong>（终端快捷键）。选择 <strong>Orca first</strong>（默认）时，Orca 应用的快捷键在终端内仍然有效，例如切换侧边栏（macOS 上为 <code>Cmd+B</code>，Windows 和 Linux 上为 <code>Ctrl+B</code>）。选择 <strong>Terminal first</strong> 时，优先响应 shell 和 TUI 的组合键，例如 tmux 的前缀键 <code>Ctrl+B</code>。无论采用哪种策略，复制和窗格导航等快捷键始终有效。如果 TUI 也需要这些按键，请重新分配。</li>
+<li>Toggle Sleeping Workspaces（切换休眠工作区的显示状态）默认未绑定。若要用快捷键直接切换侧边栏的休眠工作树筛选条件，请在此分配。</li>
+<li><strong>Toggle Child Workspaces</strong>（切换子工作区的显示状态）默认未绑定。分配快捷键后，可以显示或隐藏父工作树下嵌套的子工作树，效果与点击 <strong>N children</strong> 按钮相同。目标为指针悬停的工作树，未悬停在任何工作树上时则作用于当前活跃工作树。</li>
+<li><strong>Toggle Workspace Board</strong>（切换工作区看板）默认未绑定。在此分配快捷键后即可一键打开或关闭工作区看板。已有的 <code>workspace.openBoard</code> 按键绑定继续有效。</li>
+<li>关闭所有编辑器标签页的默认快捷键在 macOS 上为 <code>Cmd+Option+W</code>，在 Windows 和 Linux 上为 <code>Ctrl+Alt+W</code>。</li>
+<li><strong>新安装版本的标签页导航默认快捷键</strong>。切换到<strong>所有类型</strong>中的下一个或上一个标签页使用 <code>Cmd+Shift+]</code> / <code>Cmd+Shift+[</code>（Linux 和 Windows 上改用 Ctrl）。切换到同类型的下一个或上一个标签页使用 <code>Cmd+Option+]</code> / <code>Cmd+Option+[</code>。返回上次使用的标签页使用 <code>Ctrl+Tab</code>。已有安装会保留 <code>~/.orca/keybindings.json</code> 中的自定义设置。</li>
+<li><strong>Switch between Chat UI and terminal</strong>（在聊天界面与终端之间切换）。在受支持的智能体标签页中，默认快捷键在 macOS 上为 <code>Cmd+Shift+J</code>，在 Windows 和 Linux 上为 <code>Ctrl+Shift+F11</code>。可以在这里更改或移除绑定。已有的自定义快捷键仍然保留。在 Windows 和 Linux 上，如果 <strong>Search everything</strong> 没有占用 <code>Ctrl+Shift+J</code>，或在终端优先策略下从终端输入，该键也可用于切换。</li>
+<li><strong>Add Review Note</strong>（添加审查批注）的默认快捷键是 <code>Cmd+Shift+A</code>（macOS）或 <code>Ctrl+Shift+A</code>（Windows 和 Linux），可重新分配。</li>
+<li><strong>Send Review Notes to Agent</strong>（将审查批注发送给智能体）默认未绑定。在这里分配快捷键后，无需使用鼠标即可打开当前工作树差异批注的发送菜单。</li>
+<li><strong>Delete workspace</strong>（删除工作区）的默认快捷键在 macOS 上为 <code>Cmd+Shift+Backspace</code>，在 Windows 和 Linux 上为 <code>Ctrl+Shift+Backspace</code>。请将指针悬停在侧边栏中要删除的工作区上。Orca 仍会要求你确认。</li>
+</ul>
+<h2 id="repository">仓库</h2>
+<ul>
+<li>为每个仓库单独设置基准引用和钩子。</li>
+<li>设置创建工作树时自动运行的命令。</li>
+<li>为侧边栏中的仓库设置图标。可以选择内置图标、使用支持完整搜索的表情符号选择器、上传图片、采用网站图标或 GitHub 头像，然后从预设颜色中选择徽标颜色，或输入自定义十六进制颜色值。</li>
+<li>针对提交消息、拉取请求详情和分支名称，为源代码管理功能单独指定 AI 设置。参见 <a href="31.html#per-repo-ai-action-recipes">AI 操作方案</a>。</li>
+<li><strong>MCP servers</strong>（MCP 服务器）。可按仓库启用或禁用主机上的每台服务器，也可查看仓库自己的 <code>.mcp.json</code> 定义的服务器。参见 <a href="23.html#in-a-repository-and-for-bots">MCP 服务器</a>。</li>
+<li><strong>Worktree Shared Paths</strong>（工作树共享路径）。把主检出目录中由 Git 忽略的指定路径引入每个新工作树。在 macOS 上尽可能使用 APFS 克隆复制，否则采用符号链接。还可配合随仓库提交的两项配置使用，即 <code>orca.yaml</code> 下的 <code>worktree.sharedDirectories</code> 和 <code>.worktreeinclude</code>，参见<a href="05.html">工作树</a>。</li>
+</ul>
+<h2 id="floating-workspace">浮动工作区</h2>
+<ul>
+<li><strong>Enable Floating Workspace</strong>（启用浮动工作区）。为<strong>不依附于</strong>仓库工作树的终端、浏览器和 Markdown 标签页提供一个全局界面。可像在普通工作区里一样使用多行标签页和拆分窗格。</li>
+<li><strong>Terminal Directory</strong>（终端目录）。新建浮动终端标签页时使用的起始目录（<code>~</code> 表示主目录）。</li>
+<li><strong>Toggle Button Location</strong>（切换按钮位置）。设置浮动工作区切换按钮的显示位置。无论按钮放在哪里，快捷键都有效。</li>
+</ul>
+<h2 id="plugins">插件</h2>
+<ul>
+<li>打开 <strong>Settings → Plugins</strong>，或使用状态栏的右键菜单，也可在文本输入框以外按 <code>Cmd-Option-X</code>（macOS）或 <code>Ctrl-Shift-Y</code>（Windows 和 Linux）。可以浏览目录，按类别或安装状态筛选，启用或禁用已安装的插件。</li>
+<li>可通过浏览器、Git URL 或文件夹<a href="42.html">安装和管理插件</a>。在 <strong>⋯ → Catalog sources…</strong> 中可以<a href="43.html">添加自定义目录</a>。同一菜单中还有 <strong>Update plugins automatically</strong> 选项，可控制目录中插件的更新。</li>
+<li>插件系统默认开启。打开安装链接后，可先查看插件信息。安装前请核对发布者和<a href="42.html#review-plugin-access">请求的访问权限</a>。插件工作进程对本机拥有完全访问权限。SSH 工作区中的操作仍由 Orca 转发。</li>
+</ul>
+<h2 id="experimental">实验性功能</h2>
+<ul>
+<li><a href="65.html">动态页面</a>，以类似 Slack 的工作树动态流显示智能体事件。</li>
+<li>精简工作树卡片。在这项仍处于实验阶段的布局中，隐藏侧边栏卡片中多余的第二行。</li>
+<li><a href="25.html">智能体休眠</a>，暂停空闲的后台智能体，重新打开时自动恢复。</li>
+<li><strong>Agent Dashboard</strong>（智能体仪表板）。新用户已无法启用。只有此前开启过且仍在使用时，这里才会显示开关。看板按 Needs You（需要你处理）、Working（工作中）、Done（已完成）和可选的 Idle（空闲）分类显示智能体。支持搜索，可按项目、工作区和 PR 筛选，并能在当前窗口内或独立窗口中打开。<strong>Show idle agents</strong> 位于仪表板自身的看板设置控件中。参见<a href="10.html#agent-dashboard">智能体与会话</a>。</li>
+<li><strong>Browser extensions</strong>（浏览器扩展）。重启后，在本地浏览器配置文件中启用 Chrome 网上应用店的扩展。参见<a href="39.html#chrome-extensions">工作树专属浏览器 → Chrome 扩展</a>。</li>
+<li><strong>Cloud VM</strong>（云虚拟机）。为仓库定义的按需环境（云沙盒、虚拟机或本地 Docker）显示设置控件和工作区的 <strong>Run on</strong> 目标。设置指南和环境方案安装入口都在此实验性开关下。参见 <a href="51.html#4-cloud-vms-per-workspace-environments">Orca 的运行方式</a>。</li>
+<li>这些功能尚未稳定，行为可能发生变化。</li>
+</ul>
+<h2 id="settingsjson-names">settings.json 设置项名称</h2>
+<p>未写入文件的设置项采用默认值。</p>
+<h3 id="appearance-and-sidebar">外观与侧边栏</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>取值</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>appearance.theme</code></td>
+<td><code>"system"</code>, <code>"light"</code>, <code>"dark"</code></td>
+<td><code>"system"</code></td>
+</tr>
+<tr>
+<td><code>appearance.language</code></td>
+<td><code>"system"</code> 或语言代码，如 <code>"en"</code> 或 <code>"ja"</code></td>
+<td><code>"system"</code></td>
+</tr>
+<tr>
+<td><code>appearance.fontFamily</code></td>
+<td>Orca 界面字体</td>
+<td><code>"Geist"</code></td>
+</tr>
+<tr>
+<td><code>appearance.codeFontSmoothing</code></td>
+<td><code>"grayscale"</code>、<code>"native"</code>（macOS）</td>
+<td><code>"grayscale"</code></td>
+</tr>
+<tr>
+<td><code>appearance.reduceVisualEffects</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>appearance.showAppNameInTitleBar</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>sidebar.showTasks</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>sidebar.showAutomations</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>sidebar.showArtifacts</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>sidebar.showSkills</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>sidebar.keepPinnedInLists</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>sidebar.compactCards</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="terminal-1">终端</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>取值</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>terminal.fontFamily</code></td>
+<td>字体名称</td>
+<td>取决于系统</td>
+</tr>
+<tr>
+<td><code>terminal.fontSize</code></td>
+<td>像素数</td>
+<td><code>14</code></td>
+</tr>
+<tr>
+<td><code>terminal.fontWeight</code></td>
+<td>100–900</td>
+<td>取决于系统</td>
+</tr>
+<tr>
+<td><code>terminal.boldFontWeight</code></td>
+<td>100–900</td>
+<td><code>700</code></td>
+</tr>
+<tr>
+<td><code>terminal.lineHeight</code></td>
+<td>字号的 1–3 倍</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>terminal.ligatures</code></td>
+<td><code>"auto"</code>, <code>"on"</code>, <code>"off"</code></td>
+<td><code>"auto"</code></td>
+</tr>
+<tr>
+<td><code>terminal.darkTheme</code></td>
+<td>主题名称</td>
+<td><code>"Ghostty Default Style Dark"</code></td>
+</tr>
+<tr>
+<td><code>terminal.lightTheme</code></td>
+<td>主题名称</td>
+<td><code>"Builtin Tango Light"</code></td>
+</tr>
+<tr>
+<td><code>terminal.separateLightTheme</code></td>
+<td>设为 <code>false</code> 时，浅色模式也使用深色主题</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>terminal.backgroundOpacity</code></td>
+<td>0–1</td>
+<td>取自主题</td>
+</tr>
+<tr>
+<td><code>terminal.minimumContrastRatio</code></td>
+<td>1–21，设为 1 时保留应用自身的颜色</td>
+<td>自动</td>
+</tr>
+<tr>
+<td><code>terminal.cursorStyle</code></td>
+<td><code>"block"</code>, <code>"bar"</code>, <code>"underline"</code></td>
+<td><code>"block"</code></td>
+</tr>
+<tr>
+<td><code>terminal.cursorBlink</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>terminal.cursorOpacity</code></td>
+<td>0–1</td>
+<td>取自主题</td>
+</tr>
+<tr>
+<td><code>terminal.paddingX</code></td>
+<td>左右两侧各自的像素数</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>terminal.paddingY</code></td>
+<td>上下两侧各自的像素数</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>terminal.darkDividerColor</code></td>
+<td>颜色</td>
+<td><code>"#3f3f46"</code></td>
+</tr>
+<tr>
+<td><code>terminal.lightDividerColor</code></td>
+<td>颜色</td>
+<td><code>"#d4d4d8"</code></td>
+</tr>
+<tr>
+<td><code>terminal.dividerThickness</code></td>
+<td>1–32 像素</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>terminal.activePaneOpacity</code></td>
+<td>0–1</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>terminal.inactivePaneOpacity</code></td>
+<td>0–1</td>
+<td><code>0.9</code></td>
+</tr>
+<tr>
+<td><code>terminal.paneFadeMs</code></td>
+<td>0–5000 毫秒</td>
+<td><code>140</code></td>
+</tr>
+<tr>
+<td><code>terminal.scrollSpeed</code></td>
+<td>0.1–10</td>
+<td><code>1.15</code></td>
+</tr>
+<tr>
+<td><code>terminal.fastScrollSpeed</code></td>
+<td>1–20</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>terminal.tuiScrollSpeed</code></td>
+<td>大于等于 1 的整数，用于全屏终端应用</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>terminal.scrollbackRows</code></td>
+<td>1000–50000 行</td>
+<td><code>5000</code></td>
+</tr>
+<tr>
+<td><code>terminal.scrollToBottomOnInput</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>terminal.copyOnSelect</code></td>
+<td><code>true</code>、<code>false</code>，也适用于聊天</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>terminal.trimIndentationOnCopy</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>terminal.wordSeparators</code></td>
+<td>双击选词时用于标记选区边界的字符</td>
+<td>自动</td>
+</tr>
+<tr>
+<td><code>terminal.linkMiddleClickAction</code></td>
+<td><code>"open"</code>, <code>"menu"</code>, <code>"none"</code></td>
+<td><code>"open"</code></td>
+</tr>
+<tr>
+<td><code>terminal.hideMouseWhileTyping</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>terminal.focusFollowsMouse</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>terminal.inlineImages</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>terminal.headerImagePreviews</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>terminal.shortcutPriority</code></td>
+<td><code>"orca"</code>, <code>"terminal"</code></td>
+<td><code>"orca"</code></td>
+</tr>
+<tr>
+<td><code>terminal.shellHistoryPerWorkspace</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="editor-markdown-and-diffs">编辑器、Markdown 与差异视图</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>取值</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>editor.fontFamily</code></td>
+<td>字体名称，<code>""</code> 表示使用终端字体</td>
+<td><code>""</code></td>
+</tr>
+<tr>
+<td><code>editor.fontSize</code></td>
+<td>10–24 像素</td>
+<td>与终端相同</td>
+</tr>
+<tr>
+<td><code>editor.fontWeight</code></td>
+<td>100–900</td>
+<td>常规</td>
+</tr>
+<tr>
+<td><code>editor.lineHeight</code></td>
+<td>字号的 1–3 倍，或以像素为单位的数值</td>
+<td>自动</td>
+</tr>
+<tr>
+<td><code>editor.ligatures</code></td>
+<td><code>"auto"</code>, <code>"on"</code>, <code>"off"</code></td>
+<td><code>"off"</code></td>
+</tr>
+<tr>
+<td><code>editor.wordWrap</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>editor.minimap</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>editor.inlineBlame</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>editor.highlightAmbiguousCharacters</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>editor.previewTabs</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>editor.autoSave</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>editor.autoSaveDelayMs</code></td>
+<td>250–10000 毫秒</td>
+<td><code>1000</code></td>
+</tr>
+<tr>
+<td><code>editor.formatOnSave</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>editor.insertFinalNewline</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>editor.endOfLine</code></td>
+<td><code>"auto"</code>, <code>"lf"</code>, <code>"crlf"</code></td>
+<td><code>"auto"</code></td>
+</tr>
+<tr>
+<td><code>markdown.defaultView</code></td>
+<td><code>"rich"</code>, <code>"source"</code></td>
+<td><code>"rich"</code></td>
+</tr>
+<tr>
+<td><code>markdown.spellcheck</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>markdown.reviewNotes</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>diff.defaultView</code></td>
+<td><code>"inline"</code>, <code>"side-by-side"</code></td>
+<td><code>"inline"</code></td>
+</tr>
+<tr>
+<td><code>diff.wordWrap</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>diff.showWhitespace</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>diff.collapseUnchangedLines</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>diff.showFileTree</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="files-and-git">文件与 Git</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>取值</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>files.showGitIgnored</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>files.followSymlinks</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>git.branchPrefix</code></td>
+<td><code>"git-username"</code>, <code>"custom"</code>, <code>"none"</code></td>
+<td><code>"git-username"</code></td>
+</tr>
+<tr>
+<td><code>git.customBranchPrefix</code></td>
+<td>当 <code>git.branchPrefix</code> 为 <code>"custom"</code> 时使用</td>
+<td><code>""</code></td>
+</tr>
+<tr>
+<td><code>git.autoRenameBranches</code></td>
+<td><code>true</code>、<code>false</code>，同时重命名工作区</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>git.jiraKeyCase</code></td>
+<td><code>"lowercase"</code>, <code>"preserve"</code></td>
+<td><code>"lowercase"</code></td>
+</tr>
+<tr>
+<td><code>git.updateLocalBaseBranch</code></td>
+<td>设为 <code>true</code> 时，在创建工作区时更新本地基准分支</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>git.compareWithUpstream</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>git.changesView</code></td>
+<td><code>"list"</code>, <code>"tree"</code></td>
+<td><code>"list"</code></td>
+</tr>
+<tr>
+<td><code>git.changesGroupOrder</code></td>
+<td><code>"changes-first"</code>, <code>"staged-first"</code>, <code>"untracked-first"</code></td>
+<td><code>"changes-first"</code></td>
+</tr>
+<tr>
+<td><code>git.prUpdates</code></td>
+<td><code>"automatic"</code>, <code>"less-often"</code>, <code>"rarely"</code>, <code>"manual"</code></td>
+<td><code>"automatic"</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabs-links-and-confirmations">标签页、链接和确认提示</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>取值</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tab.switchOrder</code></td>
+<td><code>"recent"</code>, <code>"position"</code></td>
+<td><code>"recent"</code></td>
+</tr>
+<tr>
+<td><code>tab.autoName</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>links.openInOrca</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>links.openInBackground</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>links.invertWithShift</code></td>
+<td>按住 Shift 以另一种方式打开链接</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>links.clickAction</code></td>
+<td><code>"menu"</code>、<code>"open"</code>，或 <code>"none"</code>（要求按住 Cmd/Ctrl）。聊天中的网页链接总是直接打开</td>
+<td><code>"menu"</code></td>
+</tr>
+<tr>
+<td><code>links.previews</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>confirm.closePinnedTab</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>confirm.closeRunningWork</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>confirm.deleteWorkspace</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>confirm.deleteChat</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>confirm.deleteAutomation</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>confirm.deleteArtifact</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="agents-and-chat">智能体与聊天</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>取值</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agents.defaultAgent</code></td>
+<td><code>"auto"</code>、<code>"none"</code> 或某个智能体，如 <code>"claude"</code> 或 <code>"codex"</code></td>
+<td><code>"auto"</code></td>
+</tr>
+<tr>
+<td><code>agents.openAs</code></td>
+<td><code>"terminal"</code>, <code>"chat"</code></td>
+<td><code>"terminal"</code></td>
+</tr>
+<tr>
+<td><code>chat.autoName</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>chat.inlineVisuals</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>chat.linkIssueNumbers</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>chat.promptSuggestions</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>chat.promptSuggestionsForOtherAgents</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>chat.scrollToLatestOnSend</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>chat.showChangedFiles</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>chat.showCiResults</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>chat.showOpenedPullRequests</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>chat.spellcheck</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="next"><a href="70.html"><small>上一篇</small>通过 SSH 在远程机器上工作</a><a href="72.html"><small>下一篇</small>托管配置（MDM）</a></div>
+<footer><a href="../index.html">文档目录</a> · <a href="../LICENSE">MIT 许可</a> · 非官方中文译本　<a href="#top">回到顶部 ↑</a></footer>
+</article><aside><span>本页目录</span><a class="h2" href="#settings-file">设置文件</a><a class="h2" href="#general">常规</a><a class="h2" href="#appearance">外观</a><a class="h2" href="#chat">聊天</a><a class="h2" href="#git">Git</a><a class="h2" href="#terminal">终端</a><a class="h2" href="#quick-commands">快捷命令</a><a class="h2" href="#agents">智能体</a><a class="h2" href="#mcp-servers">MCP 服务器</a><a class="h2" href="#ai-provider-accounts">AI 服务商账号</a><a class="h2" href="#browser">浏览器</a><a class="h2" href="#artifacts">共享文件（Artifacts）</a><a class="h2" href="#integrations">集成</a><a class="h2" href="#notifications">通知</a><a class="h2" href="#voice">语音</a><a class="h2" href="#ssh">SSH</a><a class="h2" href="#remote-orca-servers">远程 Orca 服务器</a><a class="h2" href="#shortcuts">快捷键</a><a class="h2" href="#repository">仓库</a><a class="h2" href="#floating-workspace">浮动工作区</a><a class="h2" href="#plugins">插件</a><a class="h2" href="#experimental">实验性功能</a><a class="h2" href="#settingsjson-names">settings.json 设置项名称</a></aside></main></body></html>

@@ -193,4 +193,3 @@
 ## 来源与许可
 
 原文及配图来自 [Orca 文档站](https://orca.dev/docs)。[官方源仓库](https://github.com/stablyai/orca/tree/main/docs/site) 采用 [MIT 许可证](LICENSE)。原作版权归 Lovecast Inc. 所有。
-# orca.doc.zh-CN
