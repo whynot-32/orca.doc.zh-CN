@@ -257,7 +257,7 @@ def build(apply=False):
         stage = Path(folder)
         for name in ("assets", "docs"):
             shutil.copytree(ROOT / name, stage / name)
-        for name in ("README.md", "LICENSE", "SYNC.md"):
+        for name in ("README.md", "LICENSE"):
             shutil.copyfile(ROOT / name, stage / name)
         for row in catalog:
             path, num = row["path"], row["id"]
@@ -310,7 +310,7 @@ def build(apply=False):
             write(CACHE / "publish-files.txt", "".join(p.as_posix() + "\n" for p in changed))
             write(CACHE / "pr-title.txt", title + "\n")
             write(CACHE / "pr-body.md", body)
-            print("已更新工作区。请按 SYNC.md 审阅变更，创建发布分支和 PR，合并后核对 main。")
+            print("已更新工作区。请核对发布清单和变更，创建发布分支和 PR，合并后核对 main。")
 
 
 if __name__ == "__main__":

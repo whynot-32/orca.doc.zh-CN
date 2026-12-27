@@ -36,7 +36,7 @@ class SyncTests(unittest.TestCase):
         write(self.readme, f"{self.notice}\n\n收录截至 2026-01-01 的全部 2 页\n\n"
               "<!-- latest-update -->\n上次更新内容\n<!-- /latest-update -->\n\n"
               "<!-- contents -->\n<!-- /contents -->\n")
-        for rel in ("LICENSE", "SYNC.md", "assets/reader.css", "assets/reader.js"):
+        for rel in ("LICENSE", "assets/reader.css", "assets/reader.js"):
             write(self.root / rel, "test")
         for row, src in zip(rows, self.before):
             sync.remember(src)
