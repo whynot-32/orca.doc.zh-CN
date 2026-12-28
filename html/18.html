@@ -25,7 +25,7 @@
 <h2 id="mcp-sign-ins">MCP 登录</h2>
 <p>新增的账号会从 <code>~/.codex/config.toml</code> 获得 MCP 服务器配置。如果 Codex 将登录信息存放在文件里（各账号主目录中的 <code>.credentials.json</code>），这些信息不会一同继承。设置 <code>mcp_oauth_credentials_store = "file"</code> 时，或在没有可用密钥环的主机上（如大多数无图形界面的 Linux 服务器），就属于这种情况。在新建或重新创建的账号中，这些服务器初始处于未登录状态，会话无法使用其工具。可通过以下任一方式解决。</p>
 <ul>
-<li><strong>使用 Orca 的 MCP 服务器</strong>。在 <a href="23.html">Settings → MCP servers</a> 中添加服务器，或为已有服务器选择 <strong>Move to Orca</strong>。由 Orca 登录一次，所有账号都能使用。</li>
+<li><strong>使用 Orca 的 MCP 服务器</strong>。在 <a href="23.html">Settings → MCP servers</a> 中添加服务器（如果你的 Orca 有 Skills 页面，请前往 <strong>Settings → Skills &amp; MCP</strong>），或为已有服务器选择 <strong>Move to Orca</strong>。由 Orca 登录一次，所有账号都能使用。</li>
 <li><strong>按账号登录</strong>。选择账号，打开新的 Orca 终端，为每个服务器各运行一次 <code>codex mcp login &lt;server&gt;</code>。</li>
 <li><strong>使用 Codex 的密钥环存储</strong>。在 macOS 或提供 Secret Service 服务（如 GNOME Keyring）的 Linux 上，在 <code>~/.codex/config.toml</code> 中设置 <code>mcp_oauth_credentials_store = "keyring"</code>，即可让各账号共享登录信息。如果不同账号中的会话同时续期同一登录凭据，其中一个会话可能会失去对该服务器的访问权限，直到你启动新会话。在 Windows 上，即使使用密钥环，Codex 也会为每个账号单独保存登录信息。</li>
 </ul>

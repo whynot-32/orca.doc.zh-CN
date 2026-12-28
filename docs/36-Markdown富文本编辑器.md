@@ -48,7 +48,7 @@ GitHub 风格的提醒会显示为带标题的彩色提示框。如果引用块�
 
 在 Orca 的富文本编辑器中审查 Markdown 时，选中渲染后的文本即可添加标注，无须切回 Markdown 源码。Orca 会将备注与选中的源码范围关联，让你在继续编辑渲染后文档的同时查看评论。
 
-**Add Review Note** 的快捷键可重新绑定，在[设置 → 快捷键](71-设置参考.md)中默认为 `Cmd+Shift+A` / `Ctrl+Shift+A`。
+**Add Review Note** 的默认快捷键是 `Cmd+Shift+A` / `Ctrl+Shift+A`，可在 [Settings → Keyboard shortcuts](71-设置参考.md) 中重新绑定。
 
 <a id="front-matter"></a>
 
@@ -59,6 +59,8 @@ GitHub 风格的提醒会显示为带标题的彩色提示框。如果引用块�
 <a id="tables"></a>
 
 ## 表格
+
+将从电子表格中复制的单元格粘贴到富文本编辑器中，即可创建可编辑的表格。
 
 Markdown 富文本表格支持以下按键。
 
@@ -83,7 +85,7 @@ Markdown 富文本表格支持以下按键。
 
 ## 作为制品分享
 
-在编辑器标题栏选择 **Share as artifact**，即可通过已登录的 Orca 账号，将当前打开的 Markdown 文件发布为公开查看链接。支持最大 **10 MiB** 的文件。需要启用 **Settings → Artifacts → Allow publishing public artifact links**（新配置默认开启）。如果 Orca 仍保留文件与链接的映射，重新发布会更新同一个链接。可在侧边栏的 **Artifacts** 页面管理或删除链接。智能体和脚本可使用 `orca artifacts share|update|list|delete`，参见 [CLI 参考 → 制品](56-OrcaCLI命令参考.md#artifacts)。
+在编辑器标题栏选择 **Share as artifact**，即可通过已登录的 Orca 账号，将当前打开的 Markdown 文件发布为公开查看链接。支持最大 **10 MiB** 的文件。需要启用 **Settings → Sharing → Artifacts → Allow publishing public artifact links**（新配置默认开启）。如果 Orca 仍保留文件与链接的映射，重新发布会更新同一个链接。可在侧边栏的 **Artifacts** 页面管理或删除链接。智能体和脚本可使用 `orca artifacts share|update|list|delete`，参见 [CLI 参考 → 制品](56-OrcaCLI命令参考.md#artifacts)。
 
 ---
 

@@ -114,7 +114,7 @@
 <p>在 Linux 上，<a href="56.html">Orca CLI</a> 安装后的命令名是 <strong><code>orca-ide</code></strong>。Ubuntu 等 GNOME 桌面默认附带的屏幕阅读器 GNOME Orca 已占用 <code>/usr/bin/orca</code>，为避免覆盖它，Orca 不使用 <code>orca</code> 这个名称。出于同样原因，<code>.deb</code> 和 <code>.rpm</code> 包也都叫 <code>orca-ide</code>。</p>
 <ul>
 <li>安装 <code>.deb</code> 和 <code>.rpm</code> 时，<code>orca-ide</code> 会以 <code>/usr/bin/orca-ide</code> 的形式加入 <code>PATH</code>。</li>
-<li>如果使用 AppImage，请前往 <a href="71.html">Settings → General → Orca CLI</a> 注册 CLI。这会安装 <code>~/.local/bin/orca-ide</code>。</li>
+<li>如果使用 AppImage，请前往 <a href="71.html">Settings → General → Command line</a> 注册 CLI。这会安装 <code>~/.local/bin/orca-ide</code>。</li>
 <li>在 Orca 自带的终端中，可以直接用 <code>orca</code>。Orca 会在自己管理的终端的 <code>PATH</code> 中放入一层转接程序，智能体和脚本在这里可以沿用 macOS 和 Windows 上的相同命令。</li>
 <li>在无图形界面的主机上，安装包提供的 <code>orca serve</code> 启动时会把名为 <code>orca</code> 的命令写入 <code>~/.local/bin</code>，除非该名称已被其他程序的文件占用。它是在 <em>启动过程中</em> 写入的，因而无法用它来首次启动服务器。首次启动一律使用 <a href="53.html"><code>orca-ide serve</code></a>。</li>
 </ul>

@@ -42,7 +42,7 @@
 
 ## 按仓库配置 AI 操作方案
 
-**Generate with AI**、**Generate pull request details with AI**、**Fix with AI** 和 **Resolve with AI** 都是 Source Control AI 操作。每项操作都有对应的**操作方案**，用于指定触发操作时 Orca 使用的智能体、CLI 参数和提示词模板。可在[设置 → Git 与源代码管理](71-设置参考.md) → **Action recipes** 中编辑，设为全局默认值或仅应用于当前仓库。对于提交信息、拉取请求详情、分支名称和聊天名称，可在操作卡片中选择智能体、**Model** 和 **Effort** 并保存。其他文本操作若未指定模型，默认使用提交信息的模型。原有的 Arguments 仍然有效。如果选择器替代了已识别的模型或推理强度参数，Orca 会在保存时移除对应参数。
+**Generate with AI**、**Generate pull request details with AI**、**Fix with AI** 和 **Resolve with AI** 都是 Source Control AI 操作。每项操作都有对应的**操作方案**，用于指定触发操作时 Orca 使用的智能体、CLI 参数和提示词模板。可在 [Settings → Git & review](71-设置参考.md) → **Action recipes** 中编辑，设为全局默认值或仅应用于当前仓库。对于提交信息、拉取请求详情、分支名称和聊天名称，可在操作卡片中选择智能体、**Model** 和 **Effort** 并保存。其他文本操作若未指定模型，默认使用提交信息的模型。原有的 Arguments 仍然有效。如果选择器替代了已识别的模型或推理强度参数，Orca 会在保存时移除对应参数。
 
 提交信息模板可以使用 `{basePrompt}`、`{branch}`、`{stagedFiles}`、`{stagedPatch}` 和 **`{linkedIssue}`** 等变量。PR 详情还支持 `{baseBranch}`、`{currentTitle}`、`{currentBody}`、`{commitSummary}`、`{changedFiles}` 和 `{patch}`。
 

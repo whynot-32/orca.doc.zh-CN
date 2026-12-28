@@ -23,7 +23,7 @@
 <p>Orca 根据终端的 OSC 标题序列和智能体钩子检测状态。Claude Code、Codex 和其他多种智能体会发出这些信号。</p>
 <h2 id="agent-dashboard">智能体仪表板</h2>
 <p>智能体仪表板是实验性功能，目前不再向新用户开放。如果你之前已启用此功能，左侧边栏会显示 <strong>Agent Dashboard</strong> 入口，打开后可在看板中查看各工作树中的智能体。只要此功能处于开启状态，开关就会保留在 <strong>Settings → Experimental → Agent Dashboard</strong> 下。一旦关闭，下次打开设置时就看不到这个开关了。</p>
-<p>可在 <a href="71.html#shortcuts">Settings → Shortcuts</a> 中为 <strong>Toggle Agent Dashboard</strong> 分配快捷键。它默认没有按键绑定，在终端、编辑器或浏览器标签页获得焦点时都能使用。</p>
+<p>可在 <a href="71.html#shortcuts">Settings → Keyboard shortcuts</a> 中为 <strong>Toggle Agent Dashboard</strong> 分配快捷键。它默认没有按键绑定，在终端、编辑器或浏览器标签页获得焦点时都能使用。</p>
 <h3 id="columns">看板各列</h3>
 <ul>
 <li><strong>Needs You</strong>（需要你处理）。等待授权或回答问题。</li>
@@ -53,7 +53,7 @@
 <p>即使关闭实验性看板，工作树卡片仍会直接列出智能体并显示相同的图标。如果看不到状态指示器，说明 Orca 没有识别出当前会话中的智能体 CLI。请用智能体组合框启动它，避免手动输入可执行文件名。</p>
 <h2 id="launch-defaults">默认启动方式</h2>
 <p>默认情况下，Orca 启动受支持的 CLI 时会带上跳过权限确认的标志。Claude 使用 <code>--dangerously-skip-permissions</code>，Codex 使用 <code>--dangerously-bypass-approvals-and-sandbox</code>，Gemini 使用 <code>--yolo</code>，选择器中的其他智能体使用各自对应的标志，避免常规工具调用让后台工作停下来等待。工作树只隔离 Git 检出目录，<strong>不提供安全沙盒</strong>。智能体仍享有你当前用户的文件和网络访问权限。</p>
-<p>要在 <strong>Manual</strong>（手动）、<strong>Auto</strong>（自动，需智能体支持）和 <strong>Yolo</strong> 模式之间切换所有未自定义的智能体启动项，请打开 <strong>Settings → Agents → Agent Permissions</strong>。要单独覆盖某个智能体的设置，请在 <strong>Settings → Agents</strong> 中展开它所在的行，编辑 <strong>Command</strong> 或 <strong>Arguments</strong>。Orca 会在后续启动时沿用你的设置，点击 <strong>Reset</strong> 可恢复出厂默认值。参见<a href="13.html#permissions-default">支持的智能体 → 默认权限</a>。</p>
+<p>要在 <strong>Manual</strong>（手动）、<strong>Auto</strong>（自动，需智能体支持）和 <strong>Yolo</strong> 模式之间切换所有未自定义的智能体启动项，请打开 <strong>Settings → Agents → Agent permissions</strong>。要单独覆盖某个智能体的设置，请在 <strong>Settings → Agents</strong> 中展开它所在的行，编辑 <strong>Command</strong> 或 <strong>Arguments</strong>。Orca 会在后续启动时沿用你的设置，点击 <strong>Reset</strong> 可恢复出厂默认值。参见<a href="13.html#permissions-default">支持的智能体 → 默认权限</a>。</p>
 <h2 id="restart-chip">重新启动按钮</h2>
 <p>智能体退出后，无论正常退出还是崩溃，标签页都会显示 <strong>Restart</strong> 按钮。点击一次即可在原工作目录中重新启动同一智能体。Codex 的重新启动按钮还会保留当前账号，参见<a href="18.html">热切换 Codex 账号</a>。</p>
 <h2 id="session-lifecycle">会话生命周期</h2>

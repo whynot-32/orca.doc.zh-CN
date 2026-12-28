@@ -22,7 +22,7 @@
 <tr>
 <td>“GitHub is rate-limiting requests”、“rate limit exceeded (core)” 或 “(graphql)”</td>
 <td>当前用户的 GitHub REST（core）或 GraphQL 配额已用完</td>
-<td>等待重置，暂停额外的 <code>gh</code>、智能体或 Orca 操作，检查<a href="71.html">设置 → Git → GitHub API Budget</a></td>
+<td>等待重置，暂停额外的 <code>gh</code>、智能体或 Orca 操作，检查 <a href="71.html">Settings → Git &amp; review → GitHub API budget</a></td>
 </tr>
 <tr>
 <td>“GitHub authentication is unavailable” 或 <code>gh auth</code> 提示</td>
@@ -82,14 +82,14 @@
 </table></div>
 <p>主要配额耗尽时，REST 请求会返回 HTTP <strong>403</strong> 和 <code>API rate limit exceeded</code>，GraphQL 请求则会返回 <code>API rate limit already exceeded</code>。Orca 将这两种情况都归为速率限制，尽可能保留上次已知的 PR 状态，并在短时间内<strong>暂停发起新的 <code>gh</code> 调用</strong>，避免一次限流引起大量连续失败。</p>
 <h3 id="why-settings-can-look-ok-while-the-pr-panel-is-blocked">为什么设置显示正常，PR 面板却受限</h3>
-<p><strong>Settings → Git → GitHub API Budget</strong> 读取 GitHub 专用的 <code>rate_limit</code> 端点。该探测请求<strong>不计入</strong>速率限制，有时即便同一用户的实际 REST 请求已经返回 <code>remaining: 0</code>，探测结果仍显示有剩余额度。</p>
+<p><strong>Settings → Git &amp; review → GitHub API budget</strong> 读取 GitHub 专用的 <code>rate_limit</code> 端点。该探测请求<strong>不计入</strong>速率限制，有时即便同一用户的实际 REST 请求已经返回 <code>remaining: 0</code>，探测结果仍显示有剩余额度。</p>
 <p>几处信息不一致时，请按以下优先顺序判断。</p>
 <ol>
 <li><strong>PR 或检查面板上的错误</strong>，表示实际请求失败。</li>
 <li>实际的 CLI 检查结果（见下文）。</li>
 <li>设置中的配额数值，可用于参考，但仅来自探测请求。</li>
 </ol>
-<p>还要注意区分 <strong>GitHub API Budget</strong> 和账号页面下的 <strong>Claude、Codex 或 Grok 用量</strong>，后者是 AI 服务商的限制，与 GitHub REST 配额相互独立。</p>
+<p>还要注意区分 <strong>GitHub API budget</strong> 和账号页面下的 <strong>Claude、Codex 或 Grok 用量</strong>，后者是 AI 服务商的限制，与 GitHub REST 配额相互独立。</p>
 <h3 id="confirm-a-rate-limit-from-a-terminal">从终端确认限流</h3>
 <p>下列三条命令依次检查不消耗配额的探测端点、实际 REST 调用（PR 刷新、检查记录、PR 文件和评论）以及实际 GraphQL 调用（PR 详情和列表、合并、关闭或重新打开议题）。</p>
 <div class="sample"><pre><code class="language-bash"># Probe (does not consume quota; can look healthier than reality)
@@ -188,7 +188,7 @@ GitHub 身份验证<strong>按主机分别进行</strong>。在笔记本电脑�
 <li><strong>熔断机制</strong>。主要速率限制导致 403 后，Orca 会短暂拒绝为相应类别（<code>gh</code> 所用的 <code>core</code>、<code>search</code> 或 <code>graphql</code> 配额）启动新的调用，以保持应用响应并避免情况恶化。</li>
 </ul>
 <h2 id="check-github-api-budget-in-orca">在 Orca 中检查 GitHub API 配额</h2>
-<p>打开 <a href="71.html">设置 → Git</a>，找到 <strong>GitHub API Budget</strong>。</p>
+<p>打开 <strong><a href="71.html">Settings → Git &amp; review</a></strong>，找到 <strong>GitHub API budget</strong>。</p>
 <ul>
 <li>查看 GitHub 探测请求返回的 <strong>REST、搜索和 GraphQL</strong> 剩余额度。</li>
 <li>等限流结束后刷新。</li>

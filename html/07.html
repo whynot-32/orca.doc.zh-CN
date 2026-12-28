@@ -145,7 +145,7 @@ worktree:
 </table></div>
 <p>修改功能分支中的 <code>.worktreeinclude</code> 或共享目录清单，不会更新主检出目录。创建另一个工作树之前，请确认主检出目录包含预期规则和被忽略的源路径。初始化和标签页默认设置则取自新工作树检出的版本。这些默认设置只在创建时应用，不会同步已有标签页或文件。</p>
 <h2 id="setup-archive-and-command-selection">初始化、归档与命令选择</h2>
-<p>在 <strong>Settings → Repository</strong> 中，可将初始化设为自动运行、每次询问或默认跳过。新仓库默认运行初始化。<a href="56.html#worktrees">CLI</a> 接受 <code>--setup run|skip|inherit</code>，其中 <code>inherit</code> 会遵循该设置。配置文件即使有效，也不能绕过 Orca 的命令审批。</p>
+<p>在 <strong>Project Settings → Hooks &amp; cleanup</strong> 中，可将初始化设为自动运行、每次询问或默认跳过。新仓库默认运行初始化。<a href="56.html#worktrees">CLI</a> 接受 <code>--setup run|skip|inherit</code>，其中 <code>inherit</code> 会遵循该设置。配置文件即使有效，也不能绕过 Orca 的命令审批。</p>
 <p><strong>Command source &amp; orca.yaml</strong> 控制初始化与归档脚本的来源。</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -229,7 +229,7 @@ worktree:
 </thead>
 <tbody>
 <tr>
-<td><strong>Settings → Repository → Worktree Shared Paths</strong></td>
+<td><strong>Project Settings → Worktrees &amp; files → Worktree Shared Paths</strong></td>
 <td>个人的仓库设置，可指定已有的文件或目录。</td>
 <td>在 macOS 上优先使用 APFS 克隆复制，否则建立链接。克隆副本内容独立，通过链接编辑会影响共享内容。</td>
 </tr>
@@ -262,7 +262,7 @@ worktree:
 <p>只有当模式明确写出某个被 Git 忽略的目录名或其某一级父目录名时，Orca 才会进入该目录搜索。在指明的父目录下，搜索深度不会超过模式能匹配的层级。例如，<code>apps/*/.env</code> 会进入被 Git 忽略的 <code>apps/web/</code>，但不会进入 <code>apps/web/dist/</code>。<code>node_modules/</code> 只有在模式明确写出该目录名时才会被搜索，所以 <code>**/.envrc</code> 不会进入其中，而 <code>**/generated-src/jooq/**</code> 会进入 <code>generated-src/</code>。包含另一个工作树的目录绝不会通过模式复制。</p>
 <p>include 文件必须是大小不超过 256 KiB 的普通文件。Orca 最多处理 1,000 个有效的字面路径，最多复制 10,000 个模式匹配项。</p>
 <p>通过 include 文件普通复制时，每个新工作树的上限是<strong>文件总大小 2 GiB、文件系统条目 50,000 个</strong>，复制前计量。APFS 克隆不占用字节额度，但仍占用条目额度。若回退到普通复制，必须满足字节限额。超过剩余额度的条目会被跳过，创建时会报告警告。即使前面的条目被拒绝，也可能耗尽统计大小时允许遍历的条目数，导致后面的条目未得到计量。这些限制用于决定开始复制时是否接纳条目，不限制文件在复制期间增长。</p>
-<p>复制顶层源符号链接时会复制其目标的内容。嵌套的符号链接仍会保留为链接，因此通过它编辑仍可能影响所指向的内容。大型依赖目录树通常适合在初始化时构建，或有意设为共享，建议避免将其放入 <code>.worktreeinclude</code>。</p>
+<p>复制顶层源符号链接时会复制其目标的内容。嵌套的符号链接仍会保留为链接，因此通过它编辑仍可能影响所指向的内容。大型依赖目录树通常应在初始化时构建，建议避免将其放入 <code>.worktreeinclude</code>。</p>
 <h2 id="when-configuration-appears-to-do-nothing">配置似乎未生效时</h2>
 <ol>
 <li>根据上表核对检出目录，检查键的准确拼写、值的类型、是否有重复键，以及是否超限。解析失败可能导致初始化、标签页和共享目录同时失效。</li>

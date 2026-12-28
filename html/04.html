@@ -105,7 +105,7 @@ drop CONDUCTOR_PORT, and list the run actions so I can save them as Quick Comman
 </code></pre></div>
 <p>如需手动操作，请从以下两种方案中任选一种迁移初始化和归档脚本（若两种都用了，请参阅后面的注意事项），然后把运行操作保存为快捷命令。</p>
 <h3 id="option-a-save-the-detected-command-just-you">方案 A　保存检测到的命令（仅自己使用）</h3>
-<p>若项目包含 <code>conductor.json</code> 且尚未配置 Orca 初始化脚本，侧边栏将出现 <strong>Add a setup script</strong> 卡片，提示 <em>Found a setup command in conductor.json</em>（在 conductor.json 中找到初始化命令）。点击 <strong>Save local setup</strong>。Orca 会将 <code>setup</code> 和 <code>archive</code> 脚本作为本地命令保存在 <strong>Settings → Repository</strong> 中，然后在该项目的每个新工作树中运行 <code>setup</code>，删除工作树前运行 <code>archive</code>。运行脚本会被跳过，请将其保存为<a href="#run-button-and-actions-quick-commands">快捷命令</a>。Orca 也不会读取 <code>.conductor/settings.toml</code>，请手动复制其中的命令。</p>
+<p>若项目包含 <code>conductor.json</code> 且尚未配置 Orca 初始化脚本，侧边栏将出现 <strong>Add a setup script</strong> 卡片，提示 <em>Found a setup command in conductor.json</em>（在 conductor.json 中找到初始化命令）。点击 <strong>Save local setup</strong>。Orca 会将 <code>setup</code> 和 <code>archive</code> 脚本作为本地命令保存在 <strong>Project Settings → Hooks &amp; cleanup</strong> 中，然后在该项目的每个新工作树中运行 <code>setup</code>，删除工作树前运行 <code>archive</code>。运行脚本会被跳过，请将其保存为<a href="#run-button-and-actions-quick-commands">快捷命令</a>。Orca 也不会读取 <code>.conductor/settings.toml</code>，请手动复制其中的命令。</p>
 <h3 id="option-b-commit-orcayaml-your-whole-team">方案 B　提交 <code>orca.yaml</code>（供整个团队使用）</h3>
 <p>将脚本写入仓库根目录下的 <code>orca.yaml</code>。</p>
 <div class="sample"><pre><code class="language-yaml">scripts:
@@ -121,7 +121,7 @@ drop CONDUCTOR_PORT, and list the run actions so I can save them as Quick Comman
 </ul>
 <p>将 <code>orca.yaml</code> 合并到默认分支，再拉取到第 1 步添加的本地仓库。新工作树从起始分支读取 <code>setup</code>，删除工作树时则从该本地仓库读取 <code>archive</code>。完整生命周期参见<a href="05.html">工作树</a>。</p>
 <blockquote>
-<p><strong>两种方案都用了？</strong> 如果在添加 <code>orca.yaml</code> 前已点击卡片上的保存按钮，项目的 <strong>Command source &amp; orca.yaml</strong> 设置（位于 <strong>Settings → Repository</strong>）会是 <strong>Local only</strong>，从而忽略 <code>orca.yaml</code> 中的脚本。请改为 <strong>orca.yaml only</strong>。这里请勿选择 <strong>Run both</strong>，否则 Orca 会依次运行本地命令和 <code>orca.yaml</code> 脚本，导致同一批迁移过来的命令运行两遍。</p>
+<p><strong>两种方案都用了？</strong> 如果在添加 <code>orca.yaml</code> 前已点击卡片上的保存按钮，项目的 <strong>Command source &amp; orca.yaml</strong> 设置（位于 <strong>Project Settings → Hooks &amp; cleanup</strong>）会是 <strong>Local only</strong>，从而忽略 <code>orca.yaml</code> 中的脚本。请改为 <strong>orca.yaml only</strong>。这里请勿选择 <strong>Run both</strong>，否则 Orca 会依次运行本地命令和 <code>orca.yaml</code> 脚本，导致同一批迁移过来的命令运行两遍。</p>
 </blockquote>
 <h3 id="run-button-and-actions-quick-commands">将 Run 按钮和操作改为快捷命令</h3>
 <p>Conductor 的 Run 按钮和命名操作都可改用<a href="50.html#quick-commands">快捷命令</a>。对每一项，在 <strong>Settings → Quick Commands</strong> 中点击 <strong>Add Command</strong>，或在工作树标签栏的 Quick Commands 菜单中点击 <strong>+ Command</strong>，保存标签和命令（如 <code>bun dev</code> 或 <code>bun test</code>）即可。作用范围选 <strong>Project</strong> 时只在本仓库的工作树中显示，选 <strong>Global</strong> 时对所有仓库可见。</p>

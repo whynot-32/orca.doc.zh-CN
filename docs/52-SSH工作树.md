@@ -18,7 +18,7 @@ Orca 可以通过 SSH 操作远程计算机上的智能体。耗时较长的构�
 
 ## 添加 SSH 目标
 
-1. 打开 [Settings → SSH](71-设置参考.md)。
+1. 打开 [Settings → Remote hosts](71-设置参考.md)。
 1. 点击 **Add Target**（添加目标）。主机表单会在独立的模态对话框中打开，不会嵌在列表下面。因此即使主机列表很长，也能方便地访问 Host（主机）、Advanced（高级）和 Save（保存）。编辑目标使用同一个对话框，显示目标名称和 `user@host:port`。
 1. 填写主机、用户、端口和可选的身份文件，或打开同一对话框中的 **OpenSSH config**（OpenSSH 配置）选择器，搜索 `~/.ssh/config`（包括通过 `Include` 引入的文件），选取一台主机自动填充表单。已保存在 Orca 中的主机会显示 **In Orca**（已在 Orca 中）标记。如果界面提供批量导入入口，也可以继续从配置文件批量导入主机。
 1. 如果密钥受口令保护，Orca 会在首次连接时提示输入口令。
@@ -30,7 +30,7 @@ Orca 可以通过 SSH 操作远程计算机上的智能体。耗时较长的构�
 
 导入时只读取 `Host` 块。Orca 会添加 `Host` 行上的每个具体别名，跳过带有 `*`、`?` 或 `!` 的模式。`Match` 块不会添加目标。遇到 `Match` 行时，上方的 `Host` 块即告结束，此后的各行都会被忽略，直到遇到下一行 `Host`。自行写入 SSH 配置块的工具，可以用 `Match originalhost <name>` 替代 `Host <name>`，让某台机器不被导入。Orca 会在解析之前原地展开 `Include` 文件，因此即使 `Include` 行位于 `Match` 块内，被包含文件中的 `Host` 块仍会被导入。
 
-当你在设置中或用 `orca host rm` 移除从 `~/.ssh/config` 导入的目标后，被动导入（启动时、**Sync ~/.ssh/config** 或 **Add all**）不会再自动添加该别名。若要找回，请选择 Settings → SSH 下的 **Restore removed hosts…**（恢复已移除的主机…）。
+当你在设置中或用 `orca host rm` 移除从 `~/.ssh/config` 导入的目标后，被动导入（启动时、**Sync ~/.ssh/config** 或 **Add all**）不会再自动添加该别名。若要找回，请选择 Settings → Remote hosts 下的 **Restore removed hosts…**（恢复已移除的主机…）。
 
 <a id="host-key-verification"></a>
 
@@ -58,7 +58,7 @@ Orca 可以通过 SSH 操作远程计算机上的智能体。耗时较长的构�
 
 ## 高级连接选项
 
-如果主机需要代理、跳板机，或要单独调整 SSH 多路复用设置，请打开 **Settings → SSH**，编辑目标并展开 **Advanced Connection**（高级连接）。Orca 默认启用 **Reuse SSH connection for faster setup**（复用 SSH 连接以加快设置）。该功能在 macOS 和 Linux 上使用 OpenSSH 连接复用，免去每条设置命令重新进行 SSH 握手的开销。仅当主机的 SSH 策略拒绝复用会话时才需关闭。
+如果主机需要代理、跳板机，或要单独调整 SSH 多路复用设置，请打开 **Settings → Remote hosts**，编辑目标并展开 **Advanced Connection**（高级连接）。Orca 默认启用 **Reuse SSH connection for faster setup**（复用 SSH 连接以加快设置）。该功能在 macOS 和 Linux 上使用 OpenSSH 连接复用，免去每条设置命令重新进行 SSH 握手的开销。仅当主机的 SSH 策略拒绝复用会话时才需关闭。
 
 **Reconnect on launch**（启动时重新连接）默认开启，退出时仍连接的主机会在 Orca 启动时重新连接。对于只想按需连接的主机（如经常休眠或离线的机器），可以关闭此选项。这样，Orca 启动时会让该主机及通过它访问的所有 Orca 服务器保持断开，相关工作区会显示 **Connect**（连接），直到你主动连接。在此之前，该主机上的定时自动化任务会被跳过。
 
@@ -100,7 +100,7 @@ SSH 重连和应用重启后，已打开的文件、活动中的智能体标签�
 
 ## SSH 主机上的 orca CLI
 
-默认情况下，在 SSH 主机上执行的 `orca` 命令只能访问该主机自己的终端和编排消息。远端智能体仍可向派发它的协调者汇报，但不能访问你的其他主机、桌面控制功能、账号或设置。若要让该主机的智能体通过 `orca` 创建工作树、打开终端或分派工作，请为该主机开启 **Allow this host's orca CLI to control Orca**（允许此主机的 orca CLI 控制 Orca），路径为 Settings → SSH → 编辑该主机 → Advanced Connection。自 v1.4.224 沿用的终端没有 `orca`。请在同一主机上打开新终端运行 `orca` 命令。
+默认情况下，在 SSH 主机上执行的 `orca` 命令只能访问该主机自己的终端和编排消息。远端智能体仍可向派发它的协调者汇报，但不能访问你的其他主机、桌面控制功能、账号或设置。若要让该主机的智能体通过 `orca` 创建工作树、打开终端或分派工作，请为该主机开启 **Allow this host's orca CLI to control Orca**（允许此主机的 orca CLI 控制 Orca），路径为 Settings → Remote hosts → 编辑该主机 → Advanced Connection。自 v1.4.224 沿用的终端没有 `orca`。请在同一主机上打开新终端运行 `orca` 命令。
 
 如果删除 SSH 工作区时 Orca 无法在主机上删除它，选择 **Remove from Orca**（从 Orca 中移除）即可将它从应用中移除，同时保留主机上的文件。
 
@@ -123,7 +123,7 @@ Orca 使用与当前连接相同的 SSH 传输通道。只有连接声明支持�
 
 对于 SSH 工作树，如果你配置的应用是 VS Code、VS Code Insiders、Cursor 或 Zed（`code` / `code-insiders` / `cursor` / `zed`，或指向这些启动程序的直接路径），工作树菜单中的 **Open in**（打开方式）列表可以将远程路径交给能自行连接 SSH 主机的编辑器。
 
-1. 在 **Settings → General → Open in menu** 中配置编辑器，使其出现在列表中，可用预设或自定义命令。
+1. 在 **Settings → General → Workspaces → Open in** 中配置编辑器，使其出现在列表中，可用预设或自定义命令。
 1. 右键单击 SSH 工作树（或打开工作树的更多菜单），选择 **Open in**，再选择编辑器。
 1. Orca 会针对相应主机和工作树路径启动编辑器。菜单项旁可能显示 **Remote SSH** 标记。
    - VS Code 和 Cursor 使用 Remote-SSH，命令形式为 `--remote ssh-remote+<host> <path>`。若主机使用非 22 端口，需要在本地 SSH 配置中为其设置别名。
@@ -277,7 +277,7 @@ Windows OpenSSH 不支持用 Microsoft Entra ID 账号登录，无论通过密�
 
 在 macOS 15 及更高版本上，SSH 主机中的终端可能无法再访问主机所在局域网内的设备。例如，使用 `kubectl`、Homebrew 安装的 `node` 或 `python`，或访问 `.local` 名称时出现 `no route to host` 错误。macOS 将网络访问权限归属于当初在主机上启动 Orca 服务器的 SSH 会话。该会话结束后，从服务器的终端中启动的程序就会受阻。Apple 自带的工具（如 `/usr/bin/curl`）仍能运行，回环连接也不受影响。通过 **Allow full disk access for remote users**（允许远程用户完全访问磁盘）授予的完全磁盘访问权限也可能因相同原因失效。
 
-检测到这种情况时，Orca 会在 **Settings → SSH** 的主机状态中说明，并提供 **Restart Orca’s server…**（重启 Orca 服务器…）操作，使用你当前的连接重新启动服务器。由于已打开的终端仍会保留丢失访问权限的状态，只有主机上没有终端运行时，Orca 才会重启服务器。请先关闭这些终端。
+检测到这种情况时，Orca 会在 **Settings → Remote hosts** 的主机状态中说明，并提供 **Restart Orca’s server…**（重启 Orca 服务器…）操作，使用你当前的连接重新启动服务器。由于已打开的终端仍会保留丢失访问权限的状态，只有主机上没有终端运行时，Orca 才会重启服务器。请先关闭这些终端。
 
 若要从根本上避免此问题，主机管理员可以让指定的本地地址段免于本地网络检查（需 macOS 15.5 或更高版本，参阅 Apple 的 [TN3179](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy)）。这一豁免对该 Mac 上访问所列地址段的所有应用都有效。
 

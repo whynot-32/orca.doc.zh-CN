@@ -56,7 +56,7 @@ Hermes 为每个配置档运行一个独立的网关进程，在其中处理对�
 - 工具会沿用启动网关的进程环境。因此，在 Hermes 行的 **Environment** 中添加的变量，要等网关重启后才能传给工具。可用 `hermes gateway stop` 停止网关。
 - 关闭聊天或点击 Stop 会取消网关中对应的本轮操作。
 - 同一配置档下的所有聊天共用一个网关。为此，Orca 的 Hermes 插件会在工具启动时，将所属聊天在 Orca 中的身份传给该工具。这样，Hermes 工具里的 `orca` 命令就会以调用它的聊天或机器人身份执行，编排、`orca bot`、`orca slack` 和机器人的 Google 权限都与其他聊天中的行为一致。此功能需要 Hermes 0.23.1 或更高版本，同时要在 Orca 中为 Hermes 启用智能体状态钩子。钩子会装入 Hermes 主目录及其使用的配置档（`hermes profile use`）。切换配置档后，请重启 Orca 或先关闭再开启钩子，以便为新配置档安装钩子。下次启动聊天时，Orca 会在运行中的网关内直接重新加载插件。若加载失败，请运行 `hermes gateway stop`。
-- 内嵌可视化内容（`::orca-visual{file=...}`）也通过 Orca 的 Hermes 插件传递。每个聊天都有独立的临时文件夹（`ORCA_CHAT_SCRATCH_DIR`）和内嵌可视化提示词段落，无需向工作区写入 `.hermes.md`。请使用支持插件提示词段落的 Hermes 0.23.1 或更高版本，在 Orca 中为 Hermes 启用智能体状态钩子，并开启 **Settings → Chat UI → Inline visuals**。
+- 内嵌可视化内容（`::orca-visual{file=...}`）也通过 Orca 的 Hermes 插件传递。每个聊天都有独立的临时文件夹（`ORCA_CHAT_SCRATCH_DIR`）和内嵌可视化提示词段落，无需向工作区写入 `.hermes.md`。请使用支持插件提示词段落的 Hermes 0.23.1 或更高版本，在 Orca 中为 Hermes 启用智能体状态钩子，并开启 **Settings → Chat & voice → Inline visuals**。
 
 <a id="remote-hosts"></a>
 

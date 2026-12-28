@@ -47,7 +47,7 @@ Orca **不提供**托管 VPS 销售服务。远程模式始终使用由你控制
 
 **设置步骤**
 
-1. 在 [Settings → SSH](71-设置参考.md) 中添加主机。
+1. 在 [Settings → Remote hosts](71-设置参考.md) 中添加主机。
 1. 测试连接。要使用仓库工作树，主机上必须能运行 Git。
 1. 创建工作树，在 **Run on** 下选择 SSH 目标。输入时的候选列表会显示已就绪的主机。已经连接但尚未为当前项目配置的主机也会列出，标为 **setup-needed**（需要设置），不可选择。
 
@@ -66,7 +66,7 @@ SSH 工作树可通过 Remote SSH 在 VS Code、Cursor 或 Zed 中打开。如�
 - 移动端需要重新连接到同一批会话。
 - 自动化任务或后端需要在稳定的主机上启动会话。
 
-**最简单的设置方法**。在两台计算机上安装 Orca 和 Tailscale。在服务器上打开 **Settings → Remote Orca Servers → Share this computer**（设置 → 远程 Orca 服务器 → 共享这台计算机），选择 **Another device**（另一台设备）和服务器的 Tailscale 地址，然后点击 **Create link**（创建链接）。在客户端选择 **Add server**（添加服务器），粘贴该访问链接。
+**最简单的设置方法**。在两台计算机上安装 Orca 和 Tailscale。在服务器上打开 **Settings → Remote hosts → Share this computer**（设置 → 远程主机 → 共享这台计算机），选择 **Another device**（另一台设备）和服务器的 Tailscale 地址，然后点击 **Create link**（创建链接）。在客户端选择 **Add server**（添加服务器），粘贴该访问链接。
 
 如果使用无图形界面的 Linux 服务器，或由系统服务管理的虚拟机，可以改用 `orca serve`。Linux 上的 CLI 名为 `orca-ide`，首次启动命令如下。
 

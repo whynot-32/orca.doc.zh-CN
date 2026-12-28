@@ -204,7 +204,7 @@ Orca 的技能界面会扫描 Claude、Codex、Agent Skills 和 **OMP**（`~/.om
 
 ## MCP 服务器
 
-模型上下文协议（MCP）服务器向兼容的智能体提供外部工具。在**设置 → MCP 服务器**中添加后，所选智能体的新会话即可使用。参见 [MCP 服务器](23-MCP服务器.md)。
+模型上下文协议（MCP）服务器向兼容的智能体提供外部工具。请在 **Settings → MCP servers** 中添加服务器。如果你的 Orca 有 Skills 页面，请改用 **Settings → Skills & MCP**。添加后，所选智能体的新会话即可使用这些工具。参见 [MCP 服务器](23-MCP服务器.md)。
 
 ---
 

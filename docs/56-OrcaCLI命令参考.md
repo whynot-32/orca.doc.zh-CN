@@ -10,7 +10,7 @@
 
 ## 验证运行时
 
-在 [设置 → 常规 → Orca CLI](71-设置参考.md) 中注册命令行工具，然后检查它能否连接 Orca。
+在 [Settings → General → Command line](71-设置参考.md) 中注册命令行工具，然后检查它能否连接 Orca。
 
 > **Linux 上的命令是 orca-ide。** 大多数 GNOME 桌面自带的屏幕阅读器 GNOME Orca 已占用 `/usr/bin/orca`，
 >   因此 Linux 版 Orca 的命令行工具安装为 `orca-ide`。请勿使用 `command -v orca` 检查安装结果。
@@ -120,6 +120,8 @@ orca repo unhide --repo id:<repoId> --json
 ```
 
 批量创建工作树前先设置仓库的基准引用，让新任务默认从正确的位置创建分支。
+
+`repo list --json` 和 `project list --json` 会省略 `repoIcon.src` 中的内嵌图片，`repo show --json` 则会包含这些图片。
 
 `repo hide` 会从侧边栏、项目选择器和工作区切换器中隐藏项目。终端、智能体和自动化任务仍在运行，`repo list` 仍会列出该项目并设置 `hiddenAt` 字段，指定它的命令继续有效。隐藏仅对某台主机上的项目副本生效。如果有多个副本，用 `--host <host>` 选择。配对 Orca 服务器上的设置保存在该服务器上，因此所有连接者都看不到隐藏的项目。用 `repo unhide` 或侧边栏底部的隐藏项目列表可以恢复显示。
 
@@ -612,7 +614,7 @@ orca account rm --agent codex --account old@example.com         # forget a saved
 
 ## 成果文件（Artifacts）
 
-通过已登录的 Orca 账号发布 HTML 或 Markdown。查看公开链接无需登录，创建、列出、更新或删除则需登录。发布受设备上**设置 → 成果文件 → 允许发布公开成果链接**控制。新配置默认开启，在此默认值生效前创建的配置保留原设置。只有用户能手动更改，CLI 不提供授权选项。关闭发布后仍可使用 `list`、`unshare` 和 `delete` 审核或撤销链接。
+通过已登录的 Orca 账号发布 HTML 或 Markdown。查看公开链接无需登录，创建、列出、更新或删除则需登录。能否发布取决于设备上的 **Settings → Sharing → Artifacts → Allow publishing public artifact links**（允许发布公开的成果链接）设置。新配置默认开启，在此默认值生效前创建的配置保留原设置。只有用户能手动更改，CLI 不提供授权选项。关闭发布后仍可使用 `list`、`unshare` 和 `delete` 审核或撤销链接。
 
 ```bash
 orca artifacts share ./report.html --json
@@ -659,7 +661,7 @@ orca environment stop --environment <selector> --yes --json
 orca environment forget --environment <selector> --yes --json
 ```
 
-`--environment` 指定本机通过 SSH 部署的托管 Orca 服务器（与**设置 → 托管服务器**的操作相同）。`stop` 停用服务器，`forget` 解除主机已不存在的服务器关联。参见 [SSH 工作树 → 托管 Orca 服务器](52-SSH工作树.md#managed-orca-server)。
+`--environment` 指定本机通过 SSH 部署的托管 Orca 服务器（与 **Settings → Remote hosts** 中的操作相同）。`stop` 停用服务器，`forget` 解除主机已不存在的服务器关联。参见 [SSH 工作树 → 托管 Orca 服务器](52-SSH工作树.md#managed-orca-server)。
 
 远程运行时环境
 

@@ -34,7 +34,7 @@
 </ul>
 <p>时长越长，暂停次数越少，节省的内存也越少。时长越短，暂停越频繁，下次切回时需要花时间恢复。</p>
 <h2 id="finding-sleeping-worktrees">查找休眠中的工作树</h2>
-<p>侧边栏筛选菜单可控制是否显示休眠中的工作树。如果经常隐藏它们，可以在<a href="71.html">设置 → 快捷键</a>中为 <strong>Toggle Sleeping Workspaces</strong> 指定快捷键，无须打开筛选菜单即可切换显示或隐藏。</p>
+<p>侧边栏筛选菜单可控制是否显示休眠中的工作树。如果经常隐藏它们，可以在 <a href="71.html">Settings → Keyboard shortcuts</a> 中为 <strong>Toggle Sleeping Workspaces</strong> 指定快捷键，无须打开筛选菜单即可切换显示或隐藏。</p>
 <h2 id="resuming">恢复</h2>
 <p>切回已休眠智能体的标签页时，Orca 会使用与<a href="24.html">智能体会话历史</a>相同的恢复参数重新启动智能体 CLI，例如 <code>claude --resume &lt;id&gt;</code>、<code>codex resume &lt;id&gt;</code> 等。对话、工作目录和服务商会话会从上次停下的地方继续。无须单击任何按钮，将终端切到前台就会自动恢复。</p>
 <p>恢复时还会沿用 Orca 最初打开该智能体时记录的启动命令、参数和私有环境。</p>

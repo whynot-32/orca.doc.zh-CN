@@ -71,7 +71,7 @@ Tailscale 会为服务器分配一个专用地址，通常以 `100.` 开头。Or
 在需要持续运行会话的计算机上执行以下步骤。
 
 1. 打开 Orca 桌面应用。
-1. 打开 **Settings → Remote Orca Servers**（设置 → 远程 Orca 服务器）。
+1. 打开 **Settings → Remote hosts**（设置 → 远程主机）。
 1. 在 **This computer**（本机）下，点击 **Share this computer**（共享这台计算机）旁的 **Share**（共享）。已有链接后，此按钮会显示为 **Manage**（管理）。
 1. 在 **Who will open the link**（谁将打开该链接）下选择 **Another device**（另一台设备）。
 1. 在 **Address**（地址）中选择 Tailscale 地址。通常形如 `100.x.y.z`。
@@ -92,7 +92,7 @@ Tailscale 会为服务器分配一个专用地址，通常以 `100.` 开头。Or
 
 在准备作为客户端的计算机上执行以下步骤。
 
-1. 打开 **Settings → Remote Orca Servers**。
+1. 打开 **Settings → Remote hosts**。
 1. 点击 **Add server**（添加服务器）。
 1. 将服务器的访问链接粘贴到 **Access link** 中。
 1. 可选填一个容易识别的 **Name**（名称），例如 `Remote Server`。
@@ -105,7 +105,7 @@ Tailscale 会为服务器分配一个专用地址，通常以 `100.` 开头。Or
 
 *在客户端为服务器命名，粘贴访问链接并添加。示例中的配对码已隐去。*
 
-添加服务器后，Orca 会保存它，新项目仍可选择其他主机。仅当希望需要路由到服务器的项目、终端、服务商检查，以及浏览器或移动端交接默认使用该服务器时，才需更改 **Settings → Remote Orca Servers** 中的 **New projects open on**（新项目打开位置）。
+添加服务器后，Orca 会保存它，新项目仍可选择其他主机。仅当希望需要路由到服务器的项目、终端、服务商检查，以及浏览器或移动端交接默认使用该服务器时，才需更改 **Settings → Remote hosts** 中的 **New projects open on**（新项目打开位置）。
 
 <a id="use-the-remote-server"></a>
 
@@ -143,7 +143,7 @@ Orca 在 SSH 主机上配置好[托管服务器](52-SSH工作树.md#managed-orca
 
 ## 访问与安全
 
-Orca 会为每个已配对客户端创建一个可单独撤销的令牌。在服务器上打开 **Settings → Remote Orca Servers → Share this computer**，即可在 **Active links**（有效链接）下查看它们。
+Orca 会为每个已配对客户端创建一个可单独撤销的令牌。在服务器上打开 **Settings → Remote hosts → Share this computer**，即可在 **Active links**（有效链接）下查看它们。
 
 - 点击链接旁的 **Revoke**（撤销）即可撤销该链接。正在使用它的客户端会立即断开。
 - 再创建一个链接会替换之前**尚未使用**的链接。已经配对的客户端保留各自的授权，直到你撤销。
@@ -157,7 +157,11 @@ Orca 会为每个已配对客户端创建一个可单独撤销的令牌。在服
 
 如果主机需要在不打开桌面窗口的情况下运行，例如无图形界面的 Linux 服务器或由系统服务管理的虚拟机，请使用 `orca serve`。对于可以保持登录的 MacBook 或台式机，上述应用内设置方式更简单。
 
-在服务器上安装 Orca 和随附的 CLI，然后运行下方命令。
+在无图形界面的 Linux x64 服务器上，如需让已配对客户端更新服务器，请使用 `--supervise` 运行服务器。最简单的方法是[将其作为系统服务运行](#orca-serve-as-a-service)。如果已有自定义的 systemd 用户单元，请保留该单元并跳过服务安装。安装新服务前，先停止所有在前台运行的 `orca-ide serve`（若有另一个 Orca 实例使用同一份配置提供服务，新服务会等待）。安装服务后，等它运行起来再创建配对网址。
+
+如果 `orca-ide` 已在 `PATH` 中，依次运行 `orca-ide serve service install` 和 `orca-ide pair --address <server-tailscale-ip-or-lan-address>`。默认配置支持 Tailscale 和局域网客户端。若要通过公网地址配对，请为 `serve service install` 加上 `--pairing-address <public-hostname>` 或 `--allow-public`。如果使用[独立服务器压缩包](#install-only-the-server-on-linux)安装且未将其加入 `PATH`，请在这两条命令中直接调用 `"$HOME/.local/share/orca-server/bin/orca-ide"`，并向 `serve service install` 传入 `--command "$HOME/.local/share/orca-server/bin/orca-ide"`。也可以先将 `"$HOME/.local/share/orca-server/bin"` 加到 `PATH` 的最前面。
+
+若要改为在前台运行，请在服务器上安装 Orca 和随附的 CLI，然后运行下方命令。
 
 > **Linux 上请用 orca-ide serve 启动。** 由于 GNOME Orca 屏幕阅读器已经占用 `/usr/bin/orca`，Linux 版 CLI 名为 `orca-ide`。发行包中的 `orca serve` 确实会在 `~/.local/bin` 写入名为 `orca` 的命令，但只有在启动过程中才会写入它，因此这个转接命令无法用来启动服务器本身。如果主机是 Linux，请将本页所有 `orca serve` 理解为 `orca-ide serve`。参阅[安装 → Linux](02-安装.md#linux)。
 
@@ -189,7 +193,7 @@ orca-ide serve --pairing-address 100.64.1.20
 - 输出所绑定的端点和运行时配对网址。
 - 仅将 `--pairing-address` 用于指定客户端应连接的地址。
 
-将输出的配对网址粘贴到客户端的 **Settings → Remote Orca Servers → Add server** 中。
+将输出的配对网址粘贴到客户端的 **Settings → Remote hosts → Add server** 中。
 
 `orca serve` 会接受来自 localhost、局域网和 Tailscale 地址的客户端连接，也接受与服务器自身某个网络前缀一致的地址（例如同一网络中的全球单播 IPv6 地址）。它会拒绝其他公网地址，以下情况除外：
 
@@ -216,25 +220,39 @@ orca-ide serve --port 6768 --pairing-address 100.64.1.20
 
 ### 在 Linux 上只安装服务器
 
-每次发布时，还会提供适用于 Linux x64 和 arm64 的独立服务器包，其中包含 orcad、运行它的 Node 运行时和 `orca-ide` CLI。由于无需桌面相关包（GTK、X11、Xvfb），适合自有的无图形界面 Linux 服务器、虚拟机和容器。独立服务器包的下载量约为 60 MB，`.deb` 包约为 190 MB。以下命令用于下载、校验、解压和启动。
+每次发布时，还会提供适用于 Linux x64 和 arm64 的独立服务器包，其中包含 orcad、所需的运行时和 `orca-ide` CLI。该包无需安装桌面组件（GTK、X11、Xvfb），适合自有的无图形界面 Linux 服务器、虚拟机和容器。全新安装时，请在空的工作目录中下载压缩包，将其解压到一个新建的持久目录中，无需使用 `sudo`。你需要有权在该目录中写入和运行文件。该目录应位于 Orca 配置目录之外，配置目录默认为 `~/.config/orca`，如已设置 `XDG_CONFIG_HOME` 或 `ORCA_USER_DATA_PATH`，则遵循对应设置。如果目标目录已存在，下方示例会停止执行。请将 `100.64.1.20` 替换为服务器的 Tailscale IP 地址或主机名。
 
 ```bash
 arch=$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/')
 base=https://github.com/stablyai/orca/releases/latest/download
-curl -fsSLO "$base/orca-server-linux-$arch.tar.gz" -O "$base/orca-server-sha256sums.txt"
-sha256sum --check --ignore-missing orca-server-sha256sums.txt
-sudo mkdir -p /opt/orca-server
-sudo tar -xzf "orca-server-linux-$arch.tar.gz" -C /opt/orca-server --strip-components=1
-/opt/orca-server/bin/orca-ide serve --pairing-address <server-tailscale-ip-or-hostname>
+dest="$HOME/.local/share/orca-server"
+curl -fsSLO "$base/orca-server-linux-$arch.tar.gz" -O "$base/orca-server-sha256sums.txt" &&
+  sha256sum --check --ignore-missing orca-server-sha256sums.txt &&
+  mkdir -p "$HOME/.local/share" &&
+  mkdir "$dest" &&
+  tar -xzf "orca-server-linux-$arch.tar.gz" -C "$dest" --strip-components=1 &&
+  "$dest/bin/orca-ide" serve --pairing-address 100.64.1.20
 ```
 
 要固定使用某个发行版本，请将 `latest/download` 替换为 `download/v<version>`，并将该版本的校验和保存在脚本中，避免每次随压缩包一起下载。服务器需要 glibc 2.28 或更高版本（Ubuntu 20.04、Debian 10、RHEL 8 及更高版本）。
 
-`orca-ide serve` 支持与上文相同的选项，包括在服务管理器下使用的 `--supervise` 和 `--recipe-json`。若 Linux x64 服务器由 Node 服务器压缩包、AppImage 或 `.deb` / `.rpm` 包安装，使用 `--supervise` 运行（例如通过 `orca-ide serve service install`），并且数据目录可写，则已配对的桌面端以及通过这些桌面端连接的手机都可以更新服务器。未使用 `--supervise` 的服务器、Bun 软件包和 arm64 安装仍需手动更新。
+`orca-ide serve` 支持与上文相同的选项，包括在服务管理器下使用的 `--supervise` 和 `--recipe-json`。如果已有自定义的 systemd 用户单元，请勿运行 `service install` 覆盖它。若要在不将 `"$HOME/.local/share/orca-server/bin"` 加入 `PATH` 的情况下安装新的用户服务，请先停止所有在前台运行的 `orca-ide serve`，再在以下两条命令中直接调用解压出的可执行文件。
 
-较旧版本的服务器需要先手动升级一次。请停止服务器，用较新版本替换 `/opt/orca-server`（或升级软件包、AppImage），然后重新启动。此后已配对客户端即可更新它。远程更新后，服务器会从数据目录下的副本运行，原来的 `/opt/orca-server` 或安装包不再是实际运行位置。之后，如果将原位置的版本替换为支持远程更新的发行版，较新版本会在启动时生效并继续支持远程更新，较旧或相同的版本则会被忽略，并在启动日志中注明。通过软件包安装的服务器仍使用已安装的软件包提供浏览器窗格和听写功能。
+```bash
+cli="$HOME/.local/share/orca-server/bin/orca-ide"
+"$cli" serve service install --command "$cli"
+"$cli" pair --address <server-tailscale-ip-or-lan-address>
+```
 
-如果新版本无法通过启动检查，服务器会自行退回到上一版本。如果更新后的服务器之后反复崩溃（15 分钟内失败 6 次），监控进程会停止重启，服务器将保持停止状态，直到有人登录该计算机手动启动。例如，可以运行 `orca-ide serve service install`，或在不使用系统服务时运行 `orca-ide serve --supervise --force`。使用 `orca-ide serve service install` 时，请传入 `--command /opt/orca-server/bin/orca-ide`，或将 `/opt/orca-server/bin` 加入 `PATH`。仅安装服务器时，不提供浏览器窗格、听写或配对 Web 客户端，这些功能随桌面应用提供。
+也可以先将 `"$HOME/.local/share/orca-server/bin"` 加到 `PATH` 的最前面，再运行 `orca-ide serve service install` 和 `orca-ide pair --address <server-tailscale-ip-or-lan-address>`。默认配置支持 Tailscale 和局域网客户端。若要通过公网地址配对，请为 `serve service install` 加上 `--pairing-address <public-hostname>` 或 `--allow-public`。仅安装服务器时，不提供浏览器窗格、听写或配对 Web 客户端，这些功能随桌面应用提供。
+
+在 Linux x64 上，如果服务器使用默认的 `orcad` 运行时，通过 `--supervise` 运行（例如使用 `orca-ide serve service install`），且数据目录可写，则已配对的桌面端以及通过这些桌面端连接的手机都可以更新服务器。这适用于通过服务器压缩包（Node 或独立 Bun 版本）、AppImage、`.deb` 或 `.rpm` 软件包安装的服务器。此类 `orcad` 更新无需 `sudo`，更新文件会在数据目录内的 `.orca-remote/` 下准备并启用，不会改动基础安装目录或已有的 `systemd` 用户服务单元。如果 `orcad` 服务器未使用 `--supervise` 运行，或 `orcad` 安装在 `arm64` Linux 上，仍需手动更新。在 Linux 上通过 `.deb` 或 `.rpm` 安装且使用桌面图形界面（**Share this computer**）或 `ORCA_SERVE_RUNTIME=electron` 运行的服务器，也需要手动更新。早于远程更新功能的版本需要先手动升级一次。
+
+手动升级前，请先停止服务器。若使用压缩包安装，请将校验过的发行包解压到新目录，再将启动命令或现有服务指向新的启动程序。若使用软件包或 AppImage，请原地升级。保留原有的服务账号、参数、环境和配置目录路径，以便服务器继续使用已有数据和配对信息。如果编辑了 systemd 用户单元，请先运行 `systemctl --user daemon-reload`，再重启服务器。
+
+通过已配对客户端更新 `orcad` 后，服务器会从数据目录内 `.orca-remote/` 下的当前活动副本启动，不再从基础安装目录或软件包启动。以后启动支持选择版本槽位的基础发行版时，只有当基础版本高于当前版本，服务器才会启动这个较新的版本并继续支持远程更新。较旧的基础版本会被忽略并记入启动日志，相同版本也会被忽略，因此仅覆盖基础安装目录无法手动降级。通过软件包安装的服务器仍使用已安装的软件包提供浏览器窗格和听写功能。
+
+如果新版本未能通过启动检查，服务器会尝试自动回滚到上一版本。若恢复失败，监控进程会停止运行，服务器会保持停止状态，直到运维人员将其恢复。如果更新后的服务器随后反复崩溃（15 分钟内失败 6 次），监控进程也会停止重启服务器，直到有人介入。排除故障后，只有在自动生成的服务未被修改且仍使用原始选项时，才能使用 `orca-ide serve service install`。如果未使用系统服务，请运行 `orca-ide serve --supervise --force`。
 
 <a id="orca-serve-as-a-service"></a>
 
@@ -248,7 +266,7 @@ orca serve service status
 orca serve service uninstall
 ```
 
-`install` 在 macOS 上写入 LaunchAgent，在 Linux 上写入 systemd 用户单元，为当前配置运行 `orca serve --supervise --no-pairing`。如果反复失败，监控进程会逐渐增加重启间隔，避免不断循环重试，更新正在替换应用时也会等待。服务不会把配对链接写入日志。请通过 [`orca pair`](#pair-without-restarting-the-server) 或桌面应用创建配对，或先停止服务再在终端中运行 `orca serve`。Linux 上，如果未开启 lingering（`loginctl enable-linger`），服务会在用户退出登录时停止。`install` 会报告该设置。`status` 显示服务是否在运行，`uninstall` 停止服务并移除服务单元，但终端守护进程及其会话会继续运行。Windows 暂不支持这些服务命令。
+`install` 在 macOS 上写入 LaunchAgent，在 Linux 上写入 systemd 用户单元，为当前配置运行 `orca serve --supervise --no-pairing`。通过已配对客户端更新服务器时，服务单元文件和数据目录都会保留。请勿对自定义单元再次运行 `orca serve service install`，否则会重写单元文件并重启服务，你手动所做的更改（包括自定义 `Environment=` 设置）都会丢失。如果反复失败，监控进程会逐渐增加重启间隔，避免不断循环重试，更新正在替换应用时也会等待。服务不会把配对链接写入日志。请通过 [`orca pair`](#pair-without-restarting-the-server) 或桌面应用创建配对，或先停止服务再在终端中运行 `orca serve`。Linux 上，如果未开启 lingering（`loginctl enable-linger`），服务会在用户退出登录时停止。`install` 会报告该设置。`status` 显示服务是否在运行，`uninstall` 停止服务并移除服务单元，但终端守护进程及其会话会继续运行。Windows 暂不支持这些服务命令。
 
 如果已有其他服务管理器或容器负责重启进程，可以直接使用 `orca serve --supervise`。
 
@@ -353,6 +371,9 @@ ORCA_SERVE_RUNTIME=orcad orca serve --pairing-address 100.64.1.20
 | 服务器窗口 | 打开 | 无 |
 | 访问链接 | **Share this computer → Create link** | 在终端中输出 |
 | 运行时间 | 桌面应用运行期间 | 前台进程或服务运行期间 |
+| WSL 主机 | 支持，仅限 Windows | 不支持 |
+
+在 Windows 上，如果有项目位于 WSL 发行版内，请使用桌面应用。[WSL 主机](54-WSL主机.md)只能在桌面应用中运行。参阅[`orca serve` 提示 WSL 项目需要 Orca 桌面应用](#orca-serve-says-wsl-projects-need-the-orca-app)。
 
 <a id="remote-orca-server-or-ssh"></a>
 
@@ -415,11 +436,22 @@ orca-ide serve
 
 将 PC 用作服务器期间，请保持 Orca 桌面应用开启并让 PC 保持唤醒。Windows 尚不支持 `orca serve service`。
 
+<a id="orca-serve-says-wsl-projects-need-the-orca-app"></a>
+
+### `orca serve` 提示 WSL 项目需要 Orca 桌面应用
+
+在 Windows 上，`orca serve` 与 Orca 桌面应用共用同一批项目，但只有桌面应用能运行 [WSL 主机](54-WSL主机.md)。如果部分项目位于 WSL 发行版中，`orca serve` 会在启动时输出提示，运行 `orca status` 时也会看到这条提示。连接到此服务器的计算机还会在 **Settings → Remote hosts** 中的服务器旁显示该提示。
+
+- **通过 `\\wsl.localhost` 路径打开的项目**仍可通过 `orca serve` 打开，但无法通过它将项目迁移到 WSL 主机上。
+- **桌面应用已迁移到 WSL 主机的项目**无法通过 `orca serve` 打开。
+
+如需从另一台计算机访问这些项目，请停止 `orca serve`，在 Windows 计算机上打开 Orca 桌面应用，选择 **Share this computer → Create link** 进行共享。
+
 <a id="the-access-link-was-shared-with-the-wrong-person"></a>
 
 ### 将访问链接发错了人
 
-在桌面服务器上，打开 **Settings → Remote Orca Servers → Share this computer**，点击 **Active links** 下相应链接旁的 **Revoke**（撤销）。
+在桌面服务器上，打开 **Settings → Remote hosts → Share this computer**，点击 **Active links** 下相应链接旁的 **Revoke**（撤销）。
 
 对于无图形界面的服务器，或是通过 SSH 以运行 Orca 的用户身份登录了服务器的 shell，请执行以下命令。已配对的桌面端 CLI 无法通过 `--environment <server>` 管理服务器访问权限。
 

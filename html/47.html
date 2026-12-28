@@ -95,11 +95,13 @@
 <h2 id="telegram">Telegram</h2>
 <p>打开 <strong>Connectors → Add → Telegram</strong>，扫描二维码或选择 <strong>Open in Telegram</strong>（在 Telegram 中打开），然后在 Telegram 中创建机器人。也可以选择 <strong>Use a BotFather token instead</strong>（改用 BotFather 令牌）来连接现有机器人。如果它已使用 Webhook，Orca 会先询问你是否断开。Telegram 由你的计算机或已配对的主机连接，未登录 Orca 时也可以使用令牌。</p>
 <p>给机器人发私信，或将它加入群组后提及它。在群组中，沿同一条回复链发送的消息会延续对话。在论坛话题中提及机器人，即可在该话题中发起对话。默认只有机器人在 Telegram 上的所有者能向它提问或批准操作。使用连接器上的 <strong>Who can ask</strong>（谁可以提问）添加曾给机器人发消息的人。添加的人员也能回答提示问题、批准操作和停止当前轮次。</p>
+<p>在群组中，默认只有提及机器人时，它才会回应。如果希望它也处理其他消息，可以让它设置自动化任务，例如“有人在 Support Desk 群发消息时，判断消息是否在报告软件缺陷”。你和机器人共同加入的群组中有新消息时，自动化任务就能触发，机器人会直接回复原消息。除非规则指定了发送者，否则任何群成员的消息都能触发任务。对于启用了话题的群组，机器人只监听 General（常规）话题，或你指定的另一个话题。每条匹配的消息都会触发一次运行，计入你的智能体套餐用量，因此请指定群组，消息较多时还可以限定关键词或发送者。你的计算机必须保持开机。关机后重新启动时，只处理最近 30 分钟内的消息。</p>
 <p>新建的 Telegram 连接会开启私聊话题，方便区分不同对话。如果在 Orca v1.4.313 之前就已连接机器人，除非机器人所有者开启了话题，否则消息仍集中在同一个聊天中。重新连接同一个 Telegram 机器人不会改变这一设置，除非先将它从 Orca 中移除。开启或关闭话题的方法参阅 <a href="https://github.com/stablyai/orca/blob/main/docs/connectors/telegram.md#using-your-bot-in-telegram">Telegram 指南</a>。机器人可以通过 Telegram、飞书/Lark 和 iMessage 在回复中发送工作区里的图片和文件，具体受各服务的大小限制和权限约束。</p>
 <p>如果群组隐私模式仍处于开启状态，请在 <code>@BotFather</code> 中用 <code>/setprivacy</code> 将其关闭，或将机器人设为群管理员。对于关闭隐私模式前已加入的群组，请先移除机器人再重新添加，然后在连接器卡片上选择 <strong>Check</strong>（检查）。如果其他应用也在轮询同一个机器人，请停止该应用，再选择 <strong>Retry</strong>（重试）。</p>
 <h2 id="feishu-and-lark">飞书和 Lark</h2>
 <p>打开 <strong>Connectors → Add → Feishu / Lark</strong>，选择你使用的服务并按提示设置。若出现二维码，可扫码配置，也可以手动设置应用。你的组织可能需要管理员启用应用。</p>
 <p>给机器人发私信或在群里提及它。通过连接器上的 <strong>Who can ask</strong> 向个人或群组授权。在获准的群组中，提及机器人即可提问。根据组织批准的权限，后续每次追问可能都要重新提及它。在私信里，新开的话题各自对应一段独立对话，机器人会在相应话题中回复。</p>
+<p>在群组中，默认只有提及机器人时，它才会回应。如果希望它也处理其他消息，可以让它设置自动化任务，例如“有人在 Support Desk 群发消息时，判断消息是否在报告软件缺陷”。你和机器人共同加入的群组中有成员发送新消息时，自动化任务就能触发，机器人会在原消息的话题中回复。每条匹配的消息都会触发一次运行，计入你的智能体套餐用量，因此请指定群组，消息较多时还可以限定关键词或发送者。此功能需要 <code>im:message.group_msg</code> 权限，你的计算机也必须保持开机。</p>
 <h2 id="imessage">iMessage</h2>
 <p>在 Mac 上打开 <strong>Connectors → Add → iMessage</strong>，按步骤授权访问“信息”。你可以给自己发消息，也可以在另一台 Mac 或另一个 Mac 用户账号下使用单独的机器人地址。使用单独地址时，请按设置对话框中的配对说明操作。</p>
 <h2 id="slack">Slack</h2>
@@ -129,7 +131,7 @@
 <li>选择 <strong>Install the Orca app</strong>（安装 Orca 应用），在允许机器人工作的仓库中安装。组织仓库可能需要组织所有者批准。</li>
 <li>为机器人选择 <strong>Turn on</strong>（开启）。</li>
 </ol>
-<p>要关联其他 GitHub 账号，请在连接器所在行的菜单中选择 <strong>Add another GitHub account</strong>（添加其他 GitHub 账号）。在 <strong>Settings → GitHub</strong> 中可管理各个已关联账号。</p>
+<p>要关联其他 GitHub 账号，请在连接器所在行的菜单中选择 <strong>Add another GitHub account</strong>（添加其他 GitHub 账号）。在 <strong>Settings → Bots</strong> 中账号的 <strong>GitHub</strong> 区域，可管理各个已关联账号。</p>
 <p>以后可以使用 <strong>Add repositories or organizations</strong>（添加仓库或组织）扩大机器人的工作范围。然后，大家就可以按照 <strong>How to ask</strong> 一行的说明，在议题或拉取请求中提及机器人。</p>
 <p>机器人通过 Orca 应用在收到请求的地方回复。其他 GitHub 工作使用机器人所在计算机上你自己的 <code>gh</code> 登录身份。机器人收到的指示是仅在你提出要求时才批准、要求修改或合并。Orca 不会强制执行这条指示，参阅<a href="49.html#what-orca-enforces-and-what-the-bot-is-told">安全性</a>。</p>
 <p>以下 GitHub 事件可以启动自动化任务。</p>

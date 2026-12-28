@@ -39,8 +39,8 @@
 <p>新工作树刚检出时是干净的。放在被 Git 忽略路径中的依赖、缓存和本地密钥都需要重新创建。</p>
 <p>Orca 提供三种互补的方式来准备这些内容。</p>
 <ol>
-<li><strong>Worktree Shared Paths</strong>（工作树共享路径，在 Settings → Repository 中按仓库配置）。从主检出目录把指定路径引入每个新工作树。在 macOS 上尽可能使用 APFS 克隆复制，否则使用符号链接。</li>
-<li><strong><code>orca.yaml</code> 中的 <code>worktree.sharedDirectories</code></strong>。随仓库提交的<strong>由 Git 忽略的目录</strong>清单，通过链接共享，在 APFS 上也一样。适用于 <code>node_modules</code> 或 <code>.cache</code> 等体积大但能重新构建的目录树。条目必须在主检出目录中实际存在且为目录，<strong>同时</strong>必须被 Git 忽略。已跟踪或不存在的路径会被跳过。</li>
+<li><strong>Worktree Shared Paths</strong>（工作树共享路径，在 Project Settings → Worktrees &amp; files 中按仓库配置）。从主检出目录把指定路径引入每个新工作树。在 macOS 上尽可能使用 APFS 克隆复制，否则使用符号链接。</li>
+<li><strong><code>orca.yaml</code> 中的 <code>worktree.sharedDirectories</code></strong>。随仓库提交的<strong>由 Git 忽略的目录</strong>清单，通过链接共享，在 APFS 上也一样。适用于 <code>.cache</code> 等体积大但能重新构建的目录树。条目必须在主检出目录中实际存在且为目录，<strong>同时</strong>必须被 Git 忽略。已跟踪或不存在的路径会被跳过。</li>
 <li><strong>仓库根目录的 <code>.worktreeinclude</code></strong>。列出要<strong>复制到每个新工作树的、被 Git 忽略的文件或目录</strong>。此时每个工作树都有自己的副本，不使用符号链接。常见条目有 <code>.env</code>、<code>.vscode/</code> 下的本地配置。支持空行和以 <code>#</code> 开头的注释。每行可写相对于仓库根目录的具体路径，也可写 <code>.gitignore</code> 风格的模式，如 <code>**/.envrc</code>。已跟踪、不存在或没有被 Git 忽略的路径都不会复制。</li>
 </ol>
 <p><code>orca.yaml</code> 声明的共享目录会<strong>追加到</strong>用户的 Worktree Shared Paths 列表中，原有条目始终保留。已经共享或链接的路径不会再按 <code>.worktreeinclude</code> 复制。</p>
@@ -48,7 +48,6 @@
 <div class="sample"><pre><code class="language-yaml"># orca.yaml (repo root)
 worktree:
   sharedDirectories:
-    - node_modules
     - .cache
 </code></pre></div>
 <div class="sample"><pre><code class="language-text"># .worktreeinclude (repo root)
@@ -62,7 +61,7 @@ worktree:
 <li>输入文字即筛选，按 Enter 确认当前高亮行。</li>
 <li><strong>Project</strong> 始终将 <strong>Add a new project</strong> 固定在底部。即使刚安装还没添加任何项目，也可以继续创建。</li>
 <li><strong>Run on</strong> 列出可用的主机和预设方案，以及仍需在相应机器上设置项目的主机。若主机还需配置，请直接在创建表单中选择 <strong>Set project location</strong>，然后浏览并选择已有的检出目录或文件夹，或把 Git 仓库克隆到该主机。Orca 会选中新配置好的位置，方便你继续创建工作树。对尚未连接的 SSH 主机或远程主机，可以点击 <strong>Connect</strong> 建立连接，无需先选为运行目标。<strong>Add host</strong> 始终固定显示，可添加 SSH 或远程 Orca 服务器目标。</li>
-<li>在 <strong>Settings → General → Default host for new worktrees</strong> 中设置首选主机。如果项目已在该主机上配置，Orca 就会在此预选它。选择 <strong>Automatic</strong> 则可按工作区分别选择主机。</li>
+<li>在 <strong>Settings → General → Workspaces → Default host for new worktrees</strong> 中设置首选主机。如果项目已在该主机上配置，Orca 就会在此预选它。选择 <strong>Automatic</strong> 则可按工作区分别选择主机。</li>
 <li><strong>Agent</strong> 选择器无论收起还是展开，都能用 <strong>Set as default</strong> 将本次创建时选中的智能体设为默认选项，也可以将 Blank Terminal 设为默认选项。</li>
 <li>在名称字段中关联 GitHub PR、Linear 议题、GitLab MR 或 <strong>Jira</strong> 议题（粘贴 Jira URL，或切到 <strong>Jira</strong> 模式搜索）。关联的议题会出现在工作树卡片上，参见 <a href="34.html">Jira 事项抽屉</a>。之后还可通过 <strong>Edit Worktree Details</strong> 添加更多审查请求和任务。</li>
 </ul>
@@ -93,7 +92,7 @@ worktree:
 <p>点击侧边栏顶部的 <strong>Search</strong> 按钮可打开<a href="12.html">工作树跳转面板</a>。状态栏直接显示智能体活动，未读工作树以粗体标示，不加角标。Orca 重启后仍会记住左侧边栏的开合状态。从其他客户端显示远程工作区也不会展开你本地的侧边栏分区。</p>
 <p>可将某个工作树置顶到所属项目下，方便持续关注长期任务。右键点击工作树可执行归档、休眠和删除操作。要用键盘发起删除，请将指针悬停在工作树或文件夹工作区上，在 macOS 按 <code>Cmd-Shift-Backspace</code>，在 Windows 或 Linux 按 <code>Ctrl-Shift-Backspace</code>。常规确认对话框仍会出现。按住 <code>Cmd</code>（Linux 和 Windows 上为 <code>Ctrl</code>）逐个点击可多选，按住 <code>Shift</code> 则可选中连续的一段。右键点击任一选中的工作树，操作将应用于全部选中项。仓库行本身也可以拖动排序。拖动某一行时，嵌套目标有宽大而稳定的放置区。拖到行的上方或下方即可调整顺序，按 <code>Escape</code> 取消。</p>
 <p>当工作树下嵌套了子工作树（例如通过编排或指定父级的 <code>worktree create</code> 创建）时，右键菜单中的 <strong>Sleep</strong> 会变为子菜单，包含 <strong>This Workspace</strong>（仅此工作区）和 <strong>With Descendants (N)</strong>（含所有下级工作区）。<strong>Delete with Descendants…</strong> 则会先明确删除范围，再在确认对话框中列出所有下级工作区。让工作区及其下级一起休眠时，Orca 会关闭所选工作区和同一项目、仓库、主机下所有通过校验的嵌套子工作区中的活跃面板，仅处理有活动终端或浏览器标签页的工作区。删除父工作树时会明确提示原有的级联删除行为，并在后台执行，确认删除后仍可继续使用 Orca 的其他功能。过期的父子关系、循环关系及跨主机或仓库的子工作区都会被排除。</p>
-<p>父工作树通过 <strong>N children</strong> 按钮显示嵌套的子工作树数量。点击它可显示或隐藏子工作树。要用键盘操作，请在 <a href="71.html">Settings → Shortcuts</a> 中为 <strong>Toggle Child Workspaces</strong> 分配快捷键。它会作用于指针下的工作树，未悬停在任何工作树上时则作用于当前活跃工作树，效果与点击相应卡片的按钮完全一致。若卡片没有该按钮（没有子工作树，或子工作树都被侧边栏筛选条件隐藏），则改用父卡片上的按钮。父卡片上也没有时，不执行任何操作。</p>
+<p>父工作树通过 <strong>N children</strong> 按钮显示嵌套的子工作树数量。点击它可显示或隐藏子工作树。要用键盘操作，请在 <a href="71.html">Settings → Keyboard shortcuts</a> 中为 <strong>Toggle Child Workspaces</strong> 分配快捷键。它会作用于指针下的工作树，未悬停在任何工作树上时则作用于当前活跃工作树，效果与点击相应卡片的按钮完全一致。若卡片没有该按钮（没有子工作树，或子工作树都被侧边栏筛选条件隐藏），则改用父卡片上的按钮。父卡片上也没有时，不执行任何操作。</p>
 <p>双击侧边栏中的工作树标题即可就地重命名。双击卡片其他位置仍会打开完整的编辑对话框。在 <strong>Edit Worktree Details</strong> 的 <strong>Linked work</strong> 区域中，可将多项审查请求和任务关联到同一工作区。粘贴 GitHub、GitLab、Linear 或 Jira URL，或在已连接的服务中搜索即可。关联项分为 <strong>Reviews</strong>（拉取请求和合并请求）和 <strong>Issues &amp; tasks</strong>（议题和任务），数量会实时更新。工作区卡片会堆叠显示它们。链接必须属于工作区的仓库。如果 SSH 工作区的主机断开了连接，卡片标题行可直接显示重连控件，参见 <a href="52.html">SSH 工作树</a>。</p>
 <p>右键点击单个工作区，选择 <strong>Copy Worktree Name</strong>，即可复制 Orca 在工作树选择器中使用的规范名称。它按自定义名称、分支名、文件夹名的顺序取第一个可用的名称，因此也适用于文件夹工作区和已清除自定义名称的工作区。</p>
 <p>手动重命名工作区后，即使工作树切换分支，Orca 也会保留这个显示名称。清除自定义名称即可恢复按分支自动命名。由 Orca 生成的名称会继续随分支变化。</p>
@@ -115,7 +114,7 @@ worktree:
 <h2 id="using-plain-git">直接使用 Git</h2>
 <p>每个 Orca 工作树都是真正的 Git 工作树。你可以在其中打开终端，执行 <code>git status</code>、<code>git rebase</code>、<code>git cherry-pick</code> 等任意命令，Orca 下次刷新界面时就会反映这些变动。</p>
 <p>用 <code>git worktree add</code> 自行创建的工作树在主动选择显示之前，一直被视为外部工作树。若仓库隐藏了这些工作树，侧边栏会显示 <strong>hidden worktrees</strong> 卡片。点击卡片打开 <strong>Non-Orca worktrees</strong>，为要显示在侧边栏中的工作树选择 <strong>Show</strong> 即可。</p>
-<p>在 <strong>Settings → General → Workspace</strong> 中，可针对各类外部工作树来源设置全局默认值，包括 Claude Code 工作树、GSD 工作树、其他位置，以及自己用绝对路径添加的自定义位置。默认值对该主机上现有和将来的工作树都生效。新加的全局自定义根目录最初处于隐藏状态。在项目的 <strong>Non-Orca worktrees</strong> 对话框中，可为项目单独覆盖某一来源的设置，也可恢复全局设置，再搜索并重新显示某个隐藏的工作树。</p>
+<p>在 <strong>Settings → General → Workspaces</strong> 中，可针对各类外部工作树来源设置全局默认值，包括 Claude Code 工作树、GSD 工作树、其他位置，以及自己用绝对路径添加的自定义位置。默认值对该主机上现有和将来的工作树都生效。新加的全局自定义根目录最初处于隐藏状态。在项目的 <strong>Non-Orca worktrees</strong> 对话框中，可为项目单独覆盖某一来源的设置，也可恢复全局设置，再搜索并重新显示某个隐藏的工作树。</p>
 <blockquote>
 <p>如果在命令行执行 <code>git worktree remove</code>，Orca 下次刷新该仓库时会检测到变化并清理自身状态。</p>
 </blockquote>

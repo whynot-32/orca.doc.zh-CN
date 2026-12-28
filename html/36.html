@@ -23,10 +23,11 @@
 <p>编辑器内的 Markdown 搜索以渲染后的文本为准。因此，无论标题写成 <code># Install</code> 还是 <code>&lt;h1&gt;Install&lt;/h1&gt;</code>，搜索“Install”都能找到。</p>
 <h2 id="review-annotations">审查标注</h2>
 <p>在 Orca 的富文本编辑器中审查 Markdown 时，选中渲染后的文本即可添加标注，无须切回 Markdown 源码。Orca 会将备注与选中的源码范围关联，让你在继续编辑渲染后文档的同时查看评论。</p>
-<p><strong>Add Review Note</strong> 的快捷键可重新绑定，在<a href="71.html">设置 → 快捷键</a>中默认为 <code>Cmd+Shift+A</code> / <code>Ctrl+Shift+A</code>。</p>
+<p><strong>Add Review Note</strong> 的默认快捷键是 <code>Cmd+Shift+A</code> / <code>Ctrl+Shift+A</code>，可在 <a href="71.html">Settings → Keyboard shortcuts</a> 中重新绑定。</p>
 <h2 id="front-matter">文档头部元数据</h2>
 <p>富文本编辑器和渲染预览默认显示 YAML 和 TOML 格式的头部元数据（front matter），这样无须切换到 Markdown 源码即可查看文档和静态网站文章的元数据。如果只想看正文，打开编辑器的 <strong>More actions</strong>（<code>…</code>）菜单，选择 <strong>Hide front matter</strong>。使用同一菜单中的 <strong>Show front matter</strong> 可恢复显示。此开关按文件生效，隐藏某篇文档的元数据不会影响其他文档。</p>
 <h2 id="tables">表格</h2>
+<p>将从电子表格中复制的单元格粘贴到富文本编辑器中，即可创建可编辑的表格。</p>
 <p>Markdown 富文本表格支持以下按键。</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -59,7 +60,7 @@
 <h2 id="table-of-contents">目录</h2>
 <p>对于长文档，单击编辑器标题栏中的 <strong>Table of Contents</strong> 按钮（树形图标），可在编辑器左侧打开固定的标题大纲。单击标题可跳转到对应位置，折叠和展开控件便于浏览嵌套较深的章节。富文本和预览模式都支持该功能。</p>
 <h2 id="share-as-artifact">作为制品分享</h2>
-<p>在编辑器标题栏选择 <strong>Share as artifact</strong>，即可通过已登录的 Orca 账号，将当前打开的 Markdown 文件发布为公开查看链接。支持最大 <strong>10 MiB</strong> 的文件。需要启用 <strong>Settings → Artifacts → Allow publishing public artifact links</strong>（新配置默认开启）。如果 Orca 仍保留文件与链接的映射，重新发布会更新同一个链接。可在侧边栏的 <strong>Artifacts</strong> 页面管理或删除链接。智能体和脚本可使用 <code>orca artifacts share|update|list|delete</code>，参见 <a href="56.html#artifacts">CLI 参考 → 制品</a>。</p>
+<p>在编辑器标题栏选择 <strong>Share as artifact</strong>，即可通过已登录的 Orca 账号，将当前打开的 Markdown 文件发布为公开查看链接。支持最大 <strong>10 MiB</strong> 的文件。需要启用 <strong>Settings → Sharing → Artifacts → Allow publishing public artifact links</strong>（新配置默认开启）。如果 Orca 仍保留文件与链接的映射，重新发布会更新同一个链接。可在侧边栏的 <strong>Artifacts</strong> 页面管理或删除链接。智能体和脚本可使用 <code>orca artifacts share|update|list|delete</code>，参见 <a href="56.html#artifacts">CLI 参考 → 制品</a>。</p>
 <div class="next"><a href="35.html"><small>上一篇</small>Monaco 编辑器与自动保存</a><a href="37.html"><small>下一篇</small>HTML、Mermaid、PDF 与图片查看器</a></div>
 <footer><a href="../index.html">文档目录</a> · <a href="../LICENSE">MIT 许可</a> · 非官方中文译本　<a href="#top">回到顶部 ↑</a></footer>
 </article><aside><span>本页目录</span><a class="h2" href="#slash-menu">斜杠菜单</a><a class="h2" href="#callouts">提示框</a><a class="h2" href="#internal-links">内部链接</a><a class="h2" href="#search">搜索</a><a class="h2" href="#review-annotations">审查标注</a><a class="h2" href="#front-matter">文档头部元数据</a><a class="h2" href="#tables">表格</a><a class="h2" href="#table-of-contents">目录</a><a class="h2" href="#share-as-artifact">作为制品分享</a></aside></main></body></html>

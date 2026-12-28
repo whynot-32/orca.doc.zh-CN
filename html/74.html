@@ -28,7 +28,7 @@
 <li>目标目录可能已有该分支的工作树。可删除已有工作树或改用新的分支名。</li>
 </ul>
 <h2 id="orca-cli-says-command-not-found">Orca CLI 提示“command not found”（找不到命令）</h2>
-<p>在<a href="71.html">设置 → 常规 → Orca CLI</a>中注册 CLI。macOS 会将转发程序安装到 <code>~/.local/bin</code>，请确保该目录在 Shell 的 <code>PATH</code> 中。Windows 上的 <code>orca</code> 是原生程序，安装器会将它加入 <code>PATH</code>。</p>
+<p>在 <a href="71.html">Settings → General → Command line</a> 中注册 CLI。在 macOS 上，Orca 会将 <code>orca</code> 安装到 <code>/usr/local/bin</code>。如果 <code>/usr/local/bin</code> 不存在，则改用 <code>~/.local/bin</code>。请确保实际安装目录在 Shell 的 <code>PATH</code> 中。Windows 上的 <code>orca</code> 是原生程序，安装器会将它加入 <code>PATH</code>。</p>
 <h2 id="ssh-connects-but-remote-terminals-fail">SSH 连接成功，但远程终端无法使用</h2>
 <ul>
 <li>首次连接 SSH 主机或 WSL 发行版时，Orca 会在其中安装托管服务器和所需的 Node.js 版本。它先在本机下载，失败后改在目标主机下载。如果网络阻止访问 nodejs.org，请在错误提示中选择 <strong>Use a Node.js mirror…</strong>（使用 Node.js 镜像），或将 <strong>Settings → Advanced → Network → Node.js Download Mirror</strong> 设为 <code>nodejs.org/dist</code> 的镜像。也可以在另一台机器上下载错误中指定的文件，复制到提示给出的本机路径，再重新连接。</li>
@@ -48,7 +48,7 @@
 <h2 id="kerberos-login-fails">Kerberos 登录失败</h2>
 <ul>
 <li>确认 <code>klist</code> 显示该主机所属领域的有效票据。</li>
-<li>确认 OpenSSH 配置中相应 Host 设置了 <code>GSSAPIAuthentication yes</code>，然后在“设置 → SSH”中重新导入或测试目标。</li>
+<li>确认 OpenSSH 配置中相应 Host 设置了 <code>GSSAPIAuthentication yes</code>，然后在 Settings → Remote hosts 中重新导入或再次测试该目标。</li>
 </ul>
 <h2 id="browser-says-browser_no_tab">浏览器提示 <code>browser_no_tab</code></h2>
 <p>当前工作树没有已打开的浏览器标签页。用 <code>orca browser tab create --url ...</code> 创建一个，或手动打开浏览器窗格并访问目标页面。</p>
@@ -66,7 +66,7 @@
 <li>要<strong>回收内存</strong>，请选择<strong>重启</strong>。开启快速启动时，关机会保留内核状态，因此泄漏的内存不会随关机释放。</li>
 </ul>
 <h2 id="github-pr-panel--checks--tasks-errors">GitHub PR 面板、检查或任务出错</h2>
-<p>速率限制、<code>gh</code> 认证异常、权限范围缺失和仓库访问问题都会反映在源代码管理与 PR 检查面板中。完整对照表见 <a href="75.html">排查 GitHub 错误</a>，其中也说明了为什么设置中的 <strong>GitHub API Budget</strong> 看起来正常，REST 请求却仍受限。</p>
+<p>速率限制、<code>gh</code> 认证异常、权限范围缺失和仓库访问问题都会反映在源代码管理与 PR 检查面板中。完整对照表见 <a href="75.html">排查 GitHub 错误</a>，其中也说明了为什么设置中的 <strong>GitHub API budget</strong> 看起来正常，REST 请求却仍受限。</p>
 <p>如果 Orca 提示未安装 GitHub CLI，但终端里的 <code>gh</code> 可以工作，可能是某个 <code>gh</code> 启动器在 <code>PATH</code> 中卡住了。Orca 会跳过卡住的启动器，继续寻找能通过版本检查的副本，以免误报 CLI 缺失。</p>
 <p>快速检查命令如下。</p>
 <div class="sample"><pre><code class="language-bash">gh auth status -h github.com
