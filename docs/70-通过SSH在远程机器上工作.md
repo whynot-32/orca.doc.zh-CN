@@ -10,7 +10,7 @@
 
 ## 配置
 
-1. 在[设置 → SSH](71-设置参考.md#ssh)中添加主机，或从 `~/.ssh/config` 导入。
+1. 在 [Settings → Remote hosts](71-设置参考.md#ssh)（设置 → 远程主机）中添加主机，或从 `~/.ssh/config` 导入。
 1. 点击 **Test** 验证连接。确保在远程主机上已安装并登录智能体 CLI，如果要打开 Git 仓库，还需安装 `git`。
 1. 点击 **Add project**，选择 SSH 目标作为主机，再选择远程 Git 仓库或普通远程文件夹。
 

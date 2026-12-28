@@ -40,7 +40,7 @@
 <p>请针对每个仓库分别暂存、提交、推送并创建审查请求。发布前先核实当前选中的仓库和分支。可用操作参见<a href="31.html">提交与推送</a>。</p>
 <p>打开本地原始父文件夹时，Source Control 仅显示只读概览。要在隔离环境中进行一组改动，请创建工作区。</p>
 <h2 id="mcp-servers--secrets">MCP 服务器和密钥</h2>
-<p>多仓库项目会继承在 <strong>Settings → MCP servers</strong> 中设为 <strong>All workspaces</strong> 的全局 MCP 服务器。打开 <strong>Project Settings → MCP servers</strong> 可查看标记为 <strong>Inherited</strong>（已继承）的全局服务器，为本项目覆盖个别服务器的设置（<strong>Off here</strong> 表示在此禁用，<strong>Project override</strong> 表示使用项目设置），或直接进入 <strong>Manage global</strong> 管理全局设置。</p>
+<p>多仓库项目会继承在 <strong>Settings → MCP servers</strong>（如果你的 Orca 有 Skills 页面，则为 <strong>Settings → Skills &amp; MCP</strong>）中设为 <strong>All workspaces</strong> 的全局 MCP 服务器。打开 <strong>Project Settings → MCP servers</strong> 可查看标记为 <strong>Inherited</strong>（已继承）的全局服务器，为本项目覆盖个别服务器的设置（<strong>Off here</strong> 表示在此禁用，<strong>Project override</strong> 表示使用项目设置），或直接进入 <strong>Manage global</strong> 管理全局设置。</p>
 <p>在 <a href="08.html"><strong>Project Settings → Secrets &amp; environment</strong></a> 中配置的项目级环境变量和绑定到主机的密钥，会注入该项目各工作区中启动的每个终端、智能体和钩子。</p>
 <h2 id="upgrading-folder-scan-project-groups">升级扫描文件夹生成的项目组</h2>
 <p>对于原先通过扫描父文件夹创建、以文件夹为基础的侧边栏项目组，可从组菜单选择 <strong>Upgrade to Multi-Repo Project</strong> 升级为多仓库项目。升级会保留已打开的工作区标签页、差异评论、钩子信任设置和工作区的父子关系。普通侧边栏文件夹仍只提供轻量的视觉分组，适合放置彼此无关的项目。</p>

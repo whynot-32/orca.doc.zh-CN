@@ -10,24 +10,24 @@
 <main id="top" class="document"><article><div class="crumb"><a href="../index.html#g39">浏览器与设计模式</a>　/　41  /  75</div><h1>浏览器配置</h1><p class="summary">为内置浏览器设置隔离的配置，从 Chrome、Edge 或 Vivaldi 导入 Cookie，控制浏览器身份并使用 USB 通行密钥。</p><p>通过浏览器配置，可以让 Orca 浏览器使用特定身份，例如某个已登录用户或一组指定的 Cookie。智能体需要登录、复现仅在特定会话中出现的问题，或模拟多名用户时，这项功能尤其有用。</p>
 <h2 id="create-a-profile">创建配置</h2>
 <ol>
-<li>打开<a href="71.html">设置 → 浏览器 → 配置</a>。</li>
+<li>打开 <a href="71.html">Settings → Browser &amp; computer use → Session &amp; cookies</a>。</li>
 <li>单击 <strong>Add profile</strong>，为配置命名。</li>
 <li>可选填初始 Cookie 和视口大小。</li>
 </ol>
 <h2 id="browser-identity">浏览器身份</h2>
-<p>由于文档和 Web Worker 必须对外呈现一致的身份，浏览器的用户代理（User-Agent）设置在整个应用中生效。打开 <strong>Settings → Browser → Browser identity</strong>，在精简身份和 Electron 原生身份之间选择。重启 Orca 后更改生效。</p>
+<p>由于文档和 Web Worker 必须对外呈现一致的身份，浏览器的用户代理（User-Agent）设置在整个应用中生效。打开 <strong>Settings → Browser &amp; computer use → Browser identity</strong>，在精简身份和 Electron 原生身份之间选择。重启 Orca 后更改生效。</p>
 <p><strong>Native</strong> 是默认选项。它保留 Electron 身份，移除 Orca 标记，Cloudflare 的安全检查、Google 登录和 WhatsApp Web 都接受这一身份。少数网站会拒绝 Electron，因此 Orca 对这些网站单独处理。微软 Teams 收到的用户代理中不含 Electron 标记。访问 Chase、Coupang、Danawa、SSG 和 Xfinity 的标签页会使用精简身份，除非该标签页使用了移动设备预设。</p>
 <p><strong>Cleaned</strong> 会移除用户代理中的 Orca 和 Electron 标记，使身份格式与 Chrome 相似。这不会使内嵌浏览器与 Chrome 完全一致，在此模式下，Cloudflare 的整页安全检查可能会陷入循环。Google 登录服务仍会看到 Electron 自身的身份，因为 Google 会拒绝来自自称是 Chrome 或其他浏览器的客户端的登录。如果之前选择过模式，Orca 会保留你的选择。</p>
 <h2 id="cookie-import-and-google-sign-in">导入 Cookie 与登录 Google</h2>
 <p>从设置或浏览器工具栏，可以将 Chrome、Edge 或 Vivaldi 中的 Cookie（或 Cookie 文件）导入某个配置。Orca 只会替换导入内容所涉及域名的现有 Cookie，因此同一配置中其他无关网站的登录状态会保留。部分与设备绑定的 Google Cookie 不在导入范围内。如果 Google 登录状态没有随之转移，请在导入 Cookie 的主机和配置中直接通过 Orca 登录。</p>
 <p>导入 Cookie 会复制源浏览器已有的会话令牌，不会在网站服务器上创建新的登录会话。由于两个浏览器共享同一个服务器会话，在 Chrome 或其他源浏览器中重新登录或退出，也可能导致 Orca 中导入的会话失效。若想为智能体或无人值守自动化保留独立会话，请创建隔离的配置，在 Orca 内直接登录，并将该配置设为主机默认值。</p>
-<p>从浏览器导入时，可以选择所有站点、当前站点或指定站点。在登录页面上，Orca 可能会提示你从另一款浏览器导入该站点较新的登录状态。接受后会导入该站点的 Cookie 并重新加载页面。可从 <strong>Settings → Browser</strong> 或页面的 <strong>⋯</strong> 菜单刷新先前导入的站点。受支持的 Linux 桌面环境也可从 Chrome、Brave 和 Vivaldi 导入 Cookie。</p>
-<p>如果 Google 登录一直停留在旧账号上，请打开 <strong>Settings → Browser → Session &amp; Cookies</strong>，选择主机和当前配置，然后选择 <strong>Clear Google cookies…</strong>。确认后会在该配置中退出 Google，其他网站的 Cookie 会保留。旧版远程主机可能不支持此操作。</p>
-<p>Settings › Browser 中的 <strong>Clear cookies…</strong> 会在你确认后移除所选主机当前配置中的全部 Cookie，使你退出该配置中的所有站点。对于已配对的 Orca 服务器，会清除该配置的两处存储，即本机页面使用的存储和服务器流式页面使用的服务器端存储。对于 SSH 主机，则清除本机为该主机页面保留的存储。其他配置和主机的 Cookie 不受影响。</p>
+<p>从浏览器导入时，可以选择所有站点、当前站点或指定站点。在登录页面上，Orca 可能会提示你从另一款浏览器导入该站点较新的登录状态。接受后会导入该站点的 Cookie 并重新加载页面。可从 <strong>Settings → Browser &amp; computer use</strong> 或页面的 <strong>⋯</strong> 菜单刷新先前导入的站点。受支持的 Linux 桌面环境也可从 Chrome、Brave 和 Vivaldi 导入 Cookie。</p>
+<p>如果 Google 登录一直停留在旧账号上，请打开 <strong>Settings → Browser &amp; computer use → Session &amp; cookies</strong>，选择主机和当前配置，然后选择 <strong>Clear Google cookies…</strong>。确认后会在该配置中退出 Google，其他网站的 Cookie 会保留。旧版远程主机可能不支持此操作。</p>
+<p>Settings › Browser &amp; computer use 中的 <strong>Clear cookies…</strong> 会在你确认后移除所选主机当前配置中的全部 Cookie，使你退出该配置中的所有站点。对于已配对的 Orca 服务器，会清除该配置的两处存储，即本机页面使用的存储和服务器流式页面使用的服务器端存储。对于 SSH 主机，则清除本机为该主机页面保留的存储。其他配置和主机的 Cookie 不受影响。</p>
 <p>在 Windows 上，Orca 通过 Windows Hello 使用平台通行密钥、安全密钥和手机扫码通行密钥。在 macOS 和 Linux 上，Orca 浏览器不能直接使用操作系统的通行密钥（如 Touch ID 和 iCloud 钥匙串）。如果页面正在等待这类密钥，Orca 会显示提示栏，让你取消并改用其他登录方式，或在默认浏览器中打开页面。外接 USB FIDO 安全密钥可直接使用。如果某个密钥提供多个可发现的账号，Orca 会打开账号选择器，避免无提示地取消登录。在设置中启用扩展程序后，也可以使用密码管理器扩展（如 1Password 或 Bitwarden）中的通行密钥。</p>
 <h2 id="use-a-profile">使用配置</h2>
 <p>在浏览器工具栏中选择配置。在再次切换前，该窗格中的所有标签页都会使用它。智能体发起的浏览器命令会继承当前配置。</p>
-<p>如果希望桌面端、无界面的 <code>orca serve</code> 和智能体命令新建的标签页都默认使用某个配置，请在 <strong>Settings → Browser → Session &amp; Cookies</strong> 中选中它，或先运行 <code>orca browser tab profile create --label "Agent" --scope isolated</code>，再运行 <code>orca browser tab profile set-default --profile &lt;profile-id&gt;</code>。使用 <code>orca browser tab profile list</code> 查看当前默认配置（标有 <code>*</code>），使用 <code>orca browser tab profile use-default --page &lt;id&gt;</code> 将已有标签页切换到已设置的默认配置，使用 <code>orca browser tab profile set-default --profile default</code> 恢复为 <code>Default</code>。删除当前默认配置后，默认值将重置为 <code>default</code>。</p>
+<p>如果希望桌面端、无界面的 <code>orca serve</code> 和智能体命令新建的标签页都默认使用某个配置，请在 <strong>Settings → Browser &amp; computer use → Session &amp; cookies</strong> 中选中它，或先运行 <code>orca browser tab profile create --label "Agent" --scope isolated</code>，再运行 <code>orca browser tab profile set-default --profile &lt;profile-id&gt;</code>。使用 <code>orca browser tab profile list</code> 查看当前默认配置（标有 <code>*</code>），使用 <code>orca browser tab profile use-default --page &lt;id&gt;</code> 将已有标签页切换到已设置的默认配置，使用 <code>orca browser tab profile set-default --profile default</code> 恢复为 <code>Default</code>。删除当前默认配置后，默认值将重置为 <code>default</code>。</p>
 <p>在项目设置中，选择 <strong>Browser profile</strong> 可为该项目的新标签页指定配置。项目选择优先于应用级配置范围和主机默认值。明确指定的 <code>orca browser tab create --profile</code> 优先于以上全部设置。选择 <strong>Browser setting</strong> 可重新继承应用级范围。通过手机创建的标签页以及无界面 <code>orca serve</code> 创建的标签页不会应用此项目选择。</p>
 <h2 id="isolation">隔离</h2>
 <p>每个配置都有独立的存储分区，包括 Cookie、本地存储和缓存。各配置之间的数据互不相通。</p>

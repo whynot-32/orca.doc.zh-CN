@@ -10,7 +10,7 @@ Orca 的代码编辑器采用与 VS Code 相同的 Monaco，并针对 Orca 做�
 
 ## 自动保存
 
-自动保存**默认关闭**（`editor.autoSave: false`）。可按 `Cmd-S`（macOS）或 `Ctrl-S`（Windows/Linux）手动保存，也可以开启 **Settings → General → Auto save**，在暂停编辑片刻后自动保存。默认延迟为 `1000` 毫秒，可通过 `~/.orca/settings.json` 中的 `editor.autoSaveDelayMs` 调整。
+自动保存**默认关闭**（`editor.autoSave: false`）。可按 `Cmd-S`（macOS）或 `Ctrl-S`（Windows/Linux）手动保存，也可以开启 **Settings → General → Editor → Auto save**，在暂停编辑片刻后自动保存。默认延迟为 `1000` 毫秒，可通过 `~/.orca/settings.json` 中的 `editor.autoSaveDelayMs` 调整。
 
 每次保存前，Orca 都会检查磁盘上的文件自该标签页上次读写以来是否发生变化。若有变化，自动保存会暂停，文件变更提示栏允许你比较差异、重新加载、保留自己的编辑，或明确选择覆盖磁盘版本。做出选择前，你的编辑会一直保留在标签页中。
 
@@ -30,7 +30,7 @@ Orca 的代码编辑器采用与 VS Code 相同的 Monaco，并针对 Orca 做�
 
 ## 保存时格式化
 
-开启 **Settings → General → Editor → Format on Save**，为各项目配置格式化程序命令和要包含的文件匹配模式，然后选择 **Save formatter**。格式化程序从标准输入读取文件文本，将格式化后的文本写入标准输出。请勿使用直接写入文件的参数。命令参数中可以使用 `${file}` 或 `${relativeFile}`。匹配的文件在手动保存和自动保存时都会执行格式化。
+开启 **Settings → General → Editor → Format on save**，为各项目配置格式化程序命令和要包含的文件匹配模式，然后选择 **Save formatter**。格式化程序从标准输入读取文件文本，将格式化后的文本写入标准输出。请勿使用直接写入文件的参数。命令参数中可以使用 `${file}` 或 `${relativeFile}`。匹配的文件在手动保存和自动保存时都会执行格式化。
 
 如果格式化程序失败，Orca 会给出提示并保存原始文本。目前尚不支持对 SSH 主机上的文件运行格式化程序。即使已为 SSH 配置格式化程序，Orca 也会提示并保存原始文本。请只配置你信任的命令。
 
@@ -64,7 +64,7 @@ JSON 和 JSONC 文件可以使用自身的 `$schema` 或匹配的 SchemaStore �
 
 ## Git 行级追溯
 
-Git blame 状态项显示光标所在行的作者和日期。在仓库工作区中，选择它可打开对应提交。在 **Settings → Editor** 中开启 **Inline git blame**，即可在代码旁显示注释。
+Git blame 状态项显示光标所在行的作者和日期。在仓库工作区中，选择它可打开对应提交。在 **Settings → General → Editor** 中开启 **Inline git blame**，即可在代码旁显示注释。
 
 <a id="changes-view-mode"></a>
 
@@ -76,7 +76,7 @@ Git blame 状态项显示光标所在行的作者和日期。在仓库工作区�
 
 ## 自动换行
 
-文件编辑器默认会将长行自动折行。可从编辑器标签页的 **⋯** 菜单切换 **Word Wrap**，也可按 `Alt+Z`（与 VS Code 相同，可在[设置 → 快捷键](71-设置参考.md)中重新绑定），或在[设置 → 常规 → 编辑器自动换行](71-设置参考.md)中设置默认值。此设置与仅影响差异编辑器的 **Diff Word Wrap** 彼此独立。
+文件编辑器默认会将长行自动折行。可从编辑器标签页的 **⋯** 菜单切换 **Word Wrap**，也可按 `Alt+Z`（与 VS Code 相同，可在 [Settings → Keyboard shortcuts](71-设置参考.md) 中重新绑定），或在 [Settings → General → Editor → Wrap lines in the editor](71-设置参考.md) 中设置默认值。此设置与仅影响差异编辑器的 **Wrap lines in diffs** 彼此独立。
 
 <a id="minimap"></a>
 

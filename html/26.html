@@ -30,7 +30,7 @@
 <li><strong>GLM Coding Plan</strong> 可直接在 <strong>Settings → AI Provider Accounts → GLM Coding Plan</strong> 中关联。选择套餐所属站点（Z.AI 或智谱 BigModel），保存套餐 API 密钥即可。无须登录 ZCode CLI。已保存的密钥优先于 ZCode CLI 登录状态。该套餐和其他服务商一样出现在用量列表中。</li>
 </ul>
 <h3 id="claude-usage-polling">Claude 用量轮询</h3>
-<p><strong>Settings → AI Provider Accounts → Claude → Claude usage polling</strong> 默认开启。关闭后，Orca 将停止向 <code>https://api.anthropic.com/api/oauth/usage</code> 发起请求，包括手动刷新、切换账号、预览非活动账号以及从移动端或网页客户端发起的刷新。关闭时会取消待处理的用量请求并清除相关缓存数据，保留终端实时报出的读数。已经发出的请求无法撤回。</p>
+<p><strong>Settings → AI Provider Accounts → Claude → Check Claude usage</strong> 默认开启。关闭后，Orca 将停止向 <code>https://api.anthropic.com/api/oauth/usage</code> 发起请求，包括手动刷新、切换账号、预览非活动账号以及从移动端或网页客户端发起的刷新。关闭时会取消待处理的用量请求并清除相关缓存数据，保留终端实时报出的读数。已经发出的请求无法撤回。</p>
 <p>关闭轮询时，用量表改用 Claude Code 的<a href="https://code.claude.com/docs/en/statusline#rate-limit-usage">状态行数据</a>，包括 5 小时和每周用量百分比及重置时间。这需要受支持的 Claude Code 版本和 Orca 的状态行数据源。Orca 会保留用户自己设置的状态行，因此此类会话不会提供该数据源。尚无读数时，在终端会话报告用量前，用量会显示为不可用。特定模型的每周窗口、点数和非活动账号读数均需要开启轮询。</p>
 <p>停用轮询时，持久化设置值为 <code>claudeOAuthUsageEnabled: false</code>。它对运行智能体的主机生效，包括无界面的 Orca 服务器。请分别配置每台主机。是否隐藏状态栏中的 Claude 项目由独立的显示设置控制。</p>
 <p>开启轮询后，Orca 使用现有 Claude Code 登录的令牌。以下情况会触发用量请求。</p>
@@ -51,7 +51,7 @@
 <p>窗口较窄时，状态栏会先隐藏迷你用量条和标签，接着为每个服务商只显示一个百分比，以保持单行显示。如果空间仍然不够，部分服务商标签会合并为 <strong>+N</strong>。单击它即可在 <strong>Usage</strong> 弹窗中查看所有服务商。用量达到或超过 80% 的服务商会最后折叠。若服务商提供余额，余额会显示在其上限旁边。在狭窄的 <strong>Compact</strong> 区域中，达到套餐上限的服务商会显示仍可用于付费的余额。</p>
 <ul>
 <li><strong>Detailed</strong> 显示每个计量窗口的完整用量条、标签和百分比。</li>
-<li><strong>Compact</strong> 仅显示各服务商最接近上限的窗口。</li>
+<li><strong>Compact</strong> 仅显示各服务商最接近上限的窗口。空间充足时，数字旁还会显示窗口名称（<code>5h</code>、<code>wk</code>）。</li>
 </ul>
 <p>在<a href="71.html">设置 → 外观</a>中选择 <strong>% used</strong>（已用百分比）或 <strong>% remaining</strong>（剩余百分比），即可指定这些数字的显示方式。</p>
 <p>没有实时数据的行会显示简短状态，例如 <strong>Loading usage…</strong>、<strong>not signed in</strong>、<strong>Usage unavailable</strong>、<strong>No usage data</strong> 或服务商特有的错误。可以从 Claude 和 Codex 所在行进入账号切换界面，选择 <strong>Manage accounts</strong> 则会打开设置。</p>

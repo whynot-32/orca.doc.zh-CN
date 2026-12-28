@@ -12,7 +12,7 @@
 <p><strong>仅适用于 Windows。</strong> WSL 主机需要 Windows 版 Orca 和 WSL 2 发行版。列表中也会显示 WSL 1 发行版，但它们无法用作主机。</p>
 </blockquote>
 <h2 id="turning-wsl-hosts-on-or-off">开启或关闭 WSL 主机</h2>
-<p>WSL 主机默认开启。开关位于 <strong>Settings → Remote Orca servers</strong>（设置 → 远程 Orca 服务器）的 <strong>WSL hosts</strong>（WSL 主机）区域，名为 <strong>WSL distros as hosts</strong>（将 WSL 发行版用作主机）。</p>
+<p>WSL 主机默认开启。开关位于 <strong>Settings → Remote hosts</strong>（设置 → 远程主机）的 <strong>WSL hosts</strong>（WSL 主机）区域，名为 <strong>WSL distros as hosts</strong>（将 WSL 发行版用作主机）。</p>
 <p>关闭开关后：</p>
 <ul>
 <li>无法添加新的 WSL 主机。</li>
@@ -22,7 +22,7 @@
 </ul>
 <h2 id="adding-a-distro">添加发行版</h2>
 <ol>
-<li>打开 <strong>Settings → Remote Orca servers</strong>，在 <strong>WSL hosts</strong> 区域点击 <strong>Add WSL distro</strong>（添加 WSL 发行版）。也可以从 <strong>Add a project</strong>（添加项目）进入，选择 <strong>Add remote host… → Add WSL distro</strong>（添加远程主机… → 添加 WSL 发行版）。</li>
+<li>打开 <strong>Settings → Remote hosts</strong>，在 <strong>WSL hosts</strong> 区域点击 <strong>Add WSL distro</strong>（添加 WSL 发行版）。也可以从 <strong>Add a project</strong>（添加项目）进入，选择 <strong>Add remote host… → Add WSL distro</strong>（添加远程主机… → 添加 WSL 发行版）。</li>
 <li>选择一个发行版。每个发行版都会显示 <strong>Running</strong>（运行中）或 <strong>Stopped</strong>（已停止）状态。</li>
 <li>点击 <strong>Add host</strong>（添加主机）。</li>
 </ol>
@@ -34,6 +34,7 @@
 <p>发行版运行时，Orca 也可能显示一张卡片，询问是否将项目迁到该主机。选择 <strong>Not now</strong>（暂不迁移）可隐藏卡片一周，一周后 Orca 会再次询问，绝不会直接迁移。选择 <strong>Don't ask again</strong>（不再询问）后，Orca 不会再为这个发行版发出提示。</p>
 <p>开启 WSL 主机功能后，Orca 还可以自动迁移某个发行版的项目，但前提是发行版已在运行，且项目的终端、智能体和自动化任务均已空闲。它绝不会为此启动已停止的发行版，也不会迁移你选择过 <strong>Not now</strong> 或 <strong>Don't ask again</strong> 的发行版中的项目。</p>
 <p>从 <code>\\wsl.localhost</code> 路径添加新文件夹时，<strong>Add a project</strong> 对话框会询问是否将该发行版用作主机。如果该发行版已经是主机，对话框则会询问是否直接在该主机上添加项目。</p>
+<p>WSL 主机只能在 Orca 桌面应用中运行。Windows 上的 <code>orca serve</code> 无法迁移项目，也无法打开桌面应用已迁移到 WSL 主机的项目。如需从另一台计算机访问这些项目，请<a href="53.html#desktop-app-or-orca-serve">使用桌面应用作为服务器</a>。</p>
 <h2 id="bots-on-wsl">WSL 上的机器人</h2>
 <p>在 Windows 上创建的机器人使用安装在 Windows 中的智能体，WSL 内的登录状态对它无效。如果你在某个发行版中登录了智能体，创建机器人时请将该发行版的 WSL 主机选为运行计算机。</p>
 <p>如果新项目的默认主机是 WSL 主机，或者 Windows 运行时的默认环境是 WSL 发行版，那么当对应主机已连接且可运行机器人时，New bot（新建机器人）会自动选中该主机。否则，新建机器人界面会默认选择本机，并说明原因。</p>

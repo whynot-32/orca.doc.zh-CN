@@ -85,7 +85,7 @@ drop CONDUCTOR_PORT, and list the run actions so I can save them as Quick Comman
 
 ### 方案 A　保存检测到的命令（仅自己使用）
 
-若项目包含 `conductor.json` 且尚未配置 Orca 初始化脚本，侧边栏将出现 **Add a setup script** 卡片，提示 _Found a setup command in conductor.json_（在 conductor.json 中找到初始化命令）。点击 **Save local setup**。Orca 会将 `setup` 和 `archive` 脚本作为本地命令保存在 **Settings → Repository** 中，然后在该项目的每个新工作树中运行 `setup`，删除工作树前运行 `archive`。运行脚本会被跳过，请将其保存为[快捷命令](#run-button-and-actions-quick-commands)。Orca 也不会读取 `.conductor/settings.toml`，请手动复制其中的命令。
+若项目包含 `conductor.json` 且尚未配置 Orca 初始化脚本，侧边栏将出现 **Add a setup script** 卡片，提示 _Found a setup command in conductor.json_（在 conductor.json 中找到初始化命令）。点击 **Save local setup**。Orca 会将 `setup` 和 `archive` 脚本作为本地命令保存在 **Project Settings → Hooks & cleanup** 中，然后在该项目的每个新工作树中运行 `setup`，删除工作树前运行 `archive`。运行脚本会被跳过，请将其保存为[快捷命令](#run-button-and-actions-quick-commands)。Orca 也不会读取 `.conductor/settings.toml`，请手动复制其中的命令。
 
 <a id="option-b-commit-orcayaml-your-whole-team"></a>
 
@@ -107,7 +107,7 @@ scripts:
 
 将 `orca.yaml` 合并到默认分支，再拉取到第 1 步添加的本地仓库。新工作树从起始分支读取 `setup`，删除工作树时则从该本地仓库读取 `archive`。完整生命周期参见[工作树](05-工作树.md)。
 
-> **两种方案都用了？** 如果在添加 `orca.yaml` 前已点击卡片上的保存按钮，项目的 **Command source & orca.yaml** 设置（位于 **Settings → Repository**）会是 **Local only**，从而忽略 `orca.yaml` 中的脚本。请改为 **orca.yaml only**。这里请勿选择 **Run both**，否则 Orca 会依次运行本地命令和 `orca.yaml` 脚本，导致同一批迁移过来的命令运行两遍。
+> **两种方案都用了？** 如果在添加 `orca.yaml` 前已点击卡片上的保存按钮，项目的 **Command source & orca.yaml** 设置（位于 **Project Settings → Hooks & cleanup**）会是 **Local only**，从而忽略 `orca.yaml` 中的脚本。请改为 **orca.yaml only**。这里请勿选择 **Run both**，否则 Orca 会依次运行本地命令和 `orca.yaml` 脚本，导致同一批迁移过来的命令运行两遍。
 
 <a id="run-button-and-actions-quick-commands"></a>
 

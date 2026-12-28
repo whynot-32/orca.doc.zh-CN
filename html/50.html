@@ -23,7 +23,7 @@
 <p>确认 <strong>End</strong> 后，与 <strong>Close</strong>（关闭）一样，已保存的终端历史记录会被移除。如果清理尚未完成时有新终端替换了所选终端，新终端仍会留在列表中并保留自己的历史记录。</p>
 <h2 id="tui-clipboard-osc-52">终端界面剪贴板（OSC 52）</h2>
 <p>许多终端界面（Zellij、tmux、Neovim、fzf、Grok）通过 <strong>OSC 52</strong> 复制内容，无需调用操作系统的剪贴板 API。Orca <strong>默认允许</strong>此类写入，因此通过 SSH 从远端或终端界面复制内容时，体验与本地一致。</p>
-<p>开关位于 <a href="71.html">Settings → Terminal → Allow TUI Clipboard Writes (OSC 52)</a>（设置 → 终端 → 允许终端界面写入剪贴板）。</p>
+<p>开关位于 <a href="71.html">Settings → Terminal → Allow clipboard writes (OSC 52)</a>（设置 → 终端 → 允许写入剪贴板）。</p>
 <h2 id="predictive-typing-on-remote-terminals">远程终端的输入预测</h2>
 <p>如果 SSH 或远程 Orca 服务器连接较慢，请打开 <strong>Settings → Terminal → Remote predictive local echo</strong>（远程输入预测与本地回显）。此功能默认 <strong>Off</strong>（关闭）。选择 <strong>Auto</strong>（自动）可在高延迟连接上预测输入，选择 <strong>Always</strong>（始终）则在确认提示符有回显后即开始预测。Orca 会在主机确认前显示预测字符。密码输入和隐藏光标的界面仍然不会显示预测字符。你可以将模式应用到所有远程主机，也可以为单台主机单独设置。预测文本的样式可选 <strong>Underline</strong>（下划线）、<strong>Dim</strong>（暗色）或 <strong>None</strong>（无）。参阅<a href="71.html#terminal">设置</a>。</p>
 <h2 id="search">搜索</h2>
@@ -31,9 +31,9 @@
 <h2 id="link-actions">链接操作</h2>
 <p>将指针悬停在终端输出中的 HTTP 或 HTTPS 链接上即可预览。GitHub 拉取请求和议题的预览会显示详细信息，网页也可以显示预览。按 <code>Tab</code> 可移至可用的预览控件或滚动长内容，按 <code>Escape</code> 返回终端。</p>
 <p>普通单击终端链接（HTTP 或 OSC 8 网址、文件路径、工作区、终端或任务句柄）会弹出简洁的操作菜单，暂不跳转。本地网页链接以及归属于已核实相应能力的配对运行时的链接，都可以选择 <strong>Orca Browser</strong>（Orca 浏览器）或 <strong>System Browser</strong>（系统浏览器）。旧运行时提供的链接只能用系统浏览器。若 SSH 主机配置了路由，其链接会遵循<a href="39.html#link-routing">链接路由</a>。主机的 SSH 浏览设置为 <strong>This device</strong>（本设备）时，只有链接设置为在 Orca 中打开，才会用仅从本设备浏览的 Orca 标签页打开链接。否则只能使用系统浏览器。网页链接还提供 <strong>Copy link</strong>（复制链接），用于复制解析后的网址（包括 OSC 8 隐藏的目标地址），且不会关闭弹出菜单。文件和工作区目标的行为保持不变。按住 <code>Cmd</code>（macOS）或 <code>Ctrl</code>（Windows / Linux）单击仍会直接打开。按住 <code>Shift+Cmd</code> 或 <code>Shift+Ctrl</code> 单击仍会使用<a href="39.html#link-routing">链接路由</a>中的备选方式。</p>
-<p>在 <a href="71.html">Settings → Browser → Terminal URL clicks</a> 下，可以设置普通单击网址时是打开操作菜单、直接打开链接，还是等待配合修饰键使用。鼠标中键点击网址的行为可以单独设置。仍可配合修饰键单击，临时切换一次打开方式。</p>
+<p>在 <a href="71.html">Settings → Browser &amp; computer use → Terminal URL clicks</a> 下，可以设置普通单击网址时是打开操作菜单、直接打开链接，还是等待配合修饰键使用。鼠标中键点击网址的行为可以单独设置。仍可配合修饰键单击，临时切换一次打开方式。</p>
 <p>本地、SSH 和配对运行时工作区中的可预览 HTML 文件链接都能在 Orca 内打开。远程文件所在行还提供 <strong>Download &amp; open with default app</strong>（下载并使用默认应用打开）。如果链接指向的文件已在同级的工作区标签页中打开，Orca 会激活该标签页，避免重复打开。参阅 <a href="37.html#html">HTML 查看器</a>。</p>
-<p>可在 <a href="71.html">Settings → Browser → Show terminal link actions</a> 下关闭操作菜单。关闭后，需要配合修饰键单击才能打开链接。</p>
+<p>可在 <a href="71.html">Settings → Browser &amp; computer use → Show terminal link actions</a> 下关闭操作菜单。关闭后，需要配合修饰键单击才能打开链接。</p>
 <h2 id="copy-terminal-context">复制终端上下文</h2>
 <p>右键单击终端，选择 <strong>Copy Context</strong>（复制上下文）即可复制该窗格中一定长度的交互记录。要将智能体最近的输出粘贴到其他工具中，同时又不想在 Orca 中派生新会话时，可以使用此功能。</p>
 <p>在终端标签页的右键菜单中选择 <strong>Copy Session ID</strong>（复制会话 ID），可复制会话标识符供脚本、支持请求或其他工具使用。</p>
@@ -43,19 +43,19 @@
 <h2 id="dropping-files-and-screenshots">拖入文件和屏幕截图</h2>
 <p>将文件拖到终端上，其路径就会粘贴到提示符处。macOS 的截图缩略图可以拖入本地 Claude Code 终端或新建工作区的输入框中。Orca 会给智能体一份可读取的临时图片副本，确保它能实际打开。若拖入的文件被跳过，通知中会说明原因。</p>
 <h2 id="pasted-and-dropped-images">粘贴和拖入的图片</h2>
-<p>将本地图片粘贴或拖入终端时，Orca 会在窗格顶部显示它。将指针悬停在图片标签上可查看缩略图和路径，单击可在 Orca 中打开文件。每个已挂载的窗格保留最近四张图片。在窄窗格中，可横向滚动图片标签条查看较早的图片。可在 <strong>Settings → Terminal → Pasted and dropped image previews</strong> 中关闭这些预览标签。</p>
+<p>将本地图片粘贴或拖入终端时，Orca 会在窗格顶部显示它。将指针悬停在图片标签上可查看缩略图和路径，单击可在 Orca 中打开文件。每个已挂载的窗格保留最近四张图片。在窄窗格中，可横向滚动图片标签条查看较早的图片。可在 <strong>Settings → Terminal → Rendering → Image previews in pane headers</strong> 中关闭这些预览标签。</p>
 <h2 id="themes">主题</h2>
 <p>在 <a href="71.html">Settings → Terminal</a> 下可以配置终端配色主题。Orca 内置了多款流行主题，每款都可以自定义。</p>
 <p>即使已经导入 Ghostty 配色，在 Orca 中选择终端主题后仍会应用所选主题的颜色。切换主题无需移除 Ghostty 配置。</p>
 <h2 id="color-contrast">颜色对比度</h2>
-<p>在 <strong>Settings → Terminal → Rendering → Color Contrast</strong> 下选择 <strong>Automatic</strong>（自动），Orca 会保持终端文字清晰易读。选择 <strong>Off</strong>（关闭）可保留主题的暗色和 Powerline 配色，选择 <strong>Custom</strong>（自定义）可在 1 至 21 之间设置目标对比度。</p>
+<p>在 <strong>Settings → Terminal → Rendering → Color contrast</strong> 下选择 <strong>Automatic</strong>（自动），Orca 会保持终端文字清晰易读。选择 <strong>Off</strong>（关闭）可保留主题的暗色和 Powerline 配色，选择 <strong>Custom</strong>（自定义）可在 1 至 21 之间设置目标对比度。</p>
 <h2 id="ghostty-import">从 Ghostty 导入</h2>
 <p>如果使用 Ghostty，Orca 可以在首次启动时导入其主题、字体和光标配置。之后也可以通过 <a href="71.html">Settings → Terminal → Import from Ghostty</a> 重新导入。</p>
 <h2 id="warp-theme-import">从 Warp 导入主题</h2>
 <p>如果你在 Warp 中收藏了主题，可在 <a href="71.html">Settings → Terminal</a> 下的终端主题选择器中点击 <strong>Import themes from Warp</strong>（从 Warp 导入主题），将它们导入为 Orca 终端主题。Orca 会扫描当前系统中 Warp 的主题目录（macOS 上为 <code>~/.warp/themes</code>，Linux 上为 <code>$XDG_DATA_HOME/warp-terminal/themes</code>，Windows 上为 <code>%APPDATA%\warp\Warp\data\themes</code>），然后让你选择要导入的 YAML 主题。如果主题存放在默认位置以外，可以使用旁边的 <strong>Import from YAML</strong>（从 YAML 导入）按钮，用同一个选择器打开任意包含 Warp 格式 <code>.yaml</code> / <code>.yml</code> 文件的文件夹。</p>
 <p>导入的主题会与 Orca 内置主题一起出现在主题下拉列表中。</p>
 <h2 id="terminal-capabilities-for-tools">供工具使用的终端能力</h2>
-<p>Orca 桌面终端可以显示 24 位真彩色、OSC 8 超链接和内嵌位图。启用 <strong>Settings → Terminal → Inline Images</strong>（内嵌图片）后，终端的图像渲染器支持 Kitty 图形、Sixel 和 iTerm2 内嵌图片。</p>
+<p>Orca 桌面终端可以显示 24 位真彩色、OSC 8 超链接和内嵌位图。启用 <strong>Settings → Terminal → Rendering → Inline images</strong>（内嵌图片）后，终端的图像渲染器支持 Kitty 图形、Sixel 和 iTerm2 内嵌图片。</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -120,7 +120,7 @@
 <h2 id="shortcuts">快捷键</h2>
 <ul>
 <li><code>Cmd-T</code> 在当前工作树中新建终端标签页。</li>
-<li><code>Cmd-Alt-T</code>（macOS）使用默认智能体新建智能体标签页。Linux 和 Windows 默认未绑定该组合键，可在 <a href="71.html">Settings → Shortcuts</a> 中搜索“New agent tab”（新建智能体标签页）并分配快捷键。每个受支持的智能体也有自己独立的“New agent tab”操作，可以绑定组合键直接启动指定 CLI，跳过默认智能体。</li>
+<li><code>Cmd-Alt-T</code>（macOS）使用默认智能体新建智能体标签页。Linux 和 Windows 默认未绑定该组合键，可在 <a href="71.html">Settings → Keyboard shortcuts</a> 中搜索“New agent tab”（新建智能体标签页）并分配快捷键。每个受支持的智能体也有自己独立的“New agent tab”操作，可以绑定组合键直接启动指定 CLI，跳过默认智能体。</li>
 <li><code>Cmd-W</code> 关闭当前标签页。</li>
 <li><code>Cmd-D</code>（macOS）/ <code>Ctrl-Shift-D</code>（Windows / Linux）向右拆分。</li>
 <li><code>Cmd-Shift-D</code>（macOS）/ <code>Alt-Shift-D</code>（Windows / Linux）向下拆分。</li>
@@ -134,7 +134,7 @@
 <p>悬浮终端是一个全局 shell 界面，无论当前处于哪个工作树或标签页，都能用一组快捷键呼出。新安装时默认开启。</p>
 <ul>
 <li>按 <code>Cmd+Option+A</code>（macOS）/ <code>Ctrl+Alt+A</code>（Linux / Windows）切换。面板已打开时，同一组合键会让面板获得焦点。面板已有焦点时，再按一次即可收起。</li>
-<li>点击窗口边缘的悬浮按钮，或在 <a href="71.html">Settings → Terminal → Floating terminal</a> 中将入口移到状态栏。</li>
+<li>点击窗口边缘的悬浮按钮，或在 <a href="71.html">Settings → Workspaces &amp; input → Floating workspace</a> 中将入口移到状态栏。</li>
 <li>在同一设置中指定初始工作目录（默认为 <code>~</code>），新开的悬浮标签页就会进入该目录。</li>
 <li>悬浮面板有自己的标签页，也支持配置编排任务，启动后台运行无需占用工作树窗格。</li>
 </ul>

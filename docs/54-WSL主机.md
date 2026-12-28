@@ -12,7 +12,7 @@
 
 ## 开启或关闭 WSL 主机
 
-WSL 主机默认开启。开关位于 **Settings → Remote Orca servers**（设置 → 远程 Orca 服务器）的 **WSL hosts**（WSL 主机）区域，名为 **WSL distros as hosts**（将 WSL 发行版用作主机）。
+WSL 主机默认开启。开关位于 **Settings → Remote hosts**（设置 → 远程主机）的 **WSL hosts**（WSL 主机）区域，名为 **WSL distros as hosts**（将 WSL 发行版用作主机）。
 
 关闭开关后：
 
@@ -25,7 +25,7 @@ WSL 主机默认开启。开关位于 **Settings → Remote Orca servers**（设
 
 ## 添加发行版
 
-1. 打开 **Settings → Remote Orca servers**，在 **WSL hosts** 区域点击 **Add WSL distro**（添加 WSL 发行版）。也可以从 **Add a project**（添加项目）进入，选择 **Add remote host… → Add WSL distro**（添加远程主机… → 添加 WSL 发行版）。
+1. 打开 **Settings → Remote hosts**，在 **WSL hosts** 区域点击 **Add WSL distro**（添加 WSL 发行版）。也可以从 **Add a project**（添加项目）进入，选择 **Add remote host… → Add WSL distro**（添加远程主机… → 添加 WSL 发行版）。
 1. 选择一个发行版。每个发行版都会显示 **Running**（运行中）或 **Stopped**（已停止）状态。
 1. 点击 **Add host**（添加主机）。
 
@@ -48,6 +48,8 @@ WSL 主机默认开启。开关位于 **Settings → Remote Orca servers**（设
 开启 WSL 主机功能后，Orca 还可以自动迁移某个发行版的项目，但前提是发行版已在运行，且项目的终端、智能体和自动化任务均已空闲。它绝不会为此启动已停止的发行版，也不会迁移你选择过 **Not now** 或 **Don't ask again** 的发行版中的项目。
 
 从 `\\wsl.localhost` 路径添加新文件夹时，**Add a project** 对话框会询问是否将该发行版用作主机。如果该发行版已经是主机，对话框则会询问是否直接在该主机上添加项目。
+
+WSL 主机只能在 Orca 桌面应用中运行。Windows 上的 `orca serve` 无法迁移项目，也无法打开桌面应用已迁移到 WSL 主机的项目。如需从另一台计算机访问这些项目，请[使用桌面应用作为服务器](53-远程Orca服务器.md#desktop-app-or-orca-serve)。
 
 <a id="bots-on-wsl"></a>
 

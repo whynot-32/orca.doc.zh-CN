@@ -4,7 +4,7 @@
 
 > 在 Orca 中添加一次 MCP 服务器并登录一次，这台计算机或服务器上的所有智能体都能使用它。
 
-MCP（模型上下文协议）服务器为智能体提供额外工具，例如问题跟踪系统、数据库和最新的程序库文档。在 Orca 的 **Settings → MCP servers** 中添加一次服务器，该主机上的新智能体会话就能使用它，无须为每个智能体重复配置。
+MCP（模型上下文协议）服务器为智能体提供额外工具，例如问题跟踪系统、数据库和最新的程序库文档。在 Orca 的 **Settings → MCP servers** 中添加一次服务器（如果你的 Orca 有 Skills 页面，请前往 **Settings → Skills & MCP**），该主机上的新智能体会话就能使用它，无须为每个智能体重复配置。
 
 > 更改对新会话生效。聊天从下一轮开始应用更改。已运行的终端智能体会沿用启动时的服务器列表。Orca 会提示你原地重启空闲终端，让忙碌的终端继续运行到任务结束。
 
@@ -60,7 +60,7 @@ Grok、Cursor、Droid 和 Antigravity 终端（`agy`）仅读取自己的 MCP �
 
 ## 仓库和机器人的配置
 
-**Settings → Repository → MCP servers** 会列出主机上的服务器，并为每台服务器提供针对该仓库或文件夹项目的开关。该开关与服务器页面 Workspaces 列表中的勾选项同步。**From this repo's files** 以只读方式列出仓库自身的 `.mcp.json`（或 `.cursor/mcp.json`）中定义的服务器，并提供打开文件的按钮。
+**Project Settings → MCP servers** 会列出主机上的服务器，并为每台服务器提供针对该仓库或文件夹项目的开关。该开关与服务器页面 Workspaces 列表中的勾选项同步。**From this repo's files** 以只读方式列出仓库自身的 `.mcp.json`（或 `.cursor/mcp.json`）中定义的服务器，并提供打开文件的按钮。
 
 在机器人的 **Tools** 中开启 **Your MCP servers** 后，机器人即可使用主机上的服务器，范围遵循 **Workspaces added later** 设置。此选项默认关闭。关闭时会立即撤销机器人对主机服务器的访问权限，机器人独有的工具保持不变。参见[机器人连接器](47-机器人的连接器.md)。
 

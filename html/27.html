@@ -11,7 +11,7 @@
 <h2 id="per-repo-hooks">仓库级钩子</h2>
 <p>Orca 会读取各个仓库的 <code>.claude/</code> 和 <code>.codex/</code> 配置。当 Orca 在该仓库的工作树中启动智能体时，已有的钩子会照常运行。</p>
 <h2 id="worktree-setup-hooks">工作树初始化钩子</h2>
-<p>工作树创建后可以自动运行命令，例如 <code>pnpm install</code>、<code>direnv allow</code> 或复制本地配置。可在<a href="71.html#repository">设置 → 仓库</a>中按用户配置，也可通过 <a href="07.html"><code>orca.yaml</code></a> 将配置提交到仓库，让整个团队共享同一套初始化步骤。</p>
+<p>工作树创建后可以自动运行命令，例如 <code>pnpm install</code>、<code>direnv allow</code> 或复制本地配置。可在 <a href="71.html#repository">Project Settings → Hooks &amp; cleanup</a> 中按用户配置，也可通过 <a href="07.html"><code>orca.yaml</code></a> 将配置提交到仓库，让整个团队共享同一套初始化步骤。</p>
 <h2 id="memory-files">记忆文件</h2>
 <p>Claude 的 <code>CLAUDE.md</code> 和 Codex 的 <code>AGENTS.md</code> 由智能体自行管理。无论位于仓库根目录还是子目录，Orca 都不会改动它们。你可以在 Orca 的文件资源管理器中找到它们，直接打开和编辑。</p>
 <h2 id="agent-status-hooks">智能体状态钩子</h2>

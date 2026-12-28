@@ -59,7 +59,7 @@
 <p><strong>适用情况</strong>。远程主机已具备仓库、工具和凭据，你希望通过笔记本电脑上的一个 Orca 实例操作多台计算机。</p>
 <p><strong>设置步骤</strong></p>
 <ol>
-<li>在 <a href="71.html">Settings → SSH</a> 中添加主机。</li>
+<li>在 <a href="71.html">Settings → Remote hosts</a> 中添加主机。</li>
 <li>测试连接。要使用仓库工作树，主机上必须能运行 Git。</li>
 <li>创建工作树，在 <strong>Run on</strong> 下选择 SSH 目标。输入时的候选列表会显示已就绪的主机。已经连接但尚未为当前项目配置的主机也会列出，标为 <strong>setup-needed</strong>（需要设置），不可选择。</li>
 </ol>
@@ -73,7 +73,7 @@
 <li>移动端需要重新连接到同一批会话。</li>
 <li>自动化任务或后端需要在稳定的主机上启动会话。</li>
 </ul>
-<p><strong>最简单的设置方法</strong>。在两台计算机上安装 Orca 和 Tailscale。在服务器上打开 <strong>Settings → Remote Orca Servers → Share this computer</strong>（设置 → 远程 Orca 服务器 → 共享这台计算机），选择 <strong>Another device</strong>（另一台设备）和服务器的 Tailscale 地址，然后点击 <strong>Create link</strong>（创建链接）。在客户端选择 <strong>Add server</strong>（添加服务器），粘贴该访问链接。</p>
+<p><strong>最简单的设置方法</strong>。在两台计算机上安装 Orca 和 Tailscale。在服务器上打开 <strong>Settings → Remote hosts → Share this computer</strong>（设置 → 远程主机 → 共享这台计算机），选择 <strong>Another device</strong>（另一台设备）和服务器的 Tailscale 地址，然后点击 <strong>Create link</strong>（创建链接）。在客户端选择 <strong>Add server</strong>（添加服务器），粘贴该访问链接。</p>
 <p>如果使用无图形界面的 Linux 服务器，或由系统服务管理的虚拟机，可以改用 <code>orca serve</code>。Linux 上的 CLI 名为 <code>orca-ide</code>，首次启动命令如下。</p>
 <div class="sample"><pre><code class="language-bash">orca-ide serve --bind &lt;server-tailscale-ip&gt; --pairing-address &lt;server-tailscale-ip&gt;
 </code></pre></div>

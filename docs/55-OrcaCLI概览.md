@@ -6,7 +6,7 @@
 
 Orca CLI 是名为 `orca` 的命令行接口，可以从任意 shell 通过脚本操作正在运行的 Orca 编辑器。你可以用它创建和查看工作树、操作智能体终端、打开文件和差异视图、自动操作内置浏览器、运行定时自动化任务、分享 HTML / Markdown 成果，以及通过脚本或 AI 智能体控制 Orca 原生工具。
 
-CLI 随桌面应用提供，请在 [Settings → General → Orca CLI](71-设置参考.md) 下注册。Linux 上的命令名为 `orca-ide`，因为 GNOME Orca 屏幕阅读器已经占用了 `/usr/bin/orca`，参阅[安装 → Linux](02-安装.md#linux)。即使 shell 启动文件将较旧的全局安装加入路径，Orca 也会确保自身的 `orca` 命令在终端的 `PATH` 中优先，使脚本和智能体调用的 CLI 与正在运行的应用版本相匹配。
+CLI 随桌面应用提供，请在 [Settings → General → Command line](71-设置参考.md) 下注册。Linux 上的命令名为 `orca-ide`，因为 GNOME Orca 屏幕阅读器已经占用了 `/usr/bin/orca`，参阅[安装 → Linux](02-安装.md#linux)。即使 shell 启动文件将较旧的全局安装加入路径，Orca 也会确保自身的 `orca` 命令在终端的 `PATH` 中优先，使脚本和智能体调用的 CLI 与正在运行的应用版本相匹配。
 
 智能体可以使用以下命令安装配套的 Orca CLI 技能。其中，`npx` 命令需要 [Node.js 22.20 或更高版本](61-Orca技能注册表与MCP.md#installable-orca-skills)。没有图形界面或设置界面时，可使用第二条命令。
 
@@ -95,7 +95,7 @@ orca file open-changed --mode both
 
 ## 成果分享
 
-通过已登录的 Orca 账号，可以将 HTML 或 Markdown 成果分享为公开查看链接（`orca artifacts share|update|list|delete`）。能否发布取决于 **Settings → Artifacts → Allow publishing public artifact links**（允许发布公开的成果链接）设置。新建的用户配置默认开启此选项，在该默认值生效前创建的配置沿用原有设置。命令详情参阅 [CLI 参考 → 成果分享](56-OrcaCLI命令参考.md#artifacts)。
+通过已登录的 Orca 账号，可以将 HTML 或 Markdown 成果分享为公开查看链接（`orca artifacts share|update|list|delete`）。能否发布取决于 **Settings → Sharing → Artifacts → Allow publishing public artifact links**（允许发布公开的成果链接）设置。新建的用户配置默认开启此选项，在该默认值生效前创建的配置沿用原有设置。命令详情参阅 [CLI 参考 → 成果分享](56-OrcaCLI命令参考.md#artifacts)。
 
 <a id="browser-automation"></a>
 

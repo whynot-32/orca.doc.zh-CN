@@ -39,7 +39,7 @@ Orca 查询站点的云 ID 时不会发送令牌。之后，使用限定权限�
 
 你可以连接多个 Atlassian 站点。连接至少一个站点后，Tasks 标题栏就会出现站点选择器。选择 **All sites** 可以合并查看所有站点的议题。
 
-如果完全不用 Jira，可通过[设置 → 任务](71-设置参考.md)在来源选择器中将其隐藏。
+如果完全不用 Jira，可在 [Settings → Integrations](71-设置参考.md) 中将 Jira 从来源选择器里隐藏。
 
 <a id="using-jira"></a>
 

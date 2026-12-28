@@ -14,7 +14,7 @@ Orca 通过本机或远程 Orca 主机上的 **GitHub CLI（`gh`）** 与 GitHub
 
 | 看到的提示 | 可能原因 | 先尝试什么 |
 | -------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| “GitHub is rate-limiting requests”、“rate limit exceeded (core)” 或 “(graphql)” | 当前用户的 GitHub REST（core）或 GraphQL 配额已用完 | 等待重置，暂停额外的 `gh`、智能体或 Orca 操作，检查[设置 → Git → GitHub API Budget](71-设置参考.md) |
+| “GitHub is rate-limiting requests”、“rate limit exceeded (core)” 或 “(graphql)” | 当前用户的 GitHub REST（core）或 GraphQL 配额已用完 | 等待重置，暂停额外的 `gh`、智能体或 Orca 操作，检查 [Settings → Git & review → GitHub API budget](71-设置参考.md) |
 | “GitHub authentication is unavailable” 或 `gh auth` 提示 | `gh` 未登录、令牌过期或 `GITHUB_TOKEN` 有误 | 先运行 `gh auth status`，再运行 `gh auth login` |
 | “GitHub did not allow access” 或 HTTP 403（不涉及速率限制） | 缺少权限范围或无权访问仓库 | 使用 `repo` 权限重新认证，必要时完成组织 SSO，并确认浏览器能打开 PR |
 | “repository is unavailable” 或 HTTP 404 | 远端错误、无权访问私有仓库，或仓库已改名 | 检查 `git remote -v` 以及浏览器能否访问 |
@@ -43,7 +43,7 @@ GitHub 为每个**已认证用户**分配按小时计算的共享配额。**同�
 
 ### 为什么设置显示正常，PR 面板却受限
 
-**Settings → Git → GitHub API Budget** 读取 GitHub 专用的 `rate_limit` 端点。该探测请求**不计入**速率限制，有时即便同一用户的实际 REST 请求已经返回 `remaining: 0`，探测结果仍显示有剩余额度。
+**Settings → Git & review → GitHub API budget** 读取 GitHub 专用的 `rate_limit` 端点。该探测请求**不计入**速率限制，有时即便同一用户的实际 REST 请求已经返回 `remaining: 0`，探测结果仍显示有剩余额度。
 
 几处信息不一致时，请按以下优先顺序判断。
 
@@ -51,7 +51,7 @@ GitHub 为每个**已认证用户**分配按小时计算的共享配额。**同�
 2. 实际的 CLI 检查结果（见下文）。
 3. 设置中的配额数值，可用于参考，但仅来自探测请求。
 
-还要注意区分 **GitHub API Budget** 和账号页面下的 **Claude、Codex 或 Grok 用量**，后者是 AI 服务商的限制，与 GitHub REST 配额相互独立。
+还要注意区分 **GitHub API budget** 和账号页面下的 **Claude、Codex 或 Grok 用量**，后者是 AI 服务商的限制，与 GitHub REST 配额相互独立。
 
 <a id="confirm-a-rate-limit-from-a-terminal"></a>
 
@@ -179,7 +179,7 @@ GitHub 身份验证**按主机分别进行**。在笔记本电脑上登录并不
 
 ## 在 Orca 中检查 GitHub API 配额
 
-打开 [设置 → Git](71-设置参考.md)，找到 **GitHub API Budget**。
+打开 **[Settings → Git & review](71-设置参考.md)**，找到 **GitHub API budget**。
 
 - 查看 GitHub 探测请求返回的 **REST、搜索和 GraphQL** 剩余额度。
 - 等限流结束后刷新。
