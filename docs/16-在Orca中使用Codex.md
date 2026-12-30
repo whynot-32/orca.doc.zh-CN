@@ -77,7 +77,7 @@ Orca 将状态钩子安装在每次启动所用的主目录中。**System defaul
 在 Codex 0.157 及更高版本中，Orca 终端里的每个 Codex 标签页默认都运行独立的后台服务器。这样既能准确显示各标签页的智能体状态，也能防止关闭一个 Codex 标签页时其他标签页跟着断开。这只对新终端生效。更新时已经打开的终端会沿用先前的行为，直至重新打开。
 
 - 这种方式也有限制。每个标签页独立运行服务器时，Codex 的共享服务器功能（后台运行、`codex agents`，以及从 Codex 桌面应用或 IDE 打开的会话）看不到在 Orca 中启动的会话。
-- 若要共享 Codex 服务器，请在打开新终端前关闭 **Settings → Agents → Run each Codex terminal on its own server**，或设置 `ORCA_CODEX_ISOLATE=0`（例如在 shell 启动文件中写入 `export ORCA_CODEX_ISOLATE=0`）。共享服务器上的 Codex 智能体概览将重新可用。
+- 若要共享 Codex 服务器，请在打开新终端前关闭 **Settings → Agents → Separate server per Codex terminal**，或设置 `ORCA_CODEX_ISOLATE=0`（例如在 shell 启动文件中写入 `export ORCA_CODEX_ISOLATE=0`）。共享服务器上的 Codex 智能体概览将重新可用。
 - 当你自行启动的 Codex 连上共享服务器时，Orca 会在该标签页顶部显示通知。点击其中的 **Fix** 可关闭共享。若标签页在更新前就已打开，提示会改为让你打开新终端。
 
 <a id="nested-task-subagents"></a>
@@ -114,4 +114,4 @@ Orca 使用你现有的 Codex 登录信息获取当前账号的 Codex 用量，�
 
 ---
 
-[上一篇 · 如何在 Orca 中使用 GLM-5.2](15-如何在Orca中使用GLM-5.2.md)  ·  [下一篇 · 在 Orca 中使用 Cursor CLI](17-在Orca中使用CursorCLI.md)
+[上一篇 · 如何在 Orca 中使用 GLM-5.4](15-如何在Orca中使用GLM-5.2.md)  ·  [下一篇 · 在 Orca 中使用 Cursor CLI](17-在Orca中使用CursorCLI.md)

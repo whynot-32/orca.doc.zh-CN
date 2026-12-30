@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>如何在 Orca 中使用 GLM-5.2 · Orca 中文文档</title>
+<title>如何在 Orca 中使用 GLM-5.4 · Orca 中文文档</title>
 <link rel="stylesheet" href="../assets/reader.css">
 <script defer src="../assets/search.js"></script><script defer src="../assets/reader.js"></script></head>
 <body data-base=""><header><button id="toggle" aria-label="切换目录" aria-expanded="false">☰</button><a class="logo" href="../index.html"><b>Orca</b><span>中文文档</span></a>
 <div id="finder"><input id="orca-search" aria-label="全文搜索" type="search" placeholder="搜索文档、命令或设置…" autocomplete="off"><kbd>/</kbd><div id="results" aria-live="polite" hidden></div></div>
 <div class="toplinks"><a href="../docs/15-如何在Orca中使用GLM-5.2.md">Markdown</a> <a href="https://orca.dev/docs/agents/glm-agent">英文原文 ↗</a></div></header>
-<nav aria-label="全部章节"><a href="../index.html" class="home">全部文档 <i>75</i></a><p>入门</p><a href="01.html"><i>01</i><span>Orca 是什么？</span></a><a href="02.html"><i>02</i><span>安装</span></a><a href="03.html"><i>03</i><span>第一次同时运行三个智能体</span></a><a href="04.html"><i>04</i><span>从 Conductor 迁移</span></a><p>Orca 核心概念</p><a href="05.html"><i>05</i><span>工作树</span></a><a href="06.html"><i>06</i><span>多仓库项目与任务文件夹</span></a><a href="07.html"><i>07</i><span>orca.yaml 与 .worktreeinclude</span></a><a href="08.html"><i>08</i><span>环境变量与密钥</span></a><a href="09.html"><i>09</i><span>标签页、窗格与分屏布局</span></a><a href="10.html"><i>10</i><span>智能体与会话</span></a><a href="11.html"><i>11</i><span>会话恢复</span></a><a href="12.html"><i>12</i><span>快速打开与跳转面板</span></a><p>使用智能体</p><a href="13.html"><i>13</i><span>支持的智能体</span></a><a href="14.html"><i>14</i><span>在 Orca 中使用 Claude Code</span></a><a aria-current="page" href="15.html"><i>15</i><span>如何在 Orca 中使用 GLM-5.2</span></a><a href="16.html"><i>16</i><span>在 Orca 中使用 Codex</span></a><a href="17.html"><i>17</i><span>在 Orca 中使用 Cursor CLI</span></a><a href="18.html"><i>18</i><span>热切换 Codex 账号</span></a><a href="19.html"><i>19</i><span>设置 Antigravity CLI</span></a><a href="20.html"><i>20</i><span>Antigravity 账号</span></a><a href="21.html"><i>21</i><span>设置 Hermes Agent</span></a><a href="22.html"><i>22</i><span>聊天界面（原生聊天）</span></a><a href="23.html"><i>23</i><span>MCP 服务器</span></a><a href="24.html"><i>24</i><span>智能体会话历史</span></a><a href="25.html"><i>25</i><span>智能体休眠</span></a><a href="26.html"><i>26</i><span>用量与速率限制跟踪</span></a><a href="27.html"><i>27</i><span>智能体钩子与记忆</span></a><p>代码评审与交付</p><a href="28.html"><i>28</i><span>差异查看器</span></a><a href="29.html"><i>29</i><span>标注 AI 生成的差异</span></a><a href="30.html"><i>30</i><span>代码来源归属</span></a><a href="31.html"><i>31</i><span>在 Orca 中提交和推送</span></a><a href="32.html"><i>32</i><span>托管平台上的代码审查、议题与 Actions</span></a><a href="33.html"><i>33</i><span>Linear 事项抽屉</span></a><a href="34.html"><i>34</i><span>Jira 事项抽屉</span></a><p>编辑与预览</p><a href="35.html"><i>35</i><span>Monaco 编辑器与自动保存</span></a><a href="36.html"><i>36</i><span>Markdown 富文本编辑器</span></a><a href="37.html"><i>37</i><span>HTML、Mermaid、PDF 与图片查看器</span></a><a href="38.html"><i>38</i><span>文件资源管理器与外部拖放</span></a><p>浏览器与设计模式</p><a href="39.html"><i>39</i><span>工作树专属浏览器</span></a><a href="40.html"><i>40</i><span>设计模式</span></a><a href="41.html"><i>41</i><span>浏览器配置</span></a><p>插件</p><a href="42.html"><i>42</i><span>安装和管理插件</span></a><a href="43.html"><i>43</i><span>添加自定义插件目录</span></a><a href="44.html"><i>44</i><span>构建插件和插件目录</span></a><p>机器人</p><a href="45.html"><i>45</i><span>机器人快速入门</span></a><a href="46.html"><i>46</i><span>机器人的使用场景</span></a><a href="47.html"><i>47</i><span>机器人的连接器</span></a><a href="48.html"><i>48</i><span>导入机器人</span></a><a href="49.html"><i>49</i><span>机器人的安全性</span></a><p>终端</p><a href="50.html"><i>50</i><span>终端</span></a><p>远程运行与 SSH</p><a href="51.html"><i>51</i><span>Orca 的运行方式</span></a><a href="52.html"><i>52</i><span>SSH 工作树</span></a><a href="53.html"><i>53</i><span>远程 Orca 服务器</span></a><a href="54.html"><i>54</i><span>WSL 主机</span></a><p>命令行与自动化</p><a href="55.html"><i>55</i><span>Orca CLI 概览</span></a><a href="56.html"><i>56</i><span>Orca CLI 命令参考</span></a><a href="57.html"><i>57</i><span>多智能体编排</span></a><a href="58.html"><i>58</i><span>定时自动化</span></a><a href="59.html"><i>59</i><span>操作计算机</span></a><a href="60.html"><i>60</i><span>工作树检查点</span></a><a href="61.html"><i>61</i><span>Orca 技能注册表与 MCP</span></a><p>移动端</p><a href="62.html"><i>62</i><span>移动端配套应用</span></a><a href="63.html"><i>63</i><span>在 Android 上安装 Orca Mobile</span></a><p>通知与收件箱</p><a href="64.html"><i>64</i><span>通知与收件箱</span></a><a href="65.html"><i>65</i><span>智能体动态</span></a><p>实操教程</p><a href="66.html"><i>66</i><span>让三个智能体同时尝试同一任务</span></a><a href="67.html"><i>67</i><span>逐行评审 AI 差异</span></a><a href="68.html"><i>68</i><span>在 10 个工作树之间切换</span></a><a href="69.html"><i>69</i><span>使用设计模式修复界面缺陷</span></a><a href="70.html"><i>70</i><span>通过 SSH 在远程机器上工作</span></a><p>设置参考</p><a href="71.html"><i>71</i><span>设置参考</span></a><a href="72.html"><i>72</i><span>托管配置（MDM）</span></a><p>隐私与遥测</p><a href="73.html"><i>73</i><span>隐私与遥测</span></a><p>故障排查与常见问题</p><a href="74.html"><i>74</i><span>故障排查与常见问题</span></a><a href="75.html"><i>75</i><span>排查 GitHub 错误</span></a></nav>
-<main id="top" class="document"><article><div class="crumb"><a href="../index.html#g13">使用智能体</a>　/　15  /  75</div><h1>如何在 Orca 中使用 GLM-5.2</h1><p class="summary">配置 Claude Code 等命令行智能体工具，在 Orca 工作树中运行 GLM-5.2。</p><p>通过你现有的智能体框架即可在 Orca 中使用 GLM-5.2。先在 Claude Code、OpenCode、Cline、Kilo Code、Roo Code、Droid、OpenClaw 或其他命令行智能体中配置 GLM-5.2，再从 Orca 的选择器中启动该智能体。</p>
+<nav aria-label="全部章节"><a href="../index.html" class="home">全部文档 <i>75</i></a><p>入门</p><a href="01.html"><i>01</i><span>Orca 是什么？</span></a><a href="02.html"><i>02</i><span>安装</span></a><a href="03.html"><i>03</i><span>第一次同时运行三个智能体</span></a><a href="04.html"><i>04</i><span>从 Conductor 迁移</span></a><p>Orca 核心概念</p><a href="05.html"><i>05</i><span>工作树</span></a><a href="06.html"><i>06</i><span>多仓库项目与任务文件夹</span></a><a href="07.html"><i>07</i><span>orca.yaml 与 .worktreeinclude</span></a><a href="08.html"><i>08</i><span>环境变量与密钥</span></a><a href="09.html"><i>09</i><span>标签页、窗格与分屏布局</span></a><a href="10.html"><i>10</i><span>智能体与会话</span></a><a href="11.html"><i>11</i><span>会话恢复</span></a><a href="12.html"><i>12</i><span>快速打开与跳转面板</span></a><p>使用智能体</p><a href="13.html"><i>13</i><span>支持的智能体</span></a><a href="14.html"><i>14</i><span>在 Orca 中使用 Claude Code</span></a><a aria-current="page" href="15.html"><i>15</i><span>如何在 Orca 中使用 GLM-5.4</span></a><a href="16.html"><i>16</i><span>在 Orca 中使用 Codex</span></a><a href="17.html"><i>17</i><span>在 Orca 中使用 Cursor CLI</span></a><a href="18.html"><i>18</i><span>热切换 Codex 账号</span></a><a href="19.html"><i>19</i><span>设置 Antigravity CLI</span></a><a href="20.html"><i>20</i><span>Antigravity 账号</span></a><a href="21.html"><i>21</i><span>设置 Hermes Agent</span></a><a href="22.html"><i>22</i><span>聊天界面（原生聊天）</span></a><a href="23.html"><i>23</i><span>MCP 服务器</span></a><a href="24.html"><i>24</i><span>智能体会话历史</span></a><a href="25.html"><i>25</i><span>智能体休眠</span></a><a href="26.html"><i>26</i><span>用量与速率限制跟踪</span></a><a href="27.html"><i>27</i><span>智能体钩子与记忆</span></a><p>代码评审与交付</p><a href="28.html"><i>28</i><span>差异查看器</span></a><a href="29.html"><i>29</i><span>标注 AI 生成的差异</span></a><a href="30.html"><i>30</i><span>代码来源归属</span></a><a href="31.html"><i>31</i><span>在 Orca 中提交和推送</span></a><a href="32.html"><i>32</i><span>托管平台上的代码审查、议题与 Actions</span></a><a href="33.html"><i>33</i><span>Linear 事项抽屉</span></a><a href="34.html"><i>34</i><span>Jira 事项抽屉</span></a><p>编辑与预览</p><a href="35.html"><i>35</i><span>Monaco 编辑器与自动保存</span></a><a href="36.html"><i>36</i><span>Markdown 富文本编辑器</span></a><a href="37.html"><i>37</i><span>HTML、Mermaid、PDF 与图片查看器</span></a><a href="38.html"><i>38</i><span>文件资源管理器与外部拖放</span></a><p>浏览器与设计模式</p><a href="39.html"><i>39</i><span>工作树专属浏览器</span></a><a href="40.html"><i>40</i><span>设计模式</span></a><a href="41.html"><i>41</i><span>浏览器配置</span></a><p>插件</p><a href="42.html"><i>42</i><span>安装和管理插件</span></a><a href="43.html"><i>43</i><span>添加自定义插件目录</span></a><a href="44.html"><i>44</i><span>构建插件和插件目录</span></a><p>机器人</p><a href="45.html"><i>45</i><span>机器人快速入门</span></a><a href="46.html"><i>46</i><span>机器人的使用场景</span></a><a href="47.html"><i>47</i><span>机器人的连接器</span></a><a href="48.html"><i>48</i><span>导入机器人</span></a><a href="49.html"><i>49</i><span>机器人的安全性</span></a><p>终端</p><a href="50.html"><i>50</i><span>终端</span></a><p>远程运行与 SSH</p><a href="51.html"><i>51</i><span>Orca 的运行方式</span></a><a href="52.html"><i>52</i><span>SSH 工作树</span></a><a href="53.html"><i>53</i><span>远程 Orca 服务器</span></a><a href="54.html"><i>54</i><span>WSL 主机</span></a><p>命令行与自动化</p><a href="55.html"><i>55</i><span>Orca CLI 概览</span></a><a href="56.html"><i>56</i><span>Orca CLI 命令参考</span></a><a href="57.html"><i>57</i><span>多智能体编排</span></a><a href="58.html"><i>58</i><span>定时自动化</span></a><a href="59.html"><i>59</i><span>操作计算机</span></a><a href="60.html"><i>60</i><span>工作树检查点</span></a><a href="61.html"><i>61</i><span>Orca 技能注册表与 MCP</span></a><p>移动端</p><a href="62.html"><i>62</i><span>移动端配套应用</span></a><a href="63.html"><i>63</i><span>在 Android 上安装 Orca Mobile</span></a><p>通知与收件箱</p><a href="64.html"><i>64</i><span>通知与收件箱</span></a><a href="65.html"><i>65</i><span>智能体动态</span></a><p>实操教程</p><a href="66.html"><i>66</i><span>让三个智能体同时尝试同一任务</span></a><a href="67.html"><i>67</i><span>逐行评审 AI 差异</span></a><a href="68.html"><i>68</i><span>在 10 个工作树之间切换</span></a><a href="69.html"><i>69</i><span>使用设计模式修复界面缺陷</span></a><a href="70.html"><i>70</i><span>通过 SSH 在远程机器上工作</span></a><p>设置参考</p><a href="71.html"><i>71</i><span>设置参考</span></a><a href="72.html"><i>72</i><span>托管配置（MDM）</span></a><p>隐私与遥测</p><a href="73.html"><i>73</i><span>隐私与遥测</span></a><p>故障排查与常见问题</p><a href="74.html"><i>74</i><span>故障排查与常见问题</span></a><a href="75.html"><i>75</i><span>排查 GitHub 错误</span></a></nav>
+<main id="top" class="document"><article><div class="crumb"><a href="../index.html#g13">使用智能体</a>　/　15  /  75</div><h1>如何在 Orca 中使用 GLM-5.4</h1><p class="summary">配置 Claude Code 等命令行智能体工具，在 Orca 工作树中运行 GLM-5.4。</p><p>通过你现有的智能体框架即可在 Orca 中使用 GLM-5.4。先在 Claude Code、OpenCode、Cline、Kilo Code、Roo Code、Droid、OpenClaw 或其他命令行智能体中配置 GLM-5.4，再从 Orca 的选择器中启动该智能体。</p>
 <p>Orca 提供独立工作树、终端窗格、浏览器标签页、审查流程和会话管理。模型访问权限由你的 <a href="https://z.ai/subscribe">Z.ai CodePlan 订阅</a>和智能体配置提供。</p>
 <blockquote>
-<p><strong>前提条件</strong>。在智能体框架中配置 GLM-5.2 前，需要有效且有权使用 GLM Coding Plan 的 <a href="https://z.ai/subscribe">Z.ai CodePlan 订阅</a>。兼容 OpenAI 的框架还需要 Z.ai API 密钥。Orca 不附带也不转售 GLM 访问权限。</p>
+<p><strong>前提条件</strong>。在智能体框架中配置 GLM-5.4 前，需要有效且有权使用 GLM Coding Plan 的 <a href="https://z.ai/subscribe">Z.ai CodePlan 订阅</a>。兼容 OpenAI 的框架还需要 Z.ai API 密钥。Orca 不附带也不转售 GLM 访问权限。</p>
 </blockquote>
 <blockquote>
-<p><strong>资料来源</strong>。本页记录了在 Orca 上测试过的 GLM-5.2 配置。Z.ai 的<a href="https://docs.z.ai/devpack/latest-model">模型指南</a>可能已列出更新的模型。替换前请在该指南中核对模型名称、上下文限制和框架兼容性。</p>
+<p><strong>资料来源</strong>。本页介绍 GLM-5.4 的配置方法。Z.ai 的<a href="https://docs.z.ai/devpack/latest-model">模型指南</a>可能已列出更新的模型。替换前请在该指南中核对模型名称、上下文限制和框架兼容性。</p>
 </blockquote>
 <h2 id="claude-code">Claude Code</h2>
-<p>Claude Code 从 <code>~/.claude/settings.json</code> 读取模型覆盖设置。在 Orca 中使用 GLM-5.2 的步骤如下。</p>
+<p>Claude Code 从 <code>~/.claude/settings.json</code> 读取模型覆盖设置。在 Orca 中使用 GLM-5.4 的步骤如下。</p>
 <ol>
 <li>打开 <code>~/.claude/settings.json</code>。</li>
 <li>添加或更新下面的 <code>env</code> 配置块。</li>
@@ -25,15 +25,17 @@
 </ol>
 <div class="sample"><pre><code class="language-json">{
   "env": {
+    "ANTHROPIC_BASE_URL": "https://api.z.ai/api/anthropic",
+    "ANTHROPIC_AUTH_TOKEN": "your_zai_api_key",
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "glm-4.5-air",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-5.2[1m]",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.2[1m]"
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "glm-5.4[1m]",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-5.4[1m]",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.4[1m]"
   }
 }
 </code></pre></div>
-<p>如需使用 GLM-5.2 的 100 万上下文版本，请加上 <code>[1m]</code> 后缀，并保持 <code>CLAUDE_CODE_AUTO_COMPACT_WINDOW</code> 为 <code>1000000</code>，让 Claude Code 的上下文压缩窗口与之匹配。如果 Claude Code 提示 <code>[1m]</code> 模型不存在，请更新 Claude Code 后重试。</p>
-<p>对于编程任务，Z.ai 建议通过 <code>/effort</code> 将 Claude Code 的推理强度设为 <code>max</code>。Claude Code 较低的推理强度设置会映射到 GLM-5.2 的 high，<code>xhigh</code>、<code>max</code> 和 <code>ultracode</code> 则映射到 GLM-5.2 的 max。</p>
+<p>如需使用 GLM-5.4 的 100 万上下文版本，请加上 <code>[1m]</code> 后缀，并保持 <code>CLAUDE_CODE_AUTO_COMPACT_WINDOW</code> 为 <code>1000000</code>，让 Claude Code 的上下文压缩窗口与之匹配。如果 Claude Code 提示 <code>[1m]</code> 模型不存在，请更新 Claude Code 后重试。</p>
+<p>对于编程任务，Z.ai 建议通过 <code>/effort</code> 将 Claude Code 的推理强度设为 <code>max</code>。Claude Code 较低的推理强度设置会映射到 GLM-5.4 的 low 或 high，<code>xhigh</code>、<code>max</code> 和 <code>ultracode</code> 则映射到 GLM-5.4 的 max。</p>
 <h2 id="opencode-cline-kilo-code-roo-code-and-droid">OpenCode、Cline、Kilo Code、Roo Code 与 Droid</h2>
 <p>对于提供 OpenAI 兼容服务选项的智能体框架，请按以下步骤设置。</p>
 <ol>
@@ -41,17 +43,17 @@
 <li>选择兼容 OpenAI 的服务商选项。若框架有 Z.ai 选项，也可直接选用。</li>
 <li>将基础 URL 设为 <code>https://api.z.ai/api/coding/paas/v4</code>。</li>
 <li>添加 Z.ai API 密钥。</li>
-<li>将自定义模型名称设为 <code>glm-5.2</code>。</li>
+<li>将自定义模型名称设为 <code>glm-5.4</code>。</li>
 <li>如果框架提供上下文窗口大小字段，将其设为 <code>1000000</code>。</li>
 <li>关闭图片支持，除非框架文档明确指出此服务商接入方式支持图片。</li>
 </ol>
 <p>保存后，从 Orca 的智能体选择器中启动该框架。Orca 会在选中的工作树中运行配置好的同一个 CLI。</p>
 <h2 id="openclaw">OpenClaw</h2>
-<p>若无法在 OpenClaw 的服务商模型列表中直接选中 GLM-5.2，请在 <code>~/.openclaw/openclaw.json</code> 中手动添加模型。</p>
-<p>将 <code>glm-5.2</code> 添加到 <code>models.providers.zai.models</code>。</p>
+<p>若无法在 OpenClaw 的服务商模型列表中直接选中 GLM-5.4，请在 <code>~/.openclaw/openclaw.json</code> 中手动添加模型。</p>
+<p>将 <code>glm-5.4</code> 添加到 <code>models.providers.zai.models</code>。</p>
 <div class="sample"><pre><code class="language-json">{
-  "id": "glm-5.2",
-  "name": "GLM-5.2",
+  "id": "glm-5.4",
+  "name": "GLM-5.4",
   "reasoning": true,
   "input": ["text"],
   "cost": {
@@ -67,7 +69,7 @@
 <p>然后设置默认的主模型。</p>
 <div class="sample"><pre><code class="language-json">{
   "model": {
-    "primary": "zai/glm-5.2",
+    "primary": "zai/glm-5.4",
     "fallbacks": ["zai/glm-4.7"]
   }
 }
@@ -75,7 +77,7 @@
 <p>再将模型添加到 <code>agents.defaults.models</code> 下。</p>
 <div class="sample"><pre><code class="language-json">{
   "models": {
-    "zai/glm-5.2": { "alias": "GLM" },
+    "zai/glm-5.4": { "alias": "GLM" },
     "zai/glm-4.7": {}
   }
 }
@@ -83,8 +85,8 @@
 <p>重启 OpenClaw 网关。</p>
 <div class="sample"><pre><code class="language-bash">openclaw gateway restart
 </code></pre></div>
-<p>最后，从 Orca 启动 OpenClaw，或在 Orca 终端中运行 <code>openclaw tui</code>，确认 GLM-5.2 已生效。</p>
-<p>关键在于找到框架存放服务商和模型设置的位置，在那里配置 GLM-5.2，再让 Orca 从正确的工作树启动该框架。</p>
+<p>最后，从 Orca 启动 OpenClaw，或在 Orca 终端中运行 <code>openclaw tui</code>，确认 GLM-5.4 已生效。</p>
+<p>关键在于找到框架存放服务商和模型设置的位置，在那里配置 GLM-5.4，再让 Orca 从正确的工作树启动该框架。</p>
 <h2 id="next-steps">下一步</h2>
 <ul>
 <li><a href="13.html">支持的智能体</a>，查看所有预配置的智能体 CLI 及其集成程度。</li>

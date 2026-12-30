@@ -36,7 +36,7 @@ Orca 支持添加多个 Claude 账号并一键切换，操作流程与 Codex 一
 
 ## 子智能体与团队
 
-在工作树的智能体列表和[智能体仪表板](10-智能体与会话.md#agent-dashboard)中，后台子智能体和 Agent Teams 中的队友可以作为可展开的子行出现在主智能体下方。选中某个子项，可在主终端中查看其对话记录。再选父项即可返回。眼睛图标表示当前显示的记录。Claude 状态钩子可用时默认开启这项导航功能。若想始终查看主智能体终端，请在 **Settings → Agents → Claude subagent navigation** 中关闭它。更改后请新建 Claude 会话。
+在工作树的智能体列表和[智能体仪表板](10-智能体与会话.md#agent-dashboard)中，后台子智能体和 Agent Teams 中的队友可以作为可展开的子行出现在主智能体下方。选中某个子项，可在主终端中查看其对话记录。再选父项即可返回。眼睛图标表示当前显示的记录。Claude 状态钩子可用时默认开启这项导航功能。若想始终查看主智能体终端，请在 **Settings → Agents → Claude CLI subagent shortcuts** 中关闭它。更改后请新建 Claude 会话。
 
 <a id="hooks--memory"></a>
 
@@ -54,4 +54,4 @@ Claude Code 支持为每个仓库设置钩子和记忆文件。可在 Orca 的[�
 
 ---
 
-[上一篇 · 支持的智能体](13-支持的智能体.md)  ·  [下一篇 · 如何在 Orca 中使用 GLM-5.2](15-如何在Orca中使用GLM-5.2.md)
+[上一篇 · 支持的智能体](13-支持的智能体.md)  ·  [下一篇 · 如何在 Orca 中使用 GLM-5.4](15-如何在Orca中使用GLM-5.2.md)
