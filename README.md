@@ -3,7 +3,7 @@
 > [!NOTE]
 > 本文档由 AI 翻译，属于非官方简体中文译本，可能存在误译或更新延迟。**具体细节以 [Orca 官方英文手册](https://orca.dev/docs) 为准。**
 
-根据 [Orca 官方文档](https://orca.dev/docs) 翻译，收录截至 2026-12-28 的全部 75 页，按官方导航顺序排列。
+根据 [Orca 官方文档](https://orca.dev/docs) 翻译，收录截至 2026-12-30 的全部 75 页，按官方导航顺序排列。
 
 用浏览器打开 [index.html](index.html) 即可离线阅读和全文搜索。也可以在下面选择 Markdown 章节。
 
@@ -13,51 +13,23 @@
 
 <!-- latest-update -->
 
-**2026-12-28 · 新增 MiniMax Code 聊天、机器人群组自动化和远程服务器升级说明，更新设置路径**
+**2026-12-30 · 更新 GLM-5.4 配置，补充机器人任务分派、聊天快捷键和统一侧边栏说明**
 
-- 更新 [安装](docs/02-安装.md)。更新 Linux AppImage 用户注册 CLI 的入口，可在 General 的 Command line 中完成注册。
-- 更新 [从 Conductor 迁移](docs/04-从Conductor迁移.md)。说明迁移 Conductor 初始化脚本后，如何在项目的 Hooks & cleanup 中检查命令来源，避免重复执行。
-- 更新 [工作树](docs/05-工作树.md)。更新共享路径、默认主机与工作区快捷键的设置位置，移除共享 node_modules 的示例。
-- 更新 [多仓库项目与任务文件夹](docs/06-多仓库项目与任务文件夹.md)。说明带有 Skills 页面的 Orca 版本在哪里配置多仓库项目继承的全局 MCP 服务器。
-- 更新 [orca.yaml 与 .worktreeinclude](docs/07-orca.yaml与.worktreeinclude.md)。更新初始化脚本和共享路径的项目设置入口，建议在初始化时构建大型依赖目录。
-- 更新 [标签页、窗格与分屏布局](docs/09-标签页、窗格与分屏布局.md)。说明如何在 Keyboard shortcuts 中重新分配标签页和窗格快捷键。
-- 更新 [智能体与会话](docs/10-智能体与会话.md)。更新智能体看板的快捷键设置入口和智能体权限选项名称。
-- 更新 [支持的智能体](docs/13-支持的智能体.md)。将 MiniMax Code 加入支持列表，说明可通过 mcode acp 使用结构化聊天。
-- 更新 [热切换 Codex 账号](docs/18-热切换Codex账号.md)。说明有 Skills 页面时，如何在 Skills & MCP 中为多个 Codex 账号配置共用的服务器。
-- 更新 [设置 Hermes Agent](docs/21-设置HermesAgent.md)。更新 Hermes 内嵌图表的设置路径，可在 Chat & voice 中找到 Inline visuals。
-- 更新 [聊天界面（原生聊天）](docs/22-聊天界面（原生聊天）.md)。补充 MiniMax Code 的登录、配置和权限范围，说明如何启用 Claude Artifacts，并更新聊天设置路径。
-- 更新 [MCP 服务器](docs/23-MCP服务器.md)。区分全局和项目级 MCP 服务器的配置入口，补充带有 Skills 页面的版本所用路径。
-- 更新 [智能体会话历史](docs/24-智能体会话历史.md)。更新跨主机会话搜索入口，说明如何用 Enable everywhere 在所有主机上启用搜索。
-- 更新 [智能体休眠](docs/25-智能体休眠.md)。更新用于显示或隐藏休眠工作区的快捷键设置入口。
-- 更新 [用量与速率限制跟踪](docs/26-用量与速率限制跟踪.md)。更新 Claude 用量检查开关名称，说明紧凑模式何时会显示用量窗口名称。
-- 更新 [智能体钩子与记忆](docs/27-智能体钩子与记忆.md)。说明如何在项目的 Hooks & cleanup 中按用户配置工作树初始化命令。
-- 更新 [差异查看器](docs/28-差异查看器.md)。说明如何在编辑器的 Diffs 分组中调整差异视图的默认换行方式。
-- 更新 [标注 AI 生成的差异](docs/29-标注AI生成的差异.md)。更新为“向智能体发送审查备注”绑定快捷键的设置入口。
-- 更新 [在 Orca 中提交和推送](docs/31-在Orca中提交和推送.md)。说明如何在 Git & review 的 Action recipes 中配置提交和拉取请求等操作所用的 AI 命令。
-- 更新 [Jira 事项抽屉](docs/34-Jira事项抽屉.md)。说明如何在 Integrations 中隐藏 Jira 任务来源。
-- 更新 [Monaco 编辑器与自动保存](docs/35-Monaco编辑器与自动保存.md)。更新自动保存、保存时格式化、Git blame 和编辑器自动换行的设置路径。
-- 更新 [Markdown 富文本编辑器](docs/36-Markdown富文本编辑器.md)。新增粘贴电子表格单元格创建可编辑表格的操作，更新审查快捷键和公开分享设置路径。
-- 更新 [工作树专属浏览器](docs/39-工作树专属浏览器.md)。补充智能体操作浏览器时的标签页提示，更新浏览器、快捷键和公开分享设置路径。
-- 更新 [设计模式](docs/40-设计模式.md)。更新为“标注页面元素”重新绑定快捷键的设置入口。
-- 更新 [浏览器配置](docs/41-浏览器配置.md)。更新浏览器身份、Cookie 导入与清理以及默认配置的设置路径。
-- 更新 [机器人快速入门](docs/45-机器人快速入门.md)。说明怎样将 GitHub 任务发给机器人，以及外部聊天服务接收附件后如何在 Orca 中查看。
-- 更新 [机器人的连接器](docs/47-机器人的连接器.md)。补充 Telegram 与飞书群消息触发自动化的条件、权限和回复方式，更新 GitHub 账号管理入口。
-- 更新 [终端](docs/50-终端.md)。更新终端剪贴板、链接、图片预览、渲染、快捷键和悬浮工作区的设置路径。
-- 更新 [Orca 的运行方式](docs/51-Orca的运行方式.md)。说明添加 SSH 主机与配对远程服务器时使用的 Remote hosts 入口。
-- 更新 [SSH 工作树](docs/52-SSH工作树.md)。更新 SSH 目标、配置导入和远程命令的设置位置，以及工作区的 Open in 选项路径。
-- 更新 [远程 Orca 服务器](docs/53-远程Orca服务器.md)。补充 Linux 无桌面环境的部署、远程升级、手动更新和回滚流程，说明如何从其他电脑访问 Windows 上的 WSL 项目。
-- 更新 [WSL 主机](docs/54-WSL主机.md)。说明 Windows 上使用 WSL 主机需要桌面应用，以及如何共享已迁移到 WSL 主机的项目。
-- 更新 [Orca CLI 概览](docs/55-OrcaCLI概览.md)。更新注册 CLI 和允许发布公开成果链接的设置路径。
-- 更新 [Orca CLI 命令参考](docs/56-OrcaCLI命令参考.md)。说明列表命令和详情命令返回的 JSON 在内嵌图标上的差别，更新命令行、分享和远程主机设置路径。
-- 更新 [多智能体编排](docs/57-多智能体编排.md)。说明 OpenCode 2 在聊天模式下可使用 provider/model 格式的模型 ID 和可选的 --effort 参数。
-- 更新 [Orca 技能注册表与 MCP](docs/61-Orca技能注册表与MCP.md)。说明带有 Skills 页面的 Orca 版本如何通过 Skills & MCP 添加服务器。
-- 更新 [移动端配套应用](docs/62-移动端配套应用.md)。补充在 iPhone 和 iPad 上保存视频及分享 WebM 的方法，更新对话列表和默认智能体视图的入口。
-- 更新 [智能体动态](docs/65-智能体动态.md)。说明动态收件箱首次打开时只显示未读项，之后会记住上次选择的筛选方式。
-- 更新 [通过 SSH 在远程机器上工作](docs/70-通过SSH在远程机器上工作.md)。更新远程工作树教程中添加 SSH 主机的步骤，可从 Remote hosts 进入。
-- 更新 [设置参考](docs/71-设置参考.md)。补充 Claude Artifacts 开关的作用和覆盖规则，列出终端分屏动画与均分选项的默认值，并更新设置名称。
-- 更新 [隐私与遥测](docs/73-隐私与遥测.md)。更新关闭遥测的设置路径，说明旧版 Claude Code 拒绝模型时的采样比例及排除字段。
-- 更新 [故障排查与常见问题](docs/74-故障排查与常见问题.md)。说明 macOS 注册命令行工具时优先使用 /usr/local/bin，目录不存在时改用 ~/.local/bin，并更新远程主机排查入口。
-- 更新 [排查 GitHub 错误](docs/75-排查GitHub错误.md)。更新 GitHub API 配额查看路径，可在 Git & review 中找到 GitHub API budget。
+- 更新 [工作树](docs/05-工作树.md)。按当前界面将工作树共享路径选项名称统一为 Worktree shared paths。
+- 更新 [orca.yaml 与 .worktreeinclude](docs/07-orca.yaml与.worktreeinclude.md)。更新共享路径对照表中的 Worktree shared paths 选项名称，方便与项目设置核对。
+- 更新 [会话恢复](docs/11-会话恢复.md)。更新完全退出说明中的终端会话管理入口，可在 Manage sessions 中找到 Kill all sessions。
+- 更新 [在 Orca 中使用 Claude Code](docs/14-在Orca中使用ClaudeCode.md)。说明如何用 Claude CLI subagent shortcuts 开关控制主终端中的子智能体导航。
+- 更新 [如何在 Orca 中使用 GLM-5.4](docs/15-如何在Orca中使用GLM-5.2.md)。将配置示例升级到 GLM-5.4，补充 Claude Code 的服务地址、认证变量及推理强度映射，更新其他命令行工具中的模型 ID。
+- 更新 [在 Orca 中使用 Codex](docs/16-在Orca中使用Codex.md)。更新 Codex 终端独立服务器开关名称，说明如何改用共享服务器。
+- 更新 [聊天界面（原生聊天）](docs/22-聊天界面（原生聊天）.md)。补充用 Shift+↑ 和 Shift+↓ 切换推理强度的操作，更新额度重置后自动续接和聊天命名选项。
+- 更新 [用量与速率限制跟踪](docs/26-用量与速率限制跟踪.md)。补全状态栏中切换已用和剩余百分比的设置路径，可在 Usage percentages 中调整。
+- 更新 [差异查看器](docs/28-差异查看器.md)。更新差异视图自动换行的设置路径，现位于 Editor and diffs 的 Diffs 分组。
+- 更新 [Monaco 编辑器与自动保存](docs/35-Monaco编辑器与自动保存.md)。更新末尾换行、换行符、格式化、Vim 键位、Git blame、自动换行、代码缩略图和字体的设置入口。
+- 更新 [工作树专属浏览器](docs/39-工作树专属浏览器.md)。将浏览器扩展入口更新为 Browser & computer use 下的 Extensions，移除重启 Orca 的旧步骤。
+- 更新 [机器人快速入门](docs/45-机器人快速入门.md)。说明如何让机器人自行处理代码、调整任务跟踪，以及怎样从电脑或手机将 GitHub、GitLab、Linear 和 Jira 任务发给机器人。
+- 更新 [终端](docs/50-终端.md)。更新远程输入预测和会话管理的选项名称，说明如何在各平台关闭单击链接时弹出的操作菜单。
+- 更新 [设置参考](docs/71-设置参考.md)。新增统一侧边栏的实验选项说明，更新编辑器、浏览器扩展、终端、聊天和工作树的设置名称及分组。
+- 更新 [隐私与遥测](docs/73-隐私与遥测.md)。说明统一侧边栏会记录哪些模式选择和列表显示事件，以及不会收集的标题、消息和工作区名称。
 
 <!-- /latest-update -->
 
@@ -97,7 +69,7 @@
 
 14. [在 Orca 中使用 Claude Code](docs/14-在Orca中使用ClaudeCode.md)
 
-15. [如何在 Orca 中使用 GLM-5.2](docs/15-如何在Orca中使用GLM-5.2.md)
+15. [如何在 Orca 中使用 GLM-5.4](docs/15-如何在Orca中使用GLM-5.2.md)
 
 16. [在 Orca 中使用 Codex](docs/16-在Orca中使用Codex.md)
 
