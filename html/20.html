@@ -11,12 +11,12 @@
 <h2 id="save-accounts">保存账号</h2>
 <ol>
 <li>在运行智能体的机器上打开终端，运行 <code>agy</code>，完成浏览器登录。</li>
-<li>打开 <strong>Settings → AI Provider Accounts → Antigravity</strong>，点击 <strong>Save current account</strong>。</li>
-<li>要添加其他账号，请在 <code>agy</code> 中运行 <code>/logout</code>，登录下一个账号，点击 <strong>Refresh accounts</strong>，然后再次点击 <strong>Save current account</strong>。</li>
+<li>打开 <strong>Settings → AI Provider Accounts → Antigravity</strong>，点击 <strong>Save</strong>。</li>
+<li>要添加其他账号，请在 <code>agy</code> 中运行 <code>/logout</code>，登录下一个账号，点击 <strong>Refresh accounts</strong>，然后再次点击 <strong>Save</strong>。</li>
 <li>为每个账号重复上述操作。</li>
 </ol>
 <h2 id="switch-accounts">切换账号</h2>
-<p>点击已保存账号上的 <strong>Select</strong>。Orca 会将该登录信息写入本机上 <code>agy</code> 自身的凭据存储区，并检查 <code>agy</code> 当前返回的账号是否一致。新建的 <code>agy</code> 会话将使用选中的账号。正在运行的会话可能继续沿用先前的账号，直至重启。</p>
+<p>点击已保存账号上的 <strong>Switch</strong>。Orca 会将该登录信息写入本机上 <code>agy</code> 自身的凭据存储区，并检查 <code>agy</code> 当前返回的账号是否一致。新建的 <code>agy</code> 会话将使用选中的账号。正在运行的会话可能继续沿用先前的账号，直至重启。</p>
 <h2 id="concurrency-limits">并发限制</h2>
 <ul>
 <li><code>agy</code> 在每台机器上只保留一份登录信息，因此在同一台机器上新开的所有 Antigravity 终端都会使用当前选中的账号。运行中的会话可能继续沿用先前的账号，但不能将两个新会话同时固定到两个不同账号。</li>

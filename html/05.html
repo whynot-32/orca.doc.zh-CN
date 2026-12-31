@@ -70,7 +70,7 @@ worktree:
 <p>在工作区名称字段中输入 Slack 风格的短代码（<code>:rocket:</code>），可从弹出的建议列表中选择表情符号。双击重命名工作树、在 <strong>Edit Worktree Details</strong> 中编辑名称或在<a href="12.html">工作树跳转面板</a>中输入短代码时，都能使用同一选择器。显示名称会保留表情符号，Orca 据此生成 Git 分支名时，会把能识别的表情符号转换为易读的短代码（例如 🚀 → <code>rocket</code>）。在跳转面板里搜索这段短代码，也能找到用表情命名的工作区。</p>
 <h2 id="naming-the-branch">为分支命名</h2>
 <p>默认情况下，Orca 根据你输入的工作区名称生成新工作树的分支名。若由关联的 GitHub PR、Linear 或 Jira 议题、GitLab MR 创建工作区，则从关联项生成。若要明确指定分支名，请展开 Create Worktree 对话框中的 <strong>Advanced</strong> 抽屉，在 <strong>Branch name</strong> 字段中输入名称（占位示例为 <code>feature/my-branch</code>）。</p>
-<p>即使启用 <strong>Auto-Rename Branch From Work</strong>，手动输入的工作区名称也会用于分支命名。自动重命名只会替换 Orca 生成的名称。</p>
+<p>即使启用 <strong>Automatically rename branches and worktrees</strong>，手动输入的工作区名称也会用于分支命名。自动重命名只会替换 Orca 生成的名称。</p>
 <p>你也可以通过现有工作树的右键菜单创建子工作树。上述抽屉允许你选择同一仓库中的活跃工作树作为新工作区的 <strong>Parent workspace</strong>（父工作区）。这样只会在 Orca 侧边栏中嵌套显示工作区，不会改变 Git 历史或分支。Orca 会排除已归档的工作区及可能造成循环嵌套的选项。</p>
 <p>从 <strong>Linear 议题</strong>创建工作区时，如果 Linear 为该议题提供了分支名，Orca 会优先采用它，也就是 Linear 界面建议的名称。此时不会简单地将议题标题转换为适合分支使用的短名称。</p>
 <p>仅当你通过输入工作区名称或选择基准分支来创建工作区时，才会显示 Branch name 字段。工作区若与受跟踪的工作项绑定，分支就由该工作项决定。关联 GitHub PR 或 GitLab MR 时，Orca 还会在提交表单时重新解析分支。Orca 会隐藏该字段，以免你填入的分支名被忽略却得不到提示。</p>
@@ -99,10 +99,10 @@ worktree:
 <h2 id="resource-manager-cleanup">使用资源管理器清理</h2>
 <p>如果要在移除工作区前集中查看各处的工作区，请使用 <strong>Resource Manager → Clean up workspaces</strong>。列表包括本地工作树、主工作树、文件夹工作区，以及已断开连接的 SSH 主机上的工作区。文件夹工作区和项目组在这里使用已保存的显示名称（如 <code>Documentation → Release notes</code>），不显示内部 ID，即使重启后 Orca 恢复了会话也是如此。可以先搜索、筛选或排序列表，逐个检查工作区状态、近期活动、大小、Git 状态和关联的审查请求，再选择要移除的工作区。</p>
 <h2 id="automatic-workspace-cleanup">自动清理工作区</h2>
-<p>在 <strong>Settings → Workspace Cleanup</strong> 中，可以预览符合条件的工作区、启用清理规则、立即执行规则或查看活动。默认不启用规则。请在启用前仔细检查删除预览，匹配的工作区可能在数秒内被删除。清理会删除工作区，目前不支持自动归档。清理活动记录会显示释放的磁盘空间。</p>
-<p>在 <strong>Settings → Workspace Cleanup</strong> 中，还可以开启清除已删除工作区中 Orca、Claude Code 和 Codex 聊天记录的选项。该选项默认关闭。启用时会要求确认，清除范围包括先前已删除的工作区。聊天记录一旦删除便无法恢复。参见<a href="24.html">智能体会话历史</a>。</p>
+<p>在 <strong>Settings → Workspace Cleanup</strong> 中，可以预览符合条件的工作区、启用清理规则、立即执行规则或查看活动。新建的配置默认只启用 <strong>Delete finished bot workspaces</strong>（删除已完成任务的机器人工作区），其他规则均关闭。启用规则前请先预览，Orca 可能在几秒内删除符合条件的工作区。清理会永久删除工作区。清理活动记录会显示释放的磁盘空间。</p>
+<p>在 <strong>Settings → Agents</strong> 中，新建的配置默认开启 <strong>Delete Orca chats with workspaces</strong>（删除工作区时一并删除 Orca 聊天），关闭 <strong>Delete Claude Code and Codex chats with workspaces</strong>（删除工作区时一并删除 Claude Code 和 Codex 聊天）。开启任一选项时，Orca 都会要求确认。即使关闭所有工作区清理规则，自动清理和手动清理仍可能永久删除此前删除工作区时保留下来的聊天记录。参见<a href="24.html">智能体会话历史</a>。</p>
 <p>在项目设置的 <strong>Workspace cleanup → Cleanup rules</strong> 中，可沿用主机的全局规则、对此项目关闭清理或使用自定义规则。自定义规则以全局规则为初始值。改动可能在数秒内生效，且不会显示全局页面的删除确认提示。文件夹项目不参与自动清理。</p>
-<p>在终端运行 <code>orca workspace cleanup preview</code>，可查看当前规则会移除或保留哪些工作区以及原因。<code>orca workspace cleanup run</code> 执行这些规则，<code>orca workspace cleanup report</code> 显示活动记录和下次运行时间。参见 <a href="56.html">CLI 参考</a>。</p>
+<p>在终端运行 <code>orca workspace cleanup preview --json</code> 可查看主机返回的所有记录，不会删除任何内容。纯文本预览会略过不在任何清理规则范围内的工作区。要查看近期活动或执行清理，请参见 <a href="56.html#workspace-cleanup">CLI 参考</a>。</p>
 <h2 id="preserved-branches">保留的分支</h2>
 <p>批量删除工作区（通过侧边栏多选或资源管理器清理）仍会移除磁盘上的文件夹。如果本地分支可能包含未合并的提交，Git 会拒绝删除这些分支。Orca 将保留它们并弹出 <strong>Review N Branches</strong> 等提示。点击提示可查看保留的分支列表，自行选择强制删除哪些、留下哪些。未选中的分支会留在仓库里，工作区文件夹不会恢复。</p>
 <h2 id="multi-repo-project-groups--folder-workspaces">多仓库项目组与文件夹工作区</h2>
@@ -114,7 +114,7 @@ worktree:
 <h2 id="using-plain-git">直接使用 Git</h2>
 <p>每个 Orca 工作树都是真正的 Git 工作树。你可以在其中打开终端，执行 <code>git status</code>、<code>git rebase</code>、<code>git cherry-pick</code> 等任意命令，Orca 下次刷新界面时就会反映这些变动。</p>
 <p>用 <code>git worktree add</code> 自行创建的工作树在主动选择显示之前，一直被视为外部工作树。若仓库隐藏了这些工作树，侧边栏会显示 <strong>hidden worktrees</strong> 卡片。点击卡片打开 <strong>Non-Orca worktrees</strong>，为要显示在侧边栏中的工作树选择 <strong>Show</strong> 即可。</p>
-<p>在 <strong>Settings → General → Workspaces</strong> 中，可针对各类外部工作树来源设置全局默认值，包括 Claude Code 工作树、GSD 工作树、其他位置，以及自己用绝对路径添加的自定义位置。默认值对该主机上现有和将来的工作树都生效。新加的全局自定义根目录最初处于隐藏状态。在项目的 <strong>Non-Orca worktrees</strong> 对话框中，可为项目单独覆盖某一来源的设置，也可恢复全局设置，再搜索并重新显示某个隐藏的工作树。</p>
+<p>在 <strong>Settings → General → Workspaces → Worktrees from other tools</strong> 中，可针对各类外部工作树来源设置全局默认值，包括 Claude Code 工作树、GSD 工作树、其他位置，以及自己用绝对路径添加的自定义位置。默认值对该主机上现有和将来的工作树都生效。新加的全局自定义根目录最初处于隐藏状态。在项目的 <strong>Non-Orca worktrees</strong> 对话框中，可为项目单独覆盖某一来源的设置，也可恢复全局设置，再搜索并重新显示某个隐藏的工作树。</p>
 <blockquote>
 <p>如果在命令行执行 <code>git worktree remove</code>，Orca 下次刷新该仓库时会检测到变化并清理自身状态。</p>
 </blockquote>

@@ -3,7 +3,7 @@
 > [!NOTE]
 > 本文档由 AI 翻译，属于非官方简体中文译本，可能存在误译或更新延迟。**具体细节以 [Orca 官方英文手册](https://orca.dev/docs) 为准。**
 
-根据 [Orca 官方文档](https://orca.dev/docs) 翻译，收录截至 2026-12-30 的全部 75 页，按官方导航顺序排列。
+根据 [Orca 官方文档](https://orca.dev/docs) 翻译，收录截至 2026-12-31 的全部 75 页，按官方导航顺序排列。
 
 用浏览器打开 [index.html](index.html) 即可离线阅读和全文搜索。也可以在下面选择 Markdown 章节。
 
@@ -13,23 +13,32 @@
 
 <!-- latest-update -->
 
-**2026-12-30 · 更新 GLM-5.4 配置，补充机器人任务分派、聊天快捷键和统一侧边栏说明**
+**2026-12-31 · 补充跨工作区拖放、工作区清理规则和 Linux 服务器安装说明**
 
-- 更新 [工作树](docs/05-工作树.md)。按当前界面将工作树共享路径选项名称统一为 Worktree shared paths。
-- 更新 [orca.yaml 与 .worktreeinclude](docs/07-orca.yaml与.worktreeinclude.md)。更新共享路径对照表中的 Worktree shared paths 选项名称，方便与项目设置核对。
-- 更新 [会话恢复](docs/11-会话恢复.md)。更新完全退出说明中的终端会话管理入口，可在 Manage sessions 中找到 Kill all sessions。
-- 更新 [在 Orca 中使用 Claude Code](docs/14-在Orca中使用ClaudeCode.md)。说明如何用 Claude CLI subagent shortcuts 开关控制主终端中的子智能体导航。
-- 更新 [如何在 Orca 中使用 GLM-5.4](docs/15-如何在Orca中使用GLM-5.2.md)。将配置示例升级到 GLM-5.4，补充 Claude Code 的服务地址、认证变量及推理强度映射，更新其他命令行工具中的模型 ID。
-- 更新 [在 Orca 中使用 Codex](docs/16-在Orca中使用Codex.md)。更新 Codex 终端独立服务器开关名称，说明如何改用共享服务器。
-- 更新 [聊天界面（原生聊天）](docs/22-聊天界面（原生聊天）.md)。补充用 Shift+↑ 和 Shift+↓ 切换推理强度的操作，更新额度重置后自动续接和聊天命名选项。
-- 更新 [用量与速率限制跟踪](docs/26-用量与速率限制跟踪.md)。补全状态栏中切换已用和剩余百分比的设置路径，可在 Usage percentages 中调整。
-- 更新 [差异查看器](docs/28-差异查看器.md)。更新差异视图自动换行的设置路径，现位于 Editor and diffs 的 Diffs 分组。
-- 更新 [Monaco 编辑器与自动保存](docs/35-Monaco编辑器与自动保存.md)。更新末尾换行、换行符、格式化、Vim 键位、Git blame、自动换行、代码缩略图和字体的设置入口。
-- 更新 [工作树专属浏览器](docs/39-工作树专属浏览器.md)。将浏览器扩展入口更新为 Browser & computer use 下的 Extensions，移除重启 Orca 的旧步骤。
-- 更新 [机器人快速入门](docs/45-机器人快速入门.md)。说明如何让机器人自行处理代码、调整任务跟踪，以及怎样从电脑或手机将 GitHub、GitLab、Linear 和 Jira 任务发给机器人。
-- 更新 [终端](docs/50-终端.md)。更新远程输入预测和会话管理的选项名称，说明如何在各平台关闭单击链接时弹出的操作菜单。
-- 更新 [设置参考](docs/71-设置参考.md)。新增统一侧边栏的实验选项说明，更新编辑器、浏览器扩展、终端、聊天和工作树的设置名称及分组。
-- 更新 [隐私与遥测](docs/73-隐私与遥测.md)。说明统一侧边栏会记录哪些模式选择和列表显示事件，以及不会收集的标题、消息和工作区名称。
+- 更新 [安装](docs/02-安装.md)。选择 Install 后会在后台下载更新，点击 Restart to Update 才会重启并安装。
+- 更新 [工作树](docs/05-工作树.md)。说明新配置默认清理已完成任务的机器人工作区，并提醒即使关闭所有工作区清理规则，仍可能清除已删除工作区的聊天记录。
+- 更新 [orca.yaml 与 .worktreeinclude](docs/07-orca.yaml与.worktreeinclude.md)。明确在 .worktreeinclude 中，否定模式无法排除按字面指定且已被 Git 忽略的路径。
+- 更新 [标签页、窗格与分屏布局](docs/09-标签页、窗格与分屏布局.md)。介绍如何在同一主机的工作区之间拖放标签页和窗格，并说明终端进程、浏览器页面和未保存文件的处理方式。
+- 更新 [会话恢复](docs/11-会话恢复.md)。更新 Quit Completely... 菜单项的名称，并说明完全退出后哪些终端会话不会恢复。
+- 更新 [快速打开与跳转面板](docs/12-快速打开与跳转面板.md)。说明如何在 Keyboard shortcuts 中查找综合搜索快捷键，并标出默认搜索引擎的英文设置名。
+- 更新 [热切换 Codex 账号](docs/18-热切换Codex账号.md)。添加 Codex 账号时，点击 Add Codex account 即可在浏览器中登录。
+- 更新 [Antigravity 账号](docs/20-Antigravity账号.md)。保存和切换 Antigravity 账号的按钮分别改为 Save 和 Switch。
+- 更新 [聊天界面（原生聊天）](docs/22-聊天界面（原生聊天）.md)。介绍如何在两秒内连按两次 Esc 停止智能体、控制 Shell 变量共享，以及隐藏或恢复聊天中的 MCP 应用。
+- 更新 [智能体会话历史](docs/24-智能体会话历史.md)。介绍新用户默认开启的统一侧边栏，以及如何切换视图、暂时搁置对话串或将其标记为已完成。
+- 更新 [智能体休眠](docs/25-智能体休眠.md)。说明如何用 Put idle agents to sleep 开启休眠，并用 Sleep after 设置空闲等待时间。
+- 更新 [用量与速率限制跟踪](docs/26-用量与速率限制跟踪.md)。补全 OpenCode Go 会话 Cookie 的设置路径，更新 Copilot 点数和账号管理入口的名称。
+- 更新 [差异查看器](docs/28-差异查看器.md)。在差异编辑器的操作菜单中选择 Collapse unchanged lines，可折叠连续的未改动行。
+- 更新 [工作树专属浏览器](docs/39-工作树专属浏览器.md)。补全内存节省、链接打开方式和密码管理的设置路径，更新 SSH 工作区与标注工具的名称。
+- 更新 [设计模式](docs/40-设计模式.md)。说明如何从浏览器工具栏的 Annotate, grab or draw 进入设计模式并切换工具。
+- 更新 [浏览器配置](docs/41-浏览器配置.md)。说明如何在 Session & cookies 中刷新已导入的站点，或清除当前配置的全部 Cookie。
+- 更新 [机器人的安全性](docs/49-机器人的安全性.md)。说明如何从机器人的提问名单中移除人员，事件自动化和 Webhook 仍需另行暂停。
+- 更新 [终端](docs/50-终端.md)。更新远程终端输入预测和自定义 Shell 的设置路径，分别位于 Terminal interaction 和 Terminal shell。
+- 更新 [远程 Orca 服务器](docs/53-远程Orca服务器.md)。新增 Linux 独立服务器的安装脚本、版本指定方法和启动配对步骤，说明哪些服务器仍需手动更新。
+- 更新 [Orca CLI 命令参考](docs/56-OrcaCLI命令参考.md)。新增 cleanup rules 用法，说明如何用 JSON 查看完整预览，并提醒执行清理可能永久删除聊天记录。
+- 更新 [多智能体编排](docs/57-多智能体编排.md)。移除启用编排开关的旧步骤，说明编排面板和开关暂不可用，以及如何确认 CLI 已连接 Orca。
+- 更新 [使用设计模式修复界面缺陷](docs/69-使用设计模式修复界面缺陷.md)。更新修复界面缺陷教程中的标注入口，使用 Annotate, grab or draw 选取页面元素。
+- 更新 [设置参考](docs/71-设置参考.md)。补充统一侧边栏的默认状态、智能体加载动画和 chat.showToolApps 配置，更新账号、终端、浏览器和听写等设置名称。
+- 更新 [隐私与遥测](docs/73-隐私与遥测.md)。说明托管智能体更新和 Codex 终端恢复的采样范围，补充窗格按钮操作和 Antigravity 登录时记录的信息。
 
 <!-- /latest-update -->
 

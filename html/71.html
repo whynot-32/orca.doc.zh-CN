@@ -33,7 +33,7 @@
 <ul>
 <li><strong>Command line</strong>（命令行）。注册应用自带的命令行工具，供 shell 和智能体使用。</li>
 <li><strong>Update behavior</strong>（更新行为）。在 <strong>General → Updates</strong> 中选择 <strong>Off</strong>（关闭）、<strong>Check</strong>（检查）或 <strong>Install</strong>（安装）。已有安装默认使用 Check。Install 会自动下载、安装并重启。Off 停止后台检查，团队策略允许时仍可手动检查。参见<a href="02.html#updates">安装 → 更新</a>。</li>
-<li><strong>Updates</strong>（更新）。检查并安装更新。<strong>Update Delay</strong> 可指定新版本发布后等多久才推送更新。可选 None（不延迟，默认）、1、3、7、14 或 30 天。暂缓的更新会显示可用时间，选择 <strong>Skip Delay Once</strong> 可以跳过本次等待，直接检查。若延迟 14 天或 30 天，某些版本可能等不到延迟期满就已经从更新源中移除。按住修饰键点击 <strong>Check for Updates</strong> 可使用下列操作。</li>
+<li><strong>Updates</strong>（更新）。检查并安装更新。<strong>Update delay</strong> 可指定新版本发布后等多久才推送更新。可选 None（不延迟，默认）、1、3、7、14 或 30 天。暂缓的更新会显示可用时间，选择 <strong>Skip delay</strong> 可以跳过等待，直接检查。若延迟 14 天或 30 天，某些版本可能等不到延迟期满就已经从更新源中移除。按住修饰键点击 <strong>Check for Updates</strong> 可使用下列操作。</li>
 </ul>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -73,11 +73,11 @@
 </ul>
 <h2 id="appearance">外观</h2>
 <ul>
-<li><strong>Sidebar sections</strong>（侧边栏分区）。显示或隐藏 Projects（项目）、Bots（机器人）和 Threads（讨论串）。Threads 为实验性功能，默认关闭。必须至少保留一个可见分区。拖动 Threads 分区或较长的 Bots 列表，可为其分配更多空间。</li>
+<li><strong>Sidebar sections</strong>（侧边栏分区）。显示或隐藏 Projects（项目）和 Bots（机器人）。关闭统一侧边栏后，还可以显示或隐藏实验性的 Threads（对话串）分区。必须至少保留一个可见分区。拖动 Threads 分区或较长的 Bots 列表，可为其分配更多空间。</li>
 <li>主题、强调色和界面密度。可在主题选择器中按名称搜索。已安装的插件可向选择器添加应用和终端主题，应用主题也可能同时提供配套的终端配色。</li>
 <li><strong>Interface font</strong>（界面字体）。设置用户界面使用的字体。</li>
 <li><strong>Minimize to tray on close</strong>（关闭时最小化到托盘）。在 Windows 和 Linux 上，关闭窗口后让 Orca 继续在系统托盘中运行。如果 Linux 上的 Orca 无法确认有托盘宿主可用，就会改为最小化窗口。</li>
-<li>状态栏各项的显示开关，包括 <strong>Resource Manager</strong>（资源管理器）。可以查看 CPU、内存和会话，控制守护进程，扫描工作区磁盘占用。如果项目位于已配对的 Orca 服务器上，该服务器的进程会列在相应服务器名称下。</li>
+<li>状态栏各项的显示开关，包括 <strong>Resource manager</strong>（资源管理器）。可以查看 CPU、内存和会话，控制守护进程，扫描工作区磁盘占用。如果项目位于已配对的 Orca 服务器上，该服务器的进程会列在相应服务器名称下。</li>
 <li><strong>Usage percentages</strong>（用量百分比）。在状态栏的服务商列表中，可选择显示 <strong>% used</strong>（已用百分比）或 <strong>% remaining</strong>（剩余百分比）。若之前未选择过视图，列表默认使用较短的 <strong>Compact</strong>（紧凑）视图，也可从同一选择器切换到 <strong>Detailed</strong>（详细）视图。</li>
 <li>App Icon（应用图标）。在 Classic（经典）、Watercolor（水彩）和 Blue（蓝色）之间切换，改变程序坞和窗口切换器中显示的图标。</li>
 <li><strong>Language</strong>（语言）。位于 Interface（界面）主要控件区，可以选择 System（跟随操作系统）、English、中文（简体）、繁體中文（台灣）、한국어、日本語、Español、Français、Português (Brasil)、Русский、Türkçe 或 Deutsch。设置搜索还会匹配各语言中表示“语言”的词（语言 / 語言 / 언어 / 言語 / Idioma / Langue / Язык / Dil / Sprache），因此在界面仍为英文时也能轻松找到 Language。</li>
@@ -98,7 +98,7 @@
 <li>默认基准引用的解析方式。</li>
 <li>提交签名选项。</li>
 <li>外部 Git 工具使用的编辑器。</li>
-<li>Auto-Rename Branch From Work（根据工作内容自动重命名分支）。智能体开始工作后，重命名由 Orca 自动以海洋生物命名的分支。</li>
+<li><strong>Automatically rename branches and worktrees</strong>（自动重命名分支和工作树）。智能体开始工作后，重命名由 Orca 自动以海洋生物命名的分支。</li>
 <li><strong>GitHub API budget</strong>（GitHub API 配额）。通过本地 <code>gh</code> CLI 获取剩余的 REST（core）、Search 和 GraphQL 配额。当 PR 检查或 Tasks 停止刷新时，此项很有帮助。若数字看似正常，但 GitHub 仍对实时调用限流，请参见<a href="75.html">排查 GitHub 错误</a>。</li>
 </ul>
 <h2 id="terminal">终端</h2>
@@ -110,7 +110,7 @@
 <li>在 macOS 日文键盘上，将 JIS 日元符号（¥）映射为反斜杠（\）。</li>
 <li><strong>Terminal shell / Default shell</strong>（终端 shell / 默认 shell）。选择新建本地终端标签页的默认 shell。留空则使用系统默认值，在 Windows 上还可选择 PowerShell、命令提示符或 WSL（如果可用）。对于自定义 Unix shell，打开 <strong>Advanced → Shell arguments / Custom args</strong>，可保留 <strong>-l (default)</strong> 或每行输入一个替代参数（留空表示不传参数）。参见<a href="50.html#macos-and-linux-shell">启动文件与参数限制</a>。</li>
 <li><strong>Predict typing in remote terminals</strong>（预测远程终端中的输入）。启用后，可在远程主机回显之前先显示预测的输入内容。可选 Auto（自动）或 Always（始终），也可为每台主机单独覆盖模式，并设置预测文字样式。参见<a href="50.html#predictive-typing-on-remote-terminals">预测输入</a>。</li>
-<li><strong>Running terminal limit</strong>（运行中的终端数量上限）。在 <strong>Advanced</strong> 下按电脑分别设置。默认值为系统终端上限的一半，最多 4096。如果 Orca 无法读取系统上限，默认使用 256。修改后不会关闭正在运行的终端。更新后请新开终端以使用新的终端宿主程序。旧版远程服务器须先更新才能修改上限。</li>
+<li><strong>Maximum running terminals</strong>（运行中的终端数量上限）。在 <strong>Advanced</strong> 下按电脑分别设置。默认值为系统终端上限的一半，最多 4096。如果 Orca 无法读取系统上限，默认使用 256。修改后不会关闭正在运行的终端。更新后请新开终端以使用新的终端宿主程序。旧版远程服务器须先更新才能修改上限。</li>
 <li><strong>Allow clipboard writes (OSC 52)</strong>（允许写入剪贴板）。<strong>默认开启</strong>。允许 Zellij、tmux、Neovim、fzf、Grok 等程序通过伪终端（PTY）写入系统剪贴板，SSH 连接也适用。如果希望沿用原来的限制，请关闭此项。</li>
 </ul>
 <h2 id="quick-commands">快捷命令</h2>
@@ -123,11 +123,11 @@
 <ul>
 <li>Installed agents（已安装的智能体）。启用或禁用已检测到的 CLI，让启动菜单只显示你想使用的工具。</li>
 <li><strong>Default agent</strong>（默认智能体）。在 <strong>New agents</strong> 下为选定主机的新会话选择 Auto（自动）、Blank Terminal（空白终端）或某个已安装的智能体。</li>
-<li><strong>Check for agent CLI updates</strong>（检查智能体 CLI 更新）。单独控制定期检查智能体 CLI 更新的行为，与 Orca 本身的更新分开。默认开启。</li>
-<li><strong>Agent CLI auto-updates</strong>（自动更新智能体 CLI）。默认情况下，在 macOS 和 Linux 上，Orca 会在 Claude 空闲时为原生安装的 Claude Code 安装更新。对其他智能体或安装方式只提供提醒。以你保存的选择和团队策略为准，也可在设置中切换到仅提醒模式。</li>
+<li><strong>Agent CLI updates</strong>（检查智能体 CLI 更新）。单独控制定期检查智能体 CLI 更新的行为，与 Orca 本身的更新分开。默认开启。</li>
+<li><strong>Auto-update</strong>（自动更新智能体 CLI）。默认情况下，在 macOS 和 Linux 上，Orca 会在 Claude 空闲时为原生安装的 Claude Code 安装更新。对其他智能体或安装方式只提供提醒。以你保存的选择和团队策略为准，也可在设置中切换到仅提醒模式。</li>
 <li><strong>Per-agent launch defaults</strong>（各智能体的默认启动设置）。可覆盖智能体的可执行文件路径或名称，编辑其默认 <strong>Command</strong>（命令）、<strong>Arguments</strong>（参数）和环境。原生结构化聊天使用相同的已保存命令和参数。这些启动设置在工作区所属主机上编辑，因此远程或 SSH 工作区会使用实际运行工作区的机器上的设置。</li>
 <li><strong>Agent permissions</strong>（智能体权限）。为新的终端和结构化聊天会话选择 <strong>Manual</strong>（手动）、<strong>Auto</strong>（自动）或 <strong>Yolo</strong>。<strong>Auto</strong> 允许支持这一模式的智能体（Claude、Claude Agent Teams 和 Codex）自行批准常规操作。选择该模式后，请在 <strong>Other agents</strong> 中为不支持 Auto 的智能体设置 Manual 或 Yolo。已有聊天保留当前模式。自定义了启动参数的智能体也不会改变，直到你用预设替换这些参数。</li>
-<li><strong>Folder trust</strong>（文件夹信任）。默认开启，让编程智能体在你添加的仓库中启动时，免去逐个确认是否信任文件夹的提示。若要在不受信任的仓库中启动智能体，请先在这里全局关闭此选项，或在该仓库设置中选择 <strong>Let each agent ask</strong>，让每个智能体自行询问。参见<a href="16.html">在 Orca 中使用 Codex</a>和<a href="13.html">支持的智能体</a>。</li>
+<li><strong>Automatically trust folders for agents</strong>（自动为智能体信任文件夹）。默认开启，让编程智能体在你添加的仓库中启动时，免去逐个确认是否信任文件夹的提示。若要在不受信任的仓库中启动智能体，请先在这里全局关闭此选项，或在该仓库设置中选择 <strong>Let each agent ask</strong>，让每个智能体自行询问。参见<a href="16.html">在 Orca 中使用 Codex</a>和<a href="13.html">支持的智能体</a>。</li>
 <li><strong>Share Codex history across accounts</strong>（跨账号共享 Codex 历史记录）。默认开启。切回系统默认账号时，Orca 托管账号的历史记录也会出现在 <code>~/.codex</code>。账号会在下次启动前迁移到共享对话存储，因此首次启动可能较慢，繁忙账号会稍后迁移。关闭共享会保留已有的共享历史。在开启共享期间开始的长对话，需要再次启用共享才能恢复。旧版 SSH 或 WSL 主机需更新后才能使用此设置。</li>
 <li><strong>Separate server per Codex terminal</strong>（每个 Codex 终端使用独立服务器）。<strong>默认开启</strong>。确保 Orca 正确显示 Codex 标签页的状态并正确关闭相应标签页。若要使用 Codex 的共享服务器及其智能体概览，请关闭此项。设置对新终端生效。当你自行启动的 Codex 与其他会话共用服务器时，配套的 <strong>Warn about shared Codex servers</strong> 选项会发出提示。参见<a href="16.html">在 Orca 中使用 Codex</a>。</li>
 <li>按智能体分别配置启动钩子。</li>
@@ -143,31 +143,31 @@
 <h2 id="ai-provider-accounts">AI 服务商账号</h2>
 <ul>
 <li>可按服务商保存账号，支持 Claude、Codex、OpenCode、Devin、Antigravity 和 GLM Coding Plan。未保存账号时，Orca 使用现有的登录信息。可在服务商的账号列表中搜索，并通过活跃徽标找到当前账号。在 Linux 上，若保存的凭据未能加密，这里会显示警告。</li>
-<li><strong>Claude</strong> 和 <strong>Codex</strong>。点击 <strong>Add Account</strong> 可登录一个独立隔离的账号。切换后对新会话生效。每个 Claude 账号都有自己的配置文件夹。如果默认浏览器已登录另一个 Claude 邮箱，添加账号时可选择 <strong>Copy sign-in link instead</strong> 来复制登录链接。参见<a href="18.html">热切换 Codex 账号</a>。</li>
-<li><strong>Antigravity</strong>。使用 <strong>Save current account</strong> 记住当前 <code>agy</code> 登录信息，再用 <strong>Select</strong> 将本机共享的 <code>agy</code> 登录信息切换回该账号。此功能仅支持切换，无法让多个账号并行运行。通过 Google 登录时，Antigravity 聊天和命令行使用同一个 <code>agy</code> 账号。Antigravity 所在行还会显示聊天运行时的安装状态，并允许你在该主机上安装或移除运行时。参见 <a href="20.html">Antigravity 账号</a>。</li>
+<li><strong>Claude</strong> 和 <strong>Codex</strong>。点击 <strong>Add Claude account</strong> 或 <strong>Add Codex account</strong> 可登录一个独立隔离的账号。切换后对新会话生效。每个 Claude 账号都有自己的配置文件夹。如果默认浏览器已登录另一个 Claude 邮箱，添加账号时可选择 <strong>Copy sign-in link instead</strong> 来复制登录链接。参见<a href="18.html">热切换 Codex 账号</a>。</li>
+<li><strong>Antigravity</strong>。使用 <strong>Save</strong> 记住当前 <code>agy</code> 登录信息，再用 <strong>Switch</strong> 将本机共享的 <code>agy</code> 登录信息切换回该账号。此功能仅支持切换，无法让多个账号并行运行。通过 Google 登录时，Antigravity 聊天和命令行使用同一个 <code>agy</code> 账号。Antigravity 所在行还会显示聊天运行时的安装状态，并允许你在该主机上安装或移除运行时。参见 <a href="20.html">Antigravity 账号</a>。</li>
 <li><strong>Automatic account switching</strong>（自动切换账号）。在 <strong>Accounts</strong> 下开启 <strong>Switch accounts automatically</strong> 并确认。当智能体达到已确认的用量上限时，Orca 会在该主机上选中下一个符合条件的已保存账号，并可通过它重新启动符合条件的 Codex 终端和执行者。参见<a href="26.html">用量跟踪</a>。</li>
 <li><strong>OpenCode Go session cookie</strong>。要显示 Go 的速率限制，需要提供 <code>opencode.ai</code> 完整的 Cookie 请求头，其中包含 <code>__Host-console_session</code>。仅提供 <code>auth</code> Cookie 不够。</li>
 </ul>
 <h2 id="browser">浏览器</h2>
 <ul>
 <li>配置文件（参见<a href="41.html">浏览器使用配置</a>）。</li>
-<li><strong>密码管理器</strong>。启用、管理或导入已保存的登录信息，参见<a href="39.html#password-manager">密码管理器</a>。</li>
+<li><strong>Passwords</strong>（密码）。启用、管理或导入已保存的登录信息，参见<a href="39.html#password-manager">密码管理器</a>。</li>
 <li><strong>Extensions</strong>（扩展）。在本地浏览器配置文件中启用 Chrome 网上应用店的扩展。参见<a href="39.html#chrome-extensions">工作树专属浏览器 → Chrome 扩展</a>。</li>
-<li>Default Zoom（默认缩放）。用于新打开的浏览器标签页。使用 Cmd 加滚轮对单个标签页所做的调整会单独保存。</li>
+<li><strong>Default zoom</strong>（默认缩放）。用于新打开的浏览器标签页。使用 Cmd 加滚轮对单个标签页所做的调整会单独保存。</li>
 <li>设计模式的默认设置。</li>
 <li>按需启用开发者工具。</li>
 <li><strong>Remote server workspaces</strong>（远程服务器工作区）。选择 <strong>This device</strong> 可在本机桌面渲染已配对运行时的新浏览器页面，选择 <strong>Server (streamed)</strong> 则在服务器端渲染并以流式方式传回。流量始终经过远程服务器，选项仅对新页面生效。参见<a href="39.html#remote-workspaces">工作树专属浏览器 → 远程工作区</a>。</li>
-<li><strong>Browse through SSH workspace hosts</strong>（通过 SSH 工作区主机浏览）。让浏览器流量和 DNS 请求经过各工作区的 SSH 主机。关闭后从本设备直接浏览。</li>
+<li><strong>SSH workspaces</strong>（SSH 工作区）。让浏览器流量和 DNS 请求经过各工作区的 SSH 主机。关闭后从本设备直接浏览。</li>
 <li><strong>Link routing</strong>（链接打开方式）。选择用 Orca 浏览器还是系统浏览器打开来自终端、Markdown 和编辑器的 HTTP(S) 链接。子选项 <strong>Hold Shift…</strong> 允许按住 Shift 临时反转本次点击的默认打开方式（<code>⇧⌘-click</code> / <code>Shift+Ctrl+click</code>）。参见<a href="39.html#link-routing">工作树专属浏览器</a>。</li>
 <li><strong>File and URL link clicks</strong>（文件和网址链接的点击行为）。选择直接点击 URL 时打开操作菜单、直接打开链接，还是要求按住修饰键。还可单独配置鼠标中键点击 URL 的行为。</li>
-<li><strong>Default Search Engine</strong>（默认搜索引擎）。在浏览器地址栏或<a href="12.html#new-tab-omnibox">新标签页综合搜索框</a>中输入非 URL 文本时使用。</li>
+<li><strong>Default search engine</strong>（默认搜索引擎）。在浏览器地址栏或<a href="12.html#new-tab-omnibox">新标签页综合搜索框</a>中输入非 URL 文本时使用。</li>
 </ul>
 <h2 id="artifacts">共享文件（Artifacts）</h2>
 <ul>
 <li><strong>Orca account</strong>（Orca 账号）。登录后即可发布和管理共享文件，采用与 Orca Relay 相同的账号体系。</li>
 <li><strong>Allow publishing public artifact links</strong>（允许发布公开的文件链接）。<strong>新配置默认开启</strong>，在引入该默认值之前创建的配置会保留原设置。此开关对整台设备生效。开启后，你、智能体和本机上的 <code>orca</code> CLI 都能上传不超过 <strong>10 MiB</strong> 的 HTML 或 Markdown 文件，并生成公开查看链接。关闭不会删除现有链接。</li>
-<li><strong>Show Artifacts</strong>（显示共享文件）或侧边栏快捷入口。打开 Artifacts 列表，可以搜索、预览、复制或删除当前账号拥有的链接。使用筛选器和可排序的列查找文件，也可多选进行批量删除。</li>
-<li><strong>Ask Before Deleting Artifacts</strong>（删除共享文件前询问）。可选择在使公开链接失效前要求确认。</li>
+<li><strong>Show artifacts button</strong>（显示共享文件按钮）或侧边栏快捷入口。打开 Artifacts 列表，可以搜索、预览、复制或删除当前账号拥有的链接。使用筛选器和可排序的列查找文件，也可多选进行批量删除。</li>
+<li><strong>Deleting an artifact</strong>（删除共享文件）。在 <strong>General → Confirmations</strong>（常规 → 确认）中，可设置是否在公开链接失效前要求确认。</li>
 <li>在已打开的本地 HTML 页面或 Markdown 编辑器中选择 <strong>Share as artifact</strong> 来共享文件，也可使用 <code>orca artifacts …</code>。参见 <a href="56.html#artifacts">CLI 参考 → 共享文件</a>。</li>
 </ul>
 <h2 id="integrations">集成</h2>
@@ -181,7 +181,7 @@
 <h2 id="notifications">通知</h2>
 <ul>
 <li>在设置的主机选择器中选择已配对的服务器，查看并修改它为其智能体和终端发送的通知，包括手机推送。旧版服务器必须先更新才能修改这些开关。本地声音和按机器配置的控件作用于本机。参见<a href="64.html#per-machine">通知与收件箱</a>。</li>
-<li>智能体完成通知，包括系统通知、声音和状态提示按钮。</li>
+<li><strong>Agent task complete</strong>（智能体任务完成）。可选择系统通知、提示音或状态提示按钮。</li>
 <li>为不同类别的桌面通知自定义提示音。</li>
 <li><strong>Machines</strong>（机器）。选择哪些机器可以在本机显示通知，包括本机、SSH 目标主机和已配对的 Orca 服务器。已配对服务器的开关也会控制通过它接入的工作。新添加的机器仍会发送通知。参见<a href="64.html#per-machine">通知与收件箱</a>。</li>
 <li>PR 检查失败提醒。</li>
@@ -189,13 +189,13 @@
 </ul>
 <h2 id="voice">语音</h2>
 <ul>
-<li><strong>Enable Voice Dictation / Set up</strong>（启用语音听写 / 设置）。需要麦克风权限，macOS 可能会打开“隐私与安全性”。如果尚未选中可用模型，Voice 会根据你的语言推荐本地模型。点击 <strong>Set up</strong> 即可选择并下载该模型、申请麦克风权限并启用听写。已下载的本地模型可能需要更新。依赖离线听写之前，请从语音设置或听写悬浮条启动更新。</li>
+<li><strong>Dictation</strong>（听写）。需要麦克风权限，macOS 可能会打开“隐私与安全性”。如果尚未选中可用模型，Voice 会根据你的语言推荐本地模型。点击 <strong>Set up</strong> 即可选择并下载该模型、申请麦克风权限并启用听写。已下载的本地模型可能需要更新。依赖离线听写之前，请从语音设置或听写悬浮条启动更新。</li>
 <li><strong>Microphone</strong>（麦克风）。选择听写使用的输入设备。默认使用系统麦克风。如果不想沿用操作系统的默认选择，可指定其他设备（例如耳麦）。如果选中的麦克风被拔出或无法找到，Orca 会回退到系统默认设备，同时显示一条不打断操作的提示。</li>
 <li><strong>Test</strong>（测试）。用麦克风录一段音频并回放。语音模型就绪后，Orca 还会显示转写文本。</li>
-<li><strong>Stop After Silence</strong>（静默后停止）。在 Voice → Input 下，可选 30 秒、1 分钟、2 分钟或 Off（关闭）。停止听写时，Orca 会保留已经识别到的文字。</li>
-<li><strong>Dictation mode</strong>（听写模式）。可选 <strong>Toggle</strong>（按快捷键开始或停止）、<strong>Hold</strong>（按住快捷键说话）或 <strong>Auto</strong>（长按说话，短按切换开关）。</li>
-<li><strong>Dictation language</strong>（听写语言）。选择 Whisper、SenseVoice 和 OpenAI 听写模型使用的语言。</li>
-<li><strong>Speech Model</strong>（语音模型）。下载或选择设备端模型，也可粘贴 API 密钥后使用 OpenAI 云端模型。
+<li><strong>Stop after silence</strong>（静默后停止）。在 Voice → Input 下，可选 30 秒、1 分钟、2 分钟或 Off（关闭）。停止听写时，Orca 会保留已经识别到的文字。</li>
+<li><strong>Mode</strong>（听写模式）。可选 <strong>Toggle</strong>（按快捷键开始或停止）、<strong>Hold</strong>（按住快捷键说话）或 <strong>Auto</strong>（长按说话，短按切换开关）。</li>
+<li><strong>Language</strong>（听写语言）。选择 Whisper、SenseVoice 和 OpenAI 听写模型使用的语言。</li>
+<li><strong>Speech model</strong>（语音模型）。下载或选择设备端模型，也可粘贴 API 密钥后使用 OpenAI 云端模型。
 <ul>
 <li><strong>Parakeet TDT v3</strong>（推荐）。离线识别多种欧洲语言。</li>
 <li><strong>Parakeet TDT v2</strong>。支持英语，速度更快。</li>
@@ -210,7 +210,7 @@
 </ul>
 </li>
 <li>还可配置兼容 OpenAI 的转写服务，选择设备端模型是否使用 GPU，添加个人或仓库专用词汇，以及去除口头填充词。</li>
-<li>启用语音后，Orca 会在首次听写前预加载设备端语音模型。通过 <strong>Unload Speech Model</strong> 可选择何时释放这部分内存。</li>
+<li>启用语音后，Orca 会在首次听写前预加载设备端语音模型。在 <strong>Keep model loaded</strong>（保持模型加载）中可选择何时释放这部分内存。</li>
 <li><strong>AI cleanup</strong>（AI 文本整理）是可选功能，默认关闭。它可以在插入文字前修正标点、处理说话过程中的口头更正。将听写文本、词汇表和指令发送给你选择的智能体之前，会先征求同意。如果整理失败或超时，Orca 会插入原始文字。</li>
 <li>听写期间，悬浮条会显示已确认和待确认的文字，并提供完成或取消按钮（在切换模式下，工具提示还会显示听写快捷键）。设备端听写会在你停顿时分段插入文字。若转写失败，可以对同一段录音重试。听写期间按 Enter 或点击 Send 时，应用会等文字就绪再发送。使用 Toggle 或 Auto 模式时，还可向<a href="39.html">浏览器</a>中当前获得焦点的输入框听写。Hold 模式无法在网页内检测按键松开操作。</li>
 </ul>
@@ -254,9 +254,9 @@
 </ul>
 <h2 id="floating-workspace">浮动工作区</h2>
 <ul>
-<li><strong>Enable Floating Workspace</strong>（启用浮动工作区）。为<strong>不依附于</strong>仓库工作树的终端、浏览器和 Markdown 标签页提供一个全局界面。可像在普通工作区里一样使用多行标签页和拆分窗格。</li>
-<li><strong>Terminal Directory</strong>（终端目录）。新建浮动终端标签页时使用的起始目录（<code>~</code> 表示主目录）。</li>
-<li><strong>Toggle Button Location</strong>（切换按钮位置）。设置浮动工作区切换按钮的显示位置。无论按钮放在哪里，快捷键都有效。</li>
+<li><strong>Enable floating workspace</strong>（启用浮动工作区）。为<strong>不依附于</strong>仓库工作树的终端、浏览器和 Markdown 标签页提供一个全局界面。可像在普通工作区里一样使用多行标签页和拆分窗格。</li>
+<li><strong>Terminal directory</strong>（终端目录）。新建浮动终端标签页时使用的起始目录（<code>~</code> 表示主目录）。</li>
+<li><strong>Toggle button location</strong>（切换按钮位置）。设置浮动工作区切换按钮的显示位置。无论按钮放在哪里，快捷键都有效。</li>
 </ul>
 <h2 id="plugins">插件</h2>
 <ul>
@@ -266,10 +266,11 @@
 </ul>
 <h2 id="experimental">实验性功能</h2>
 <ul>
-<li><strong>Unified sidebar</strong>（统一侧边栏）。默认关闭。开启后，对话串和工作区会显示在同一个列表中，取代独立的 <strong>Threads</strong>（对话串）分区。点击 <strong>New</strong>（新建）打开起始页，无须先选择项目就能开始聊天。</li>
-<li><a href="65.html">动态页面</a>，以类似 Slack 的工作树动态流显示智能体事件。</li>
+<li><strong>Unified sidebar</strong>（统一侧边栏）。对话串和工作区显示在同一个列表中，可在 <strong>Threads</strong>（对话串）和 <strong>Workspaces</strong>（工作区）两种视图之间切换。点击 <strong>New</strong>（新建）打开起始页，无须先选择项目就能开始聊天。统一侧边栏取代了独立的 Threads 分区，新用户默认开启。参见<a href="24.html#threads-view">对话串视图</a>。</li>
+<li><strong>New agent loader</strong>（新版智能体加载动画）。智能体工作时显示移动的圆点。关闭后改用旋转的圆环。</li>
+<li><a href="65.html">Activity Center（动态中心）</a>，以类似 Slack 的工作树动态流显示智能体事件。</li>
 <li>精简工作树卡片。在这项仍处于实验阶段的布局中，隐藏侧边栏卡片中多余的第二行。</li>
-<li><a href="25.html">智能体休眠</a>，暂停空闲的后台智能体，重新打开时自动恢复。</li>
+<li><a href="25.html">Put idle agents to sleep（让空闲智能体休眠）</a>，暂停空闲的后台智能体，重新打开时自动恢复。</li>
 <li><strong>Agent Dashboard</strong>（智能体仪表板）。新用户已无法启用。只有此前开启过且仍在使用时，这里才会显示开关。看板按 Needs You（需要你处理）、Working（工作中）、Done（已完成）和可选的 Idle（空闲）分类显示智能体。支持搜索，可按项目、工作区和 PR 筛选，并能在当前窗口内或独立窗口中打开。<strong>Show idle agents</strong> 位于仪表板自身的看板设置控件中。参见<a href="10.html#agent-dashboard">智能体与会话</a>。</li>
 <li><strong>Cloud VM</strong>（云虚拟机）。为仓库定义的按需环境（云沙盒、虚拟机或本地 Docker）显示设置控件和工作区的 <strong>Run on</strong> 目标。设置指南和环境方案安装入口都在此实验性开关下。参见 <a href="51.html#4-cloud-vms-per-workspace-environments">Orca 的运行方式</a>。</li>
 <li>这些功能尚未稳定，行为可能发生变化。</li>
@@ -888,6 +889,11 @@
 </tr>
 <tr>
 <td><code>chat.showOpenedPullRequests</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>chat.showToolApps</code></td>
 <td><code>true</code>, <code>false</code></td>
 <td><code>true</code></td>
 </tr>

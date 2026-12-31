@@ -25,7 +25,7 @@
 <p>许多终端界面（Zellij、tmux、Neovim、fzf、Grok）通过 <strong>OSC 52</strong> 复制内容，无需调用操作系统的剪贴板 API。Orca <strong>默认允许</strong>此类写入，因此通过 SSH 从远端或终端界面复制内容时，体验与本地一致。</p>
 <p>开关位于 <a href="71.html">Settings → Terminal → Allow clipboard writes (OSC 52)</a>（设置 → 终端 → 允许写入剪贴板）。</p>
 <h2 id="predictive-typing-on-remote-terminals">远程终端的输入预测</h2>
-<p>如果 SSH 或远程 Orca 服务器连接较慢，请打开 <strong>Settings → Terminal → Predict typing in remote terminals</strong>（预测远程终端中的输入）。此功能默认 <strong>Off</strong>（关闭）。选择 <strong>Auto</strong>（自动）可在高延迟连接上预测输入，选择 <strong>Always</strong>（始终）则在确认提示符有回显后即开始预测。Orca 会在主机确认前显示预测字符。密码输入和隐藏光标的界面仍然不会显示预测字符。你可以将模式应用到所有远程主机，也可以为单台主机单独设置。预测文本的样式可选 <strong>Underline</strong>（下划线）、<strong>Dim</strong>（暗色）或 <strong>None</strong>（无）。参阅<a href="71.html#terminal">设置</a>。</p>
+<p>如果 SSH 或远程 Orca 服务器连接较慢，请打开 <strong>Settings → Terminal → Terminal interaction → Predict typing in remote terminals</strong>（预测远程终端中的输入）。此功能默认 <strong>Off</strong>（关闭）。选择 <strong>Auto</strong>（自动）可在高延迟连接上预测输入，选择 <strong>Always</strong>（始终）则在确认提示符有回显后即开始预测。Orca 会在主机确认前显示预测字符。密码输入和隐藏光标的界面仍然不会显示预测字符。你可以将模式应用到所有远程主机，也可以为单台主机单独设置。预测文本的样式可选 <strong>Underline</strong>（下划线）、<strong>Dim</strong>（暗色）或 <strong>None</strong>（无）。参阅<a href="71.html#terminal">设置</a>。</p>
 <h2 id="search">搜索</h2>
 <p>按 <code>Cmd-F</code> 可搜索终端回滚缓冲区。查找栏会显示当前匹配项和匹配总数，支持区分大小写、正则表达式以及在匹配项之间跳转。再按一次 <code>Cmd-F</code> / <code>Ctrl-F</code> 可将焦点移到查询框并选中查询文本。按 <code>Escape</code> 关闭查找栏。聚焦和关闭的行为与编辑器的搜索栏一致。</p>
 <h2 id="link-actions">链接操作</h2>
@@ -99,7 +99,7 @@
 </li>
 </ul>
 <p>Orca 使用 bash 集成包装脚本时，会用 <code>--rcfile</code> 取代 <code>-l</code> 来启动 bash。包装脚本加载相同的登录文件，不再单独加载 <code>~/.bashrc</code>，bash 本身也不处于登录模式。</p>
-<p>若要使用其他 shell，请在 <a href="71.html">Settings → Terminal → Default shell</a> 中选择 <strong>Custom shell</strong>（自定义 shell）。对于普通本地窗格，可在 <strong>Advanced → Shell arguments / Custom args</strong> 中保留 <strong>-l (default)</strong> 以使用登录 shell，或逐行输入替换参数（例如将 <code>--rcfile</code> 及其文件路径分写在两行）。留空表示不传参数，此时未经过包装的交互式 bash 会读取 <code>~/.bashrc</code>，跳过登录文件。如果终端守护进程不可用，Orca 的 bash 或 zsh 集成可能会覆盖自定义参数，保留登录启动方式。启动智能体、执行启动命令和临时选择 shell 时不使用此参数设置。</p>
+<p>若要使用其他 shell，请在 <a href="71.html">Settings → Terminal → Terminal shell</a> 中选择 <strong>Custom shell</strong>（自定义 shell）。对于普通本地窗格，可在 <strong>Advanced → Shell arguments / Custom args</strong> 中保留 <strong>-l (default)</strong> 以使用登录 shell，或逐行输入替换参数（例如将 <code>--rcfile</code> 及其文件路径分写在两行）。留空表示不传参数，此时未经过包装的交互式 bash 会读取 <code>~/.bashrc</code>，跳过登录文件。如果终端守护进程不可用，Orca 的 bash 或 zsh 集成可能会覆盖自定义参数，保留登录启动方式。启动智能体、执行启动命令和临时选择 shell 时不使用此参数设置。</p>
 <h2 id="shell-history">Shell 历史记录</h2>
 <p>要让新终端使用 shell 平常的历史记录，请关闭 <strong>Settings → Terminal → Advanced → Save shell history by workspace</strong>（按工作区保存 shell 历史记录）。现有终端仍沿用当前行为。</p>
 <h2 id="windows-shell">Windows 的 shell</h2>
