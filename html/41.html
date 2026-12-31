@@ -28,7 +28,7 @@
 <h2 id="use-a-profile">使用配置</h2>
 <p>在浏览器工具栏中选择配置。在再次切换前，该窗格中的所有标签页都会使用它。智能体发起的浏览器命令会继承当前配置。</p>
 <p>如果希望桌面端、无界面的 <code>orca serve</code> 和智能体命令新建的标签页都默认使用某个配置，请在 <strong>Settings → Browser &amp; computer use → Session &amp; cookies</strong> 中选中它，或先运行 <code>orca browser tab profile create --label "Agent" --scope isolated</code>，再运行 <code>orca browser tab profile set-default --profile &lt;profile-id&gt;</code>。使用 <code>orca browser tab profile list</code> 查看当前默认配置（标有 <code>*</code>），使用 <code>orca browser tab profile use-default --page &lt;id&gt;</code> 将已有标签页切换到已设置的默认配置，使用 <code>orca browser tab profile set-default --profile default</code> 恢复为 <code>Default</code>。删除当前默认配置后，默认值将重置为 <code>default</code>。</p>
-<p>在项目设置中，选择 <strong>Browser profile</strong> 可为该项目的新标签页指定配置。项目选择优先于应用级配置范围和主机默认值。明确指定的 <code>orca browser tab create --profile</code> 优先于以上全部设置。选择 <strong>Browser setting</strong> 可重新继承应用级范围。通过手机创建的标签页以及无界面 <code>orca serve</code> 创建的标签页不会应用此项目选择。</p>
+<p>在项目设置中，选择 <strong>Browser profile</strong> 可为该项目的新标签页指定配置。项目选择优先于应用级配置范围和主机默认值。明确指定的 <code>orca browser tab create --profile</code> 优先于以上全部设置。选择 <strong>Browser setting (…)</strong> 可重新继承应用级范围。通过手机创建的标签页以及无界面 <code>orca serve</code> 创建的标签页不会应用此项目选择。</p>
 <h2 id="isolation">隔离</h2>
 <p>每个配置都有独立的存储分区，包括 Cookie、本地存储和缓存。各配置之间的数据互不相通。</p>
 <div class="next"><a href="40.html"><small>上一篇</small>设计模式</a><a href="42.html"><small>下一篇</small>安装和管理插件</a></div>

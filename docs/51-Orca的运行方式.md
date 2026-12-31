@@ -106,7 +106,7 @@ orca-ide serve --bind <server-tailscale-ip> --pairing-address <server-tailscale-
 
 **设置步骤**
 
-1. 在 [Settings → Experimental](71-设置参考.md) 下启用 **Cloud VM**。面板中有一份简短的 **Create a Cloud VM**（创建云端虚拟机）指南，以及配方和运行时控件。
+1. 在 [Settings → Experimental](71-设置参考.md) 下启用 **Cloud VM**。
 1. 如有需要，请安装或更新云端虚拟机 / 工作区独立环境技能。
 1. 在任意工作区中，向智能体提出以下请求，让它用 orca-per-workspace-env 技能为该仓库配置工作区独立环境。
 

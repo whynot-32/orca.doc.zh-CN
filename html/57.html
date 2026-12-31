@@ -17,9 +17,20 @@
 <strong>不会执行任何操作</strong>，只返回指向 <code>orca skills get orchestration --full</code> 的恢复说明。
 请按下文流程创建运行并使用 worker-start。</p>
 </blockquote>
-<p>执行智能体可启动辅助智能体，嵌套层数上限取决于设置中的 <strong>Nested worker depth</strong>。默认值为 4。之前设为 1 的配置会一次性更新为 4，后续选择将保留。停止执行智能体时，其辅助智能体也会停止。</p>
+<p>执行智能体可启动辅助智能体，嵌套层数上限取决于设置中的 <strong>Worker nesting limit</strong>。默认值为 4。之前设为 1 的配置会一次性更新为 4，后续选择将保留。停止执行智能体时，其辅助智能体也会停止。</p>
 <h2 id="output">输出</h2>
-<p>每条编排命令默认显示简要结果，包括下一条命令所需的 ID 和状态，最后列出下一步操作。<code>--json</code> 将相同字段输出为单行 JSON（<code>{"ok":true,"result":{...}}</code>）。<code>--full --json</code> 将 Orca 返回的完整记录输出为格式化 JSON。单独使用 <code>--full</code> 可查看详细文本回执。操作失败或无法确认结果时，退出码非零，并向标准错误写入 <code>error: &lt;code&gt;: &lt;message&gt;</code>。</p>
+<p>每条编排命令默认显示简要结果，包括下一条命令所需的 ID 和状态，最后列出下一步操作。<code>--json</code> 将相同字段输出为单行 JSON（<code>{"ok":true,"result":{...}}</code>）。对于支持完整输出的命令，<code>--full --json</code> 会以格式化 JSON 输出 Orca 返回的完整记录，仍使用 <code>{"ok":...,"result":{...}}</code> 这一外层结构。单独使用 <code>--full</code> 可查看详细文本回执。部分命令（例如 <code>approve</code> 和 <code>deny</code>）虽然接受 <code>--full</code>，但仍只显示简要结果。</p>
+<p>不加 <code>--full</code> 时，如果命令报告操作失败或结果无法确认，命令会以非零状态码退出，并向标准错误写入一行 <code>error: &lt;code&gt;: &lt;message&gt;</code>。如果执行智能体可能仍在启动，<code>worker-start</code> 以及启动后续任务的 <code>send</code> 会报告 <code>warning: &lt;code&gt;: &lt;message&gt;</code>，并以状态码 0 退出。</p>
+<p>加上 <code>--full</code> 后，报告失败的方式取决于命令和输出模式。错误可能只出现在标准输出的 JSON 中，标准错误没有任何输出，也可能只出现在打印的回执中。因此，除了退出码，还应查看回执或错误信息。下节介绍释放和停止执行智能体的命令。</p>
+<h3 id="unconfirmed-worker-release-and-stop">无法确认执行智能体是否已释放或停止</h3>
+<p><code>worker-release</code>、<code>worker-keep-open</code>（旧名 <code>worker-retain</code>）和 <code>worker-stop</code> 返回的回执可能表明 Orca 无法确认操作结果。</p>
+<ul>
+<li>对于 <code>worker-release</code>、<code>worker-keep-open</code> 和 <code>worker-retain</code>，<code>state</code> 为 <code>release_unknown</code>，错误码为 <code>release_unknown</code>。</li>
+<li>对于 <code>worker-stop</code>，优先检查 <code>state</code> 是否为 <code>stop_unknown</code>。若是，错误码为 <code>stop_unknown</code>。否则，如果 <code>helpers</code> 中某一项的 <code>outcome</code> 为 <code>unconfirmed</code>，或回执中的 <code>helperStopError</code> 非空，错误码为 <code>helper_stop_unknown</code>。</li>
+</ul>
+<p>收到这类回执时，无论使用哪种输出模式，命令都会以状态码 1 退出，并向标准错误写入一行 <code>error: &lt;code&gt;: &lt;message&gt;</code>。使用 <code>--json</code> 时，输出包含 <code>"ok": false</code>，<code>result</code> 中是该命令的简要结果字段。使用 <code>--full --json</code> 时，顶层包含 <code>"ok": false</code>、<code>id</code> 和 <code>_meta</code>，<code>result</code> 中是完整回执。</p>
+<p>如果命令在 Orca 返回回执前就失败，例如参数错误、请求被拒绝或连接中断，退出码也是 1。使用 <code>--json</code> 或 <code>--full --json</code> 时，标准输出包含 <code>"ok": false</code>，并用 <code>error</code> 对象替代 <code>result</code>。<code>--json</code> 还会向标准错误写入一行以 <code>error:</code> 开头的诊断信息，<code>--full --json</code> 则不会向标准错误写入任何内容。检查输出中包含 <code>result</code> 还是 <code>error</code>，即可区分这两种情况。</p>
+<p>在 Orca 运行时的响应结构中，<code>ok: false</code> 总是与 <code>error</code> 一同出现。如果按这一结构校验 <code>--full --json</code> 的输出，请为上述命令额外允许 <code>ok: false</code> 与 <code>result</code> 一同出现。</p>
 <h2 id="core-model">核心概念</h2>
 <ul>
 <li><strong>运行（Run）</strong> 提供持久命名空间和主收件箱，不负责调度执行智能体或选择其运行位置。</li>
@@ -64,7 +75,7 @@ orca orchestration worker-start --task &lt;taskId&gt; --worktree current --agent
 orca orchestration worker-read --dispatch &lt;dispatchId&gt; --limit 50
 orca orchestration worker-stop --dispatch &lt;dispatchId&gt;
 # After an accepted worker_done: reuse the same terminal for a follow-up Dispatch, or release it
-# (archives inspectable output, then closes only that coordinator-owned agent terminal):
+# (closes only that coordinator-owned agent terminal):
 orca orchestration worker-release --dispatch &lt;dispatchId&gt;
 # Keep a worker open after it finishes (or start it with worker-start --keep-open):
 orca orchestration worker-keep-open --dispatch &lt;dispatchId&gt;
@@ -74,10 +85,10 @@ orca orchestration worker-start --task &lt;taskId&gt; --retry-of &lt;dispatchId&
 <p>当执行智能体停在权限提示上时，上报消息会指出具体提示。默认只有用户能批准。请继续其他工作，等待该提示的结束消息。如果它阻碍任务，给出理由并拒绝，执行智能体会换一种方式继续。</p>
 <div class="sample"><pre><code class="language-bash">orca orchestration deny --dispatch &lt;dispatchId&gt; --prompt &lt;approvalId&gt; --reason "&lt;what to do instead&gt;"
 </code></pre></div>
-<p>若用户在 Orca 编排设置中开启 <strong>Let coordinators approve worker permission prompts</strong>（允许协调者批准执行智能体的权限请求），协调者也可以说明理由并批准。用户仍能看到“允许”和“拒绝”，先答复者生效。实际采用执行智能体所在机器的设置。</p>
+<p>若用户在 Orca 编排设置中开启 <strong>Let coordinators approve worker permissions</strong>（允许协调者批准执行智能体的权限请求），协调者也可以说明理由并批准。用户仍能看到“允许”和“拒绝”，先答复者生效。实际采用执行智能体所在机器的设置。</p>
 <div class="sample"><pre><code class="language-bash">orca orchestration approve --dispatch &lt;dispatchId&gt; --prompt &lt;approvalId&gt; --reason "&lt;reason&gt;"
 </code></pre></div>
-<p>不必为了重读输出而保留已完成任务的终端。用 <code>worker-read</code> 就能读取之前通过 <code>worker-release</code> 释放的终端的输出。请勿使用范围更广的 <code>terminal close</code> 来处理释放操作返回的 <code>release_pending</code> 或 <code>release_unknown</code>，按回执中的恢复指引处理。</p>
+<p>请勿使用范围更广的 <code>terminal close</code> 来处理释放操作返回的 <code>release_pending</code> 或 <code>release_unknown</code>，按回执中的恢复指引处理。</p>
 <h2 id="federated-workers-optional">跨主机执行智能体（可选）</h2>
 <p>如需在其他项目或指定机器上创建工作树，先运行 <code>orca host list --json</code>（只有 <code>kind: environment</code> 行表示配对服务器。若用户提供的名称与多种主机类型匹配，例如同时匹配 SSH 目标和服务器，请向用户确认）。对每台配对服务器，将 <code>orca project setups --environment local --json</code> 与 <code>orca project setups --environment &lt;server-id&gt; --json</code> 的结果进行比较。按 <code>projectId</code> 匹配，在响应机器上选择满足以下条件的记录：<code>setupState: ready</code>、<code>repoId</code> 非空、<code>kind</code> 不是 <code>folder</code>，且 <code>hostId: local</code>。取该行的 <code>repoId</code>，按 <code>--repo id:&lt;repoId&gt;</code> 传入。如果某行的 <code>hostId</code> 不是 <code>local</code>，它表示服务器后方的 SSH 目标，不能通过 <code>--on</code> 在其上新建工作树。若这是唯一配置，或指定机器没有可用配置，请勿启动，并告诉用户注册位置和不可用的原因。在现有工作区工作时，直接使用精确的工作树选择器，无需 <code>--repo</code>。</p>
 <p>尊重用户对机器的选择。完整选择顺序和在任务说明中记录运行位置的方法见 <code>orca skills get orchestration --reference references/placement-and-remote.md</code>。</p>
@@ -106,7 +117,7 @@ orca orchestration dispatch --task &lt;taskId&gt; --to &lt;workerHandle&gt; --in
 <li>除 <code>@worktree:&lt;id&gt;</code> 外，所有群组都指向发送者所属运行中仍在活动的分派。邮件投递到分派邮箱，嵌套协调者则投递到子运行邮箱。未加入运行的发送者会被拒绝。<code>--run</code> 必须与收件范围匹配，不能用于获得成员资格。</li>
 <li>运行群组不包含所属协调者。执行智能体上报阻塞问题时应发给 <code>run:&lt;id&gt;</code>。<code>@worktree:&lt;id&gt;</code> 包括该工作区内的协调者。</li>
 <li>在 PowerShell 中，群组地址需用引号包裹，例如 <code>--to "@all"</code>。</li>
-<li><code>send</code> 会唤醒收件人。如需汇报常规进度而不发信或唤醒对方，活动中的执行智能体可使用 <code>orca orchestration task-update --id &lt;taskId&gt; --note "..."</code>（最多 500 个字符）。备注显示在执行智能体视图中，旧运行时可能不支持。</li>
+<li>如需汇报常规进度而不发信或唤醒对方，活动中的执行智能体可使用 <code>orca orchestration task-update --note "..."</code>（最多 500 个字符）。备注显示在执行智能体视图中，旧运行时可能不支持。</li>
 </ul>
 <div class="sample"><pre><code class="language-bash">orca orchestration send --to @all --subject "Heads up" --body "Pausing dispatches for a review."
 orca orchestration send --to @idle --subject "Anyone free?"
@@ -165,4 +176,4 @@ orca orchestration reset --all
 </code></pre></div>
 <div class="next"><a href="56.html"><small>上一篇</small>Orca CLI 命令参考</a><a href="58.html"><small>下一篇</small>定时自动化</a></div>
 <footer><a href="../index.html">文档目录</a> · <a href="../LICENSE">MIT 许可</a> · 非官方中文译本　<a href="#top">回到顶部 ↑</a></footer>
-</article><aside><span>本页目录</span><a class="h2" href="#output">输出</a><a class="h2" href="#core-model">核心概念</a><a class="h2" href="#preferred-supervised-loop">推荐的监督流程</a><a class="h2" href="#federated-workers-optional">跨主机执行智能体（可选）</a><a class="h2" href="#low-level-dispatch-custom-topology">底层分派（自定义拓扑）</a><a class="h2" href="#messaging-notes">消息说明</a><a class="h2" href="#worker-contract">执行智能体约定</a><a class="h2" href="#decision-gates">决策关卡</a><a class="h2" href="#recovery">恢复</a><a class="h2" href="#when-a-worker-ends">执行智能体结束时</a><a class="h2" href="#choosing-the-right-command">选择合适的命令</a><a class="h2" href="#full-guide">完整指南</a></aside></main></body></html>
+</article><aside><span>本页目录</span><a class="h2" href="#output">输出</a><a class="h3" href="#unconfirmed-worker-release-and-stop">无法确认执行智能体是否已释放或停止</a><a class="h2" href="#core-model">核心概念</a><a class="h2" href="#preferred-supervised-loop">推荐的监督流程</a><a class="h2" href="#federated-workers-optional">跨主机执行智能体（可选）</a><a class="h2" href="#low-level-dispatch-custom-topology">底层分派（自定义拓扑）</a><a class="h2" href="#messaging-notes">消息说明</a><a class="h2" href="#worker-contract">执行智能体约定</a><a class="h2" href="#decision-gates">决策关卡</a><a class="h2" href="#recovery">恢复</a><a class="h2" href="#when-a-worker-ends">执行智能体结束时</a><a class="h2" href="#choosing-the-right-command">选择合适的命令</a><a class="h2" href="#full-guide">完整指南</a></aside></main></body></html>

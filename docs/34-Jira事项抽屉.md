@@ -12,9 +12,9 @@ Jira 在任务抽屉中与 GitHub、Linear 并列。你可以在 Orca 内浏览�
 
 1. 在侧边栏打开 **Tasks**，从来源选择器中选取 **Jira**。即使尚未保存凭据，Jira 也默认与 GitHub 和 Linear 并列。
 2. 单击 **Connect Jira**。此时会弹出 **Connect Jira site** 对话框。
-3. 选择 **Cloud** 或 **Self-hosted (Server / Data Center)**。
+3. 选择 **Atlassian Cloud** 或 **Self-hosted**。
 
-**Cloud（云端）**
+**Atlassian Cloud**（云端）
 
 - **Jira Cloud site URL** 填写 Jira Cloud 站点 URL，例如 `https://example.atlassian.net`。
 - **Atlassian email** 填写 Atlassian 账号的邮箱地址。使用限定权限范围的令牌时，此项可选。留空则使用 Bearer 身份验证。
@@ -28,10 +28,10 @@ Orca 查询站点的云 ID 时不会发送令牌。之后，使用限定权限�
 
 **Self-hosted（自托管）**
 
-- **Jira base URL** 填写 Server/DC 的基础 URL。如果 Jira 不在 根路径 `/` 下，还需包含具体路径。
+- **Jira site URL** 填写 Server/DC 的基础 URL。如果 Jira 不在根路径 `/` 下，还需包含具体路径。
 - 可选的身份验证方式如下。
   - **Personal access token** 使用 Bearer 个人访问令牌（PAT），较新的 Server/DC 推荐此方式。
-  - **Username and password** 使用基本身份验证，适用于不支持 PAT 的旧版实例。
+  - **Username & password** 使用基本身份验证，适用于不支持 PAT 的旧版实例。
 
 > **请使用 HTTPS。** Jira Cloud 和自托管 Jira 都应尽可能使用 `https://` URL。Orca 会在 `Authorization` 请求头中发送凭据，使用明文 HTTP 可能导致凭据在网络上传输时泄露。如果服务器只提供 HTTP，请先通过可信的 HTTPS 隧道或 VPN 保护连接，再接入 Orca。
 
@@ -50,9 +50,9 @@ Orca 查询站点的云 ID 时不会发送令牌。之后，使用限定权限�
 - 打开议题，可在侧边抽屉中查看完整描述、评论和元数据。可直接编辑状态（通过可用的状态转换）、优先级、负责人和自定义字段。
 - 使用抽屉中的评论输入框添加评论。
 - 如果误关 **New Jira issue** 对话框，包括按 Escape、选择 Cancel、单击外部或关闭按钮，标题和描述都会保留。在同一次应用运行期间重新打开对话框即可恢复文字。创建成功后草稿会清除，应用重启后不保留。议题类型等选择器仍使用打开时的常规默认值。
-- 同一对话框还允许你预先指定负责人。可选 **Automatic**（项目默认值）、**me**，或搜索任意可指派的用户。仅当 Jira 的创建界面允许填写负责人时才会显示此选择器，范围限定在所选项目和站点内。
+- 同一对话框还允许你预先指定负责人。可选 **Automatic**（项目默认值）、**Assign to me**（`<name>`），或搜索任意可指派的用户。仅当 Jira 的创建界面允许填写负责人时才会显示此选择器，范围限定在所选项目和站点内。
 - 从 Jira 议题创建工作树会预填任务名称，并将工作树关联到该议题，使代码审查与议题保持关联。
-- 在 **Create workspace** 对话框中，也可将 Jira 议题 URL（`https://…/browse/ABC-123`）粘贴到名称字段，或将字段切换为 **Jira** 搜索，按文本选择议题。Orca 会填写工作区名称、关联议题，并在工作树卡片上显示议题键、摘要和 **View on Jira** 操作。粘贴时支持匹配多个站点。如果多个已连接站点与 URL 同源，Orca 会询问使用哪个站点。如果没有匹配项，则会提示该站点尚未连接。
+- 在 **Create workspace** 对话框中，也可将 Jira 议题 URL（`https://…/browse/ABC-123`）粘贴到名称字段，或将字段切换为 **Jira** 搜索，按文本选择议题。Orca 会填写工作区名称、关联议题，并在工作树卡片上显示议题键和摘要。单击议题标题即可打开相应链接。粘贴时支持匹配多个站点。如果多个已连接站点与 URL 同源，Orca 会询问使用哪个站点。如果没有匹配项，则会提示该站点尚未连接。
 - Orca 按仓库记住上次使用的任务来源。以 Jira 为任务来源的仓库下次打开时会默认选择 Jira。
 
 > **凭据的存储位置。** Atlassian API 令牌或自托管凭据通过系统钥匙串加密并保存在本地，仅用于调用你配置的 Jira 站点。如果停止使用 Orca，请从 Atlassian 账号设置中撤销令牌。

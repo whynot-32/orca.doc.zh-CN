@@ -34,20 +34,20 @@
 <p>默认情况下，Memory Saver 会在符合条件的浏览器页面离开视野四小时后释放其占用的内存。标签页仍会保留，返回时重新加载。标题、历史记录、Cookie 和已保存的站点数据都还在，但滚动位置和仅存在于页面中的状态可能会重置。对于存在未保存编辑或无法安全判断编辑状态的桌面端页面，系统会保持加载状态。可以在 <strong>Settings → Browser &amp; computer use → Memory Saver</strong> 中更改空闲时长或关闭 Memory Saver。更新后的 <code>orca serve</code> 主机上符合条件的标签页，以及配对服务器上隐藏的 <strong>This device</strong> 标签页也适用。智能体需要这些标签页时，它们也会重新加载。</p>
 <h2 id="remote-workspaces">远程工作区</h2>
 <p>对于已配对<a href="53.html">远程 Orca 服务器</a>上的工作区，新浏览器页面默认在当前桌面端渲染，而 HTTP(S)、WebSocket、DNS 和回环流量仍通过远程主机。输入、选择和弹窗均使用本机原生交互，同时保持页面的网络身份不变。浏览器工具栏中的主机指示器会显示流量经过哪台主机。</p>
-<p>在 <a href="71.html">Settings → Browser &amp; computer use → Remote server workspaces</a> 中，可选择 <strong>This device</strong> 或 <strong>Server (streamed)</strong>。选择只对新页面生效，不会迁移已打开的页面。如果本地渲染的远程页面无法启动，选择 <strong>Reopen on server</strong> 可在服务器上新开页面并访问上次的地址。登录状态或表单状态可能不同。</p>
+<p>在 <a href="71.html">Settings → Browser &amp; computer use → Remote server workspaces</a> 中，可选择 <strong>This device</strong> 或 <strong>Server (streamed)</strong>。选择只对新页面生效，不会迁移已打开的页面。如果本地渲染的远程页面无法启动，选择 <strong>Open on server</strong> 可在服务器上新开页面并访问上次的地址。登录状态或表单状态可能不同。</p>
 <p>对于 SSH 工作区，<strong>SSH workspaces</strong> 设置决定浏览器流量和 DNS 请求是经过工作区的 SSH 主机，还是经过本机。即使远程页面由客户端承载，下载的文件仍会保存在远程工作区主机上。上传的文件也会先暂存在远程主机上，再交给页面。</p>
 <h2 id="link-routing">链接打开方式</h2>
 <p>在 <a href="71.html">Settings → Browser &amp; computer use → Link routing</a> 中，选择从终端、Markdown 和编辑器打开的 HTTP(S) 链接使用 Orca 工作树专属浏览器还是系统浏览器。</p>
 <p>在 <strong>Settings → Browser &amp; computer use → Link routing</strong> 下，使用 <strong>Open links as</strong> 选择在来源窗格旁以分屏方式打开链接，或在来源窗格内作为新标签页打开。</p>
 <p>选择 <strong>Split</strong> 后，在 Orca 中打开链接时，系统会优先复用工作区、执行主机和浏览器配置都相同且目标地址完全匹配的现有页面。若无匹配，则在已有浏览器显示的窗格中新建标签页。有多个可见浏览器窗格时，先选当前具有焦点的窗格，其次选最近用过的窗格。被其他标签页遮住的浏览器标签页不会接收新页面。如果没有可见的浏览器，会在来源窗格旁新建分屏，保留来源内容可见。明确选择 <strong>Open in new tab</strong> 时则使用指定窗格。</p>
-<p>下一级的 <strong>Hold Shift…</strong> 开关允许你在单次单击中用平台对应的修饰键反转默认行为，macOS 上为 <code>⇧⌘-click</code>，Windows/Linux 上为 <code>Shift+Ctrl+click</code>。</p>
+<p>下方的开关名为 <strong>Hold Shift to open in your web browser</strong>。如果链接默认在系统浏览器中打开，开关则显示为 <strong>Hold Shift to open in Orca</strong>。开启后，按住修饰键单击链接即可临时切换浏览器，只对这次点击生效。macOS 上为 <code>⇧⌘-click</code>，Windows/Linux 上为 <code>Shift+Ctrl+click</code>。</p>
 <ul>
 <li>如果链接默认在 <strong>Orca</strong> 中打开，使用修饰键会将当前链接交给系统浏览器。</li>
 <li>如果链接默认在<strong>系统浏览器</strong>中打开，开启此开关后，使用修饰键会将当前链接交给 Orca 内置浏览器。普通单击仍使用系统浏览器。</li>
 </ul>
 <p>已确认支持这一功能的配对运行时，也可以为终端链接提供相同的 Orca 或系统浏览器选择。旧版运行时的链接仍只能使用系统浏览器。若 SSH 主机已参与路由，其链接会遵循链接打开设置。如果该主机的 SSH 浏览方式设为 <strong>This device</strong>，则只有当链接设为在 Orca 中打开时，才会在由本机访问网络的 Orca 标签页中打开。否则仍仅使用系统浏览器。参见<a href="50.html#link-actions">终端 → 链接操作</a>。</p>
 <h2 id="password-manager">密码管理器</h2>
-<p>在 <strong>Settings → Browser &amp; computer use → Passwords</strong> 中启用密码管理器，即可在 Orca 浏览器中保存和填写登录信息。登录后，可从地址栏的密码保存提示中保存登录信息。在登录字段中选择已保存的登录项即可填入。使用浏览器设置中的 <strong>Manage</strong> 可编辑登录项，或从 Chrome 等受支持的浏览器或 CSV 文件中导入密码。</p>
+<p>在 <strong>Settings → Browser &amp; computer use → Passwords</strong> 中启用密码管理器，即可在 Orca 浏览器中保存和填写登录信息。登录后，可从地址栏的密码保存提示中保存登录信息。在登录字段中选择已保存的登录项即可填入。打开浏览器设置中的 <strong>Passwords</strong>，即可编辑登录项，或从 Chrome 等受支持的浏览器或 CSV 文件中导入密码。</p>
 <p>每个浏览器配置都有独立的密码库，使用操作系统的安全存储进行加密。安全存储不可用时，密码库也不可用。密码库适用于桌面浏览器中的本地工作区和 SSH 工作区页面。配对服务器流式传输的页面和网页客户端没有密码库。参见<a href="41.html">浏览器配置</a>。</p>
 <h2 id="chrome-extensions">Chrome 扩展程序</h2>
 <p>要安装扩展程序，请确保 <strong>Settings → Browser &amp; computer use → Extensions</strong> 处于开启状态，然后在 Orca 浏览器标签页中打开 Chrome 应用商店，选择 <strong>Add to Orca</strong>。使用桌面配置的 SSH 工作区标签页也可以运行扩展程序。使用配对服务器 Default 配置的 <strong>This device</strong> 标签页，可以运行桌面端 Default 配置的扩展程序。配对服务器的其他配置以及 <strong>Server (streamed)</strong> 页面不运行这些扩展程序。目前广告拦截器可以安装但还不能拦截广告，一些扩展程序（例如 Tampermonkey）无法使用。</p>

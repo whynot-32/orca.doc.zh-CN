@@ -78,13 +78,13 @@ orca skills get orchestration --full
 <p>指南会在相应操作的执行条件处列出按需查阅的参考资料。用 <code>--reference &lt;name&gt;</code> 可单独输出某份资料，让智能体只需读取核心指南和该文档，节省上下文。<code>--references</code> 列出可用名称。可以使用短名（<code>recovery-and-cleanup</code>），也可以按指南中的写法（<code>references/recovery-and-cleanup.md</code>）。<code>--full</code> 仍会输出核心指南和所有参考资料。</p>
 <p>脚本需要结构化指南时加 <code>--json</code>，智能体直接阅读普通 Markdown 即可。<code>skills show</code> 是 <code>skills get</code> 的别名。</p>
 <h2 id="keep-skills-up-to-date">保持技能为最新版本</h2>
-<p>Orca 能自行更新自带技能，无需 <code>npx</code>、Git、Node 或网络。只有文件夹中仅包含 <code>SKILL.md</code>，且内容与 Orca 曾发布的版本一致，才会被视为未修改的 Orca 副本。只有这类副本会被原地重写，包括共享位置 <code>~/.agents/skills/&lt;name&gt;</code>，或智能体技能目录中的实际文件夹，例如 <code>~/.claude/skills/&lt;name&gt;</code>。其他副本会原样保留，并报告<strong>你修改过此副本</strong>或<strong>其他技能已占用此名称</strong>。Orca 不会删除并非由它创建的文件夹。</p>
+<p>Orca 能自行更新自带技能，无需 <code>npx</code>、Git、Node 或网络。只有文件夹中仅包含 <code>SKILL.md</code>，且内容与 Orca 曾发布的版本一致，才会被视为未修改的 Orca 副本。只有这类副本会被原地重写，包括共享位置 <code>~/.agents/skills/&lt;name&gt;</code>，或智能体技能目录中的实际文件夹，例如 <code>~/.claude/skills/&lt;name&gt;</code>。其他副本会原样保留，并提示 <strong>This copy differs from Orca's</strong>（此副本与 Orca 的副本不同）或 <strong>A different skill uses this name</strong>（其他技能占用此名称）。Orca 不会删除并非由它创建的文件夹。</p>
 <p>当你使用的 Orca 版本 随附了某个已安装技能的新版本时，应用会执行以下操作。</p>
 <ul>
 <li>显示<strong>有可用更新</strong>的提示和徽标。更新只处理已有该技能的位置，不会为其他智能体新增技能。</li>
-<li>打开 <strong>Update skills</strong>（更新技能），列出所有位置和对应操作，包括<strong>无变化</strong>、<strong>将更新</strong>、<strong>将创建链接</strong>或<strong>保持原样</strong>及原因。保留的副本可以选择 <strong>Replace</strong>（替换），默认关闭。替换时先将该副本移到 <code>~/.agents/.orca-skill-backups/</code>，再将 Orca 的副本放到原位置。</li>
+<li>打开 <strong>Update skills</strong>（更新技能），列出所有位置和对应操作，包括 <strong>No change</strong>（无变化）、<strong>Update</strong>（更新）、<strong>Link</strong>（创建链接）或 <strong>Update skipped</strong>（跳过更新）及跳过原因。保留的副本可以选择 <strong>Replace</strong>（替换），默认关闭。替换时先将该副本移到 <code>~/.agents/.orca-skill-backups/</code>，再将 Orca 的副本放到原位置。</li>
 <li>严格执行你检查过的计划。如果打开对话框后文件夹发生变化，该技能会提示<strong>自检查后已更改</strong>，不会向该位置写入任何内容。</li>
-<li>逐一显示技能更新结果，例如 <code>Updated · 1 left alone: You've changed this copy</code>（已更新，1 个已修改的副本保持原样）。运行时在状态栏显示进度。</li>
+<li>逐一显示技能更新结果，例如先显示 <strong>Updated</strong>（已更新），接着显示 <strong>Update skipped: This copy differs from Orca's</strong>（已跳过更新，此副本与 Orca 的副本不同）。运行时在状态栏显示进度。</li>
 </ul>
 <p>以上功能适用于本机安装的技能。应用暂不检查 WSL 项目、SSH 主机和配对 Orca 服务器，请在这些环境中运行 <code>orca skills update</code>。</p>
 <p>无图形界面的主机（SSH、容器、CI、<code>orca serve</code>）请使用 CLI。它在执行命令的机器上使用相同的安装规划逻辑，<strong>无需</strong>运行 Orca 应用。</p>
@@ -107,7 +107,7 @@ orca skills update --all --force                         # also replace copies l
 <p>移除扫描到的技能时，打开其操作菜单并选 <strong>Delete…</strong>（删除）。批量删除时，打开页面的 <strong>More actions</strong>（更多操作）菜单，选 <strong>Delete skills…</strong>，再选中符合条件的结果。确认前 Orca 会说明某些副本无法删除的原因，例如内置、由插件管理、只读或位于允许移除的技能文件夹以外。<strong>Manage installs</strong>（管理安装）是独立的功能，负责管理通过共享链接安装的副本。</p>
 <h2 id="share-private-skills-between-hosts">在主机间共享私有技能</h2>
 <p>打开 <strong>Skills → Share skills</strong>（技能 → 共享技能），可以通过一个不公开列出、可撤销的链接发布单个技能或技能包。发布需要 Orca 账号。请先检查包含的文件、脚本、可执行文件、摘要及可选发行说明。已发布的每个版本都不可变，后续本地编辑不会悄悄改变接收者安装的内容。</p>
-<p>任何持有效链接的人都能免登录查看和安装所分享的技能，请像保管凭据一样保护链接。接收者先核对具体版本，选择全部或部分技能，再为本机、已配对的 Orca 运行时、WSL 或 SSH 主机选择全局或工作区范围。已在本地修改的技能默认为 <strong>Keep local</strong>（保留本地）。用 <strong>Skills → Manage installs</strong> 更新、回滚或移除 Orca 安装的副本，用 <strong>Settings → Share Skills</strong> 复制或撤销有效链接。撤销会阻止后续访问，已安装的副本仍会保留。</p>
+<p>任何持有效链接的人都能免登录查看和安装所分享的技能，请像保管凭据一样保护链接。接收者先核对具体版本，选择全部或部分技能，再为本机、已配对的 Orca 运行时、WSL 或 SSH 主机选择全局或工作区范围。对于你修改过的本地副本，以及由其他方式安装的本地副本，Orca 默认都会保留。只勾选你愿意丢弃并替换的副本。用 <strong>Skills → Manage installs</strong> 更新、回滚或移除 Orca 安装的副本，用 <strong>Settings → Share Skills</strong> 复制或撤销有效链接。撤销会阻止后续访问，已安装的副本仍会保留。</p>
 <p>另有一项默认关闭的独立权限 <strong>Settings → Share Skills → Allow agents and the Orca CLI to publish skill links</strong>（允许智能体和 Orca CLI 发布技能链接）。开启后，智能体可以通过 CLI 发布明确指定的一组技能。</p>
 <div class="sample"><pre><code class="language-bash">orca skills installed --json
 orca skills share --skill frontend --skill testing --bundle-name "Team Toolkit" --json

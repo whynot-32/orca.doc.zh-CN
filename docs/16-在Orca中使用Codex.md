@@ -18,7 +18,7 @@ Codex 是 OpenAI 的命令行智能体。它是 Orca 集成最深入的智能体
 
 ## 启动
 
-在智能体组合框中选择 **Codex**。Orca 会以工作树作为当前工作目录（`cwd`）启动 `codex`，使用当前选中的账号进行身份验证。
+打开终端标签栏的 **New tab** 菜单，在智能体选择器中选择 **Codex**。Orca 会以工作树作为当前工作目录（`cwd`）启动 `codex`，使用当前选中的账号进行身份验证。
 
 <a id="account-hot-swap"></a>
 
@@ -28,15 +28,17 @@ Codex 是 OpenAI 的命令行智能体。它是 Orca 集成最深入的智能体
 
 <a id="system-default-vs-extra-accounts"></a>
 
-## 系统默认账号与额外账号
+<a id="codex-cli-login-vs-extra-accounts"></a>
 
-**System default** 使用你实际的 `~/.codex` 登录信息（与在 Orca 外直接运行 `codex` 所用的主目录相同）。Orca 管理的每个额外账号都会在 Orca 的账号数据目录下拥有独立的主目录，用于保存凭据。会话历史[默认共享](#mirrored-codex-home-files)。新启动的 Codex 使用当前账号。已打开的 Codex 聊天会在下条消息前切换过去。手动切换时，已在运行的终端会话会继续使用启动时的主目录，直至重启。启用 **Switch accounts automatically** 后，若确认已达用量上限，Orca 可以在本轮结束后重启符合条件的 Codex 终端和执行者。
+## Codex CLI 登录账号与额外账号
+
+**Codex CLI login** 使用你实际的 `~/.codex` 登录信息（与在 Orca 外直接运行 `codex` 所用的主目录相同）。Orca 管理的每个额外账号都会在 Orca 的账号数据目录下拥有独立的主目录，用于保存凭据。会话历史[默认共享](#mirrored-codex-home-files)。新启动的 Codex 使用当前账号。已打开的 Codex 聊天会在下条消息前切换过去。手动切换时，已在运行的终端会话会继续使用启动时的主目录，直至重启。启用 **Switch accounts automatically** 后，若确认已达用量上限，Orca 可以在本轮结束后重启符合条件的 Codex 终端和执行者。
 
 <a id="mirrored-codex-home-files"></a>
 
 ## Codex 主目录中会被镜像同步的文件
 
-**System default** 直接使用 `~/.codex`。如果你自定义了 `CODEX_HOME`，系统默认账号就会改用 `~/.codex` 的共享镜像。每个额外账号都在各自的主目录中运行，Orca 每次启动前都会从 `~/.codex` 镜像同步以下项目。
+**Codex CLI login** 直接使用 `~/.codex`。如果你自定义了 `CODEX_HOME`，该账号就会改用 `~/.codex` 的共享镜像。每个额外账号都在各自的主目录中运行，Orca 每次启动前都会从 `~/.codex` 镜像同步以下项目。
 
 | 项目 | 方式 | 两边不一致时 |
 | -------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------- |
@@ -52,7 +54,7 @@ Codex 是 OpenAI 的命令行智能体。它是 Orca 集成最深入的智能体
 
 ## 设置 `CODEX_HOME` 的包装脚本
 
-Orca 将状态钩子安装在每次启动所用的主目录中。**System default** 使用 `~/.codex`，额外账号则使用各自的主目录（通过 `CODEX_HOME` 传入）。如果 `PATH` 中优先找到的 `codex` 包装脚本总是导出另一个 `CODEX_HOME`，Codex 就会读取一个 Orca 未配置的主目录，导致状态钩子始终不触发，切换账号也不起作用。要保留自定义主目录，请按以下方法处理。
+Orca 将状态钩子安装在每次启动所用的主目录中。**Codex CLI login** 使用 `~/.codex`，额外账号则使用各自的主目录（通过 `CODEX_HOME` 传入）。如果 `PATH` 中优先找到的 `codex` 包装脚本总是导出另一个 `CODEX_HOME`，Codex 就会读取一个 Orca 未配置的主目录，导致状态钩子始终不触发，切换账号也不起作用。要保留自定义主目录，请按以下方法处理。
 
 - 让包装脚本优先采用已经设置的主目录，这样额外账号仍可正常使用。
 
@@ -60,7 +62,7 @@ Orca 将状态钩子安装在每次启动所用的主目录中。**System defaul
   export CODEX_HOME="${CODEX_HOME:-$HOME/.codex-openai}"
   ```
 
-- 让 `~/.codex` 指向你的自定义主目录（先将已有的 `~/.codex` 移到其他位置，再执行 `ln -s ~/.codex-openai ~/.codex`），让系统默认账号和包装脚本读取同一文件夹。
+- 让 `~/.codex` 指向你的自定义主目录（先将已有的 `~/.codex` 移到其他位置，再执行 `ln -s ~/.codex-openai ~/.codex`），让 Codex CLI login 和包装脚本读取同一文件夹。
 
 <a id="codex-0157-and-later"></a>
 
@@ -90,7 +92,7 @@ Orca 将状态钩子安装在每次启动所用的主目录中。**System defaul
 
 ## 交接给另一个智能体
 
-在智能体终端标题栏或右键菜单中选择 **Hand off to agent**。Orca 会启动全新的智能体会话（可用相同或不同的 CLI），并根据先前的对话记录或捕获的上下文注入一段长度有限的交接提示。原会话保持不变，这项操作不会执行 `codex resume`。
+在智能体终端标题栏或右键菜单中选择 **Hand Off to Agent**。Orca 会启动全新的智能体会话（可用相同或不同的 CLI），并根据先前的对话记录或捕获的上下文注入一段长度有限的交接提示。原会话保持不变，这项操作不会执行 `codex resume`。
 
 <a id="restart-chip"></a>
 

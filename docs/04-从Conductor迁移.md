@@ -113,7 +113,7 @@ scripts:
 
 ### 将 Run 按钮和操作改为快捷命令
 
-Conductor 的 Run 按钮和命名操作都可改用[快捷命令](50-终端.md#quick-commands)。对每一项，在 **Settings → Quick Commands** 中点击 **Add Command**，或在工作树标签栏的 Quick Commands 菜单中点击 **+ Command**，保存标签和命令（如 `bun dev` 或 `bun test`）即可。作用范围选 **Project** 时只在本仓库的工作树中显示，选 **Global** 时对所有仓库可见。
+Conductor 的 Run 按钮和命名操作都可改用[快捷命令](50-终端.md#quick-commands)。对每一项，在 **Settings → Quick Commands** 中点击 **Add command**，或在工作树标签栏的 Quick Commands 菜单中点击 **Add command…**，保存标签和命令（如 `bun dev` 或 `bun test`）即可。作用范围选 **Project** 时只在本仓库的工作树中显示，选 **Global** 时对所有仓库可见。
 
 点击任意工作树标签栏上的 Quick Commands 按钮，选择一条命令，Orca 就会在该工作树中新开一个终端标签页并执行命令。也可右键点击终端，将命令直接插入其中。[Orca 移动端](62-移动端配套应用.md#quick-commands)提供同一份列表，在[远程 Orca 服务器](53-远程Orca服务器.md)的工作树中也能使用。
 

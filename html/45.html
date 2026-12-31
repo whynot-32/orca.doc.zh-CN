@@ -18,7 +18,7 @@
 </ul>
 <h2 id="create-a-bot">创建机器人</h2>
 <ol>
-<li>在侧边栏的 <strong>Bots</strong> 区域选择 <strong>+</strong>（<strong>New bot, group chat or folder</strong>，新建机器人、群聊或文件夹），再选择 <strong>New bot → Start from scratch</strong>（新建机器人 → 从头开始）。要选用 24 个模板之一，请选择 <strong>Browse templates</strong>（浏览模板）。</li>
+<li>在侧边栏的 <strong>Bots</strong> 区域选择 <strong>+</strong>（<strong>New bot, group chat or folder</strong>，新建机器人、群聊或文件夹），再选择 <strong>New bot</strong>（新建机器人）。要选用 24 个模板之一，请选择 <strong>Browse templates</strong>（浏览模板）。</li>
 <li>为机器人取名并设置头像。</li>
 <li>在 <em>Who it is and what it does</em>（它是谁，负责什么）输入框中，用一句话描述它的工作。此项可选，也可以在第一次聊天时告诉它。</li>
 <li>查看显示运行位置的那一行，确认计算机、智能体、模型和推理选项。选择 <strong>Change</strong>（更改）可重新选择。机器人将固定在你选择的计算机上运行。</li>
@@ -64,7 +64,7 @@
 <figure><a href="../assets/images/triggers.webp"><img alt="任务可以由 Slack、Linear、GitHub 或定时计划触发。图中为演示数据。" loading="lazy" src="../assets/images/triggers.webp"/></a><figcaption>任务可以由 Slack、Linear、GitHub 或定时计划触发。图中为演示数据。</figcaption></figure>
 
 <blockquote>
-<p><strong>计算机必须开机。</strong> 机器人需要所在的计算机保持唤醒且在线才能工作。在 Orca 中开启 <strong>Keep computer awake</strong>（保持计算机唤醒）后，智能体工作时计算机不会因空闲而休眠，但 Mac 合盖仍会休眠。来自 Slack、GitHub 和 Linear 的请求最多会等待一天，等计算机恢复在线。如果希望随时都能联系到机器人，可将它放在一台<a href="53.html">已与 Orca 配对的服务器</a>上运行，并让服务器保持唤醒。</p>
+<p><strong>计算机必须开机。</strong> 机器人需要所在的计算机保持唤醒且在线才能工作。在 Orca 中开启 <strong>Keep computer awake</strong>（保持计算机唤醒）后，智能体工作时计算机不会因空闲而休眠，但 Mac 合盖仍会休眠。计算机离线时，请求能等待多久<a href="47.html#how-a-request-reaches-your-computer">取决于所用的连接器</a>。如果希望随时都能联系到机器人，可将它放在一台<a href="53.html">已与 Orca 配对的服务器</a>上运行，并让服务器保持唤醒。</p>
 </blockquote>
 <h2 id="step-in">随时接手</h2>
 <p>机器人做的工作都保留在 Orca 中，你随时可以接手。</p>
@@ -84,6 +84,7 @@
 <li><strong>GitHub</strong>。按照机器人 <strong>How to ask</strong>（如何提问）一行中的提示，在议题或拉取请求中提及它。</li>
 <li><strong>Linear</strong>。在议题中输入 <code>@Orca scout</code>（Linear 中的提及通过 Orca 应用转达），或添加 <code>bot:scout</code> 标签。</li>
 </ul>
+<p>给机器人发私信时，发送 <code>!new</code> 即可重新开始。它与 Orca 中的 <code>/clear</code> 作用相同，机器人会忘记此前的对话，但保留记忆。对话太长时，可以发送 <code>!compact</code>，让机器人在保留当前聊天的同时总结对话内容。如果应用支持对话串，每个对话串也都是一段独立的聊天。</p>
 <p>Slack 的每个工作区都需要使用一次应用配置令牌（App Configuration Token）。你的工作区还可能要求管理员批准机器人的应用。具体步骤参阅<a href="47.html#slack">连接器</a>。</p>
 <h2 id="decide-who-can-ask">决定谁可以提出请求</h2>
 <p>默认只有你能向自己的机器人提出请求。要让队友通过 Slack、Linear 或 GitHub 向它提问，请在 <strong>Who can ask</strong>（谁可以提问）中添加他们。他们的请求会在你的计算机上使用你的权限执行，因此只应添加你放心让其直接操作你计算机的人。如果名单之外的人提出请求，Orca 通常会提示对方找你申请权限。在 Slack 中提示为私信，在 GitHub 和 Linear 中则会公开回复。最终由你在 Orca 中决定。</p>

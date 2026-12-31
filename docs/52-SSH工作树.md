@@ -19,7 +19,7 @@ Orca 可以通过 SSH 操作远程计算机上的智能体。耗时较长的构�
 ## 添加 SSH 目标
 
 1. 打开 [Settings → Remote hosts](71-设置参考.md)。
-1. 点击 **Add Target**（添加目标）。主机表单会在独立的模态对话框中打开，不会嵌在列表下面。因此即使主机列表很长，也能方便地访问 Host（主机）、Advanced（高级）和 Save（保存）。编辑目标使用同一个对话框，显示目标名称和 `user@host:port`。
+1. 点击 **Add host**（添加主机）。主机表单会在独立的模态对话框中打开，不会嵌在列表下面。因此即使主机列表很长，也能方便地访问 Host（主机）、Advanced（高级）和 Save（保存）。编辑目标使用同一个对话框，显示目标名称和 `user@host:port`。
 1. 填写主机、用户、端口和可选的身份文件，或打开同一对话框中的 **OpenSSH config**（OpenSSH 配置）选择器，搜索 `~/.ssh/config`（包括通过 `Include` 引入的文件），选取一台主机自动填充表单。已保存在 Orca 中的主机会显示 **In Orca**（已在 Orca 中）标记。如果界面提供批量导入入口，也可以继续从配置文件批量导入主机。
 1. 如果密钥受口令保护，Orca 会在首次连接时提示输入口令。
 1. 点击 **Test**（测试）验证连接，然后点击 **Save**（保存）。
@@ -58,7 +58,7 @@ Orca 可以通过 SSH 操作远程计算机上的智能体。耗时较长的构�
 
 ## 高级连接选项
 
-如果主机需要代理、跳板机，或要单独调整 SSH 多路复用设置，请打开 **Settings → Remote hosts**，编辑目标并展开 **Advanced Connection**（高级连接）。Orca 默认启用 **Reuse SSH connection for faster setup**（复用 SSH 连接以加快设置）。该功能在 macOS 和 Linux 上使用 OpenSSH 连接复用，免去每条设置命令重新进行 SSH 握手的开销。仅当主机的 SSH 策略拒绝复用会话时才需关闭。
+如果主机需要代理、跳板机，或要单独调整 SSH 多路复用设置，请打开 **Settings → Remote hosts**，编辑目标并展开 **Advanced**（高级）。Orca 默认启用 **Reuse SSH connection for faster setup**（复用 SSH 连接以加快设置）。该功能在 macOS 和 Linux 上使用 OpenSSH 连接复用，免去每条设置命令重新进行 SSH 握手的开销。仅当主机的 SSH 策略拒绝复用会话时才需关闭。
 
 **Reconnect on launch**（启动时重新连接）默认开启，退出时仍连接的主机会在 Orca 启动时重新连接。对于只想按需连接的主机（如经常休眠或离线的机器），可以关闭此选项。这样，Orca 启动时会让该主机及通过它访问的所有 Orca 服务器保持断开，相关工作区会显示 **Connect**（连接），直到你主动连接。在此之前，该主机上的定时自动化任务会被跳过。
 
@@ -100,7 +100,7 @@ SSH 重连和应用重启后，已打开的文件、活动中的智能体标签�
 
 ## SSH 主机上的 orca CLI
 
-默认情况下，在 SSH 主机上执行的 `orca` 命令只能访问该主机自己的终端和编排消息。远端智能体仍可向派发它的协调者汇报，但不能访问你的其他主机、桌面控制功能、账号或设置。若要让该主机的智能体通过 `orca` 创建工作树、打开终端或分派工作，请为该主机开启 **Allow this host's orca CLI to control Orca**（允许此主机的 orca CLI 控制 Orca），路径为 Settings → Remote hosts → 编辑该主机 → Advanced Connection。自 v1.4.224 沿用的终端没有 `orca`。请在同一主机上打开新终端运行 `orca` 命令。
+默认情况下，在 SSH 主机上执行的 `orca` 命令只能访问该主机自己的终端和编排消息。远端智能体仍可向派发它的协调者汇报，但不能访问你的其他主机、桌面控制功能、账号或设置。若要让远端智能体使用这台 SSH 主机工作区中的浏览器标签页，请打开 Settings → Remote hosts，编辑该主机，在 Advanced（高级）中开启 **Browser tab control**（浏览器标签页控制）。自 v1.4.224 沿用的终端没有 `orca`。请在同一主机上打开新终端运行 `orca` 命令。
 
 如果删除 SSH 工作区时 Orca 无法在主机上删除它，选择 **Remove from Orca**（从 Orca 中移除）即可将它从应用中移除，同时保留主机上的文件。
 

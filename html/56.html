@@ -94,7 +94,7 @@ orca worktree create --repo id:&lt;repoId&gt; --name fix-login --json
 orca worktree create --name child-task --agent codex --prompt "Investigate the flaky login test" --json
 orca worktree set --worktree active --comment "reproduced failure; testing token refresh fix" --json
 orca worktree set --worktree active --workspace-status in-review --unread --json
-orca worktree rm --worktree id:&lt;worktreeId&gt; --force --json
+orca worktree rm --worktree "id:&lt;worktreeId&gt;" --json
 </code></pre></div>
 <p>在 Orca 托管的工作树内执行 <code>worktree create</code> 时，如果 Orca 能推断出父子关系，就会把新工作树记录为子工作树。可传入 <code>--parent-worktree active</code> 明确指定父工作树，独立任务则传入 <code>--no-parent</code>。</p>
 <p>传入 <code>--branch DAT-111-fix-login</code> 就能自行命名 Git 分支，跳过已配置的分支前缀。<code>--name</code> 仍用于设置工作区名称，<code>--base-branch</code> 指定起始引用。如果分支已存在且无法复用，或工作区路径已被占用，Orca 会像新建工作区界面一样给两者同时加上数字后缀。因此 <code>--name task --branch exact</code> 可能生成分支 <code>exact-2</code>，即便 <code>exact</code> 尚未占用。</p>
@@ -208,8 +208,8 @@ orca agent wait 0d6f3f0e-6b0d-4b8e-9d4c-3f2a1b0c9d8e --timeout 300 --json
 <p>每个聊天或终端智能体都有 Orca 会话 ID（<code>orca_session_id:&lt;id&gt;</code>），可通过 Copy Orca Session ID 复制。<code>agent list</code> 列出本机各工作区内的智能体及 ID。终端智能体首次向 Orca 报告后才会显示 ID。执行 <code>/clear</code> 后，聊天保留 ID，终端智能体获得新 ID。ID 归运行智能体的主机所有。其他主机的智能体不会出现在列表中，输出会给出这些主机及列出它们所需的 <code>--environment</code> 参数。完成任务后进入休眠的终端智能体仍列为 <code>done</code>，即使重启 Orca 也一样，除非重新打开后未执行新任务就再次休眠。轮次中途休眠的智能体不会列出。重新打开后，终端智能体再次向 Orca 报告时才会重现（Codex 在下一轮报告）。上述情况都可以用 <code>agent read</code> 读取。<code>agent show</code> 可显示列表中休眠智能体的最后状态，以及重新打开工作区时它会在哪里唤醒。</p>
 <p>在 <code>agent list --json</code> 和 <code>agent show --json</code> 中，<code>state</code> 描述整个会话。例如，<code>state: "working"</code>、<code>workingMode: "monitoring"</code> 和 <code>mainAgentState: "done"</code> 组合起来表示主智能体本轮已完成、后台工作仍在继续，以便与主智能体仍在运行的情况区分。主机会省略未知的详细字段，字段缺失不能说明主智能体已完成。</p>
 <p><code>agent read</code> 读取聊天历史或终端智能体自身的对话记录，不读取屏幕。智能体无需运行，读取也不会启动它。只要 Orca 知道记录位置，就能读取终端智能体（已打开或在工作区中休眠。在 Windows 上，休眠的 WSL 智能体需重新打开标签页后才能读取）。开头可能出现对话历史中最新一轮的状态（<code>state</code> 字段，见 <code>--json</code> 输出）。<code>working</code> 表示该轮尚未完成，可能还看不到回复。<code>done</code> 表示该轮已结束且结果包含回复。中途退出的终端智能体可能一直显示 <code>working</code>，请用 <code>orca agent show</code> 检查。没有状态表示未知，不能当作已完成。<code>agent list</code> 和 <code>agent show</code> 报告 Orca 最后获知的状态，可能与历史记录不同。要给智能体发送 Orca 邮件，请用 <code>orca orchestration send</code>，提供终端句柄（终端智能体）或 <code>orca_session_id:&lt;id&gt;</code>（聊天），请勿使用 <code>orca terminal send</code>。休眠的终端智能体无法接收消息，需先重新打开其工作区。</p>
-<p><code>agent send</code> 将消息发给运行在相应主机上的聊天智能体（配对主机加 <code>--environment &lt;host&gt;</code>）。聊天忙碌时消息会排到当前轮次之后，使用 <code>--now</code> 则可直接引导正在进行的轮次。命令报告消息已接收并输出请求 ID。接收只表示聊天已收下消息，无法保证智能体已阅读或回复。终端智能体不接受此操作。如果响应丢失，给完全相同的命令加上 <code>--retry-request &lt;request-id&gt;</code> 重试。它只重放该请求的结果，不会重复发送。主机不再保留回执时会拒绝重试（一般最长约 30 天，需同一主机和同一调用方）。</p>
-<p><code>agent wait &lt;request-id&gt;</code> 在发送消息的同一主机等待接收该消息的轮次，最多等待 <code>--timeout</code> 秒（默认 60，上限 600）。<code>done</code> 表示轮次已结束并附带结果。只有 <code>success</code> 表示已回复，<code>shared</code> 表示消息加入了由另一条消息开启的轮次。<code>timed_out</code> 表示仍在排队或运行，<code>unproven</code> 表示 Orca 无法判断由哪一轮处理，<code>fenced</code> 表示聊天的对话已被替换，<code>refused</code> 表示智能体在开始任何轮次前就拒绝了消息。只有 <code>done</code> 的退出码为 0，<code>timed_out</code> 为 2，其余为 1。</p>
+<p><code>agent send</code> 将消息发给运行在相应主机上的聊天智能体（配对主机加 <code>--environment &lt;host&gt;</code>）。聊天忙碌时，消息会进入队列。如果上一轮失败，新消息会排在所有暂缓发送的消息之后。旧版配对主机可能会让新消息插队，请更新主机上的 Orca 以保持发送顺序。当 Orca 中出现 <strong>Resume</strong>（继续）选项时，选择它即可按顺序继续处理消息。使用 <code>--now</code> 可单独发送一条用于恢复的消息，或引导正在进行的轮次。命令报告消息已接收并输出请求 ID。接收只表示聊天已收下消息，无法保证智能体已阅读或回复。终端智能体不接受此操作。如果响应丢失，给完全相同的命令加上 <code>--retry-request &lt;request-id&gt;</code> 重试。它只重放该请求的结果，不会重复发送。主机不再保留回执时会拒绝重试（一般最长约 30 天，需同一主机和同一调用方）。</p>
+<p><code>agent wait &lt;request-id&gt;</code> 在发送消息的同一主机等待接收该消息的轮次，最多等待 <code>--timeout</code> 秒（默认 60，上限 600）。<code>done</code> 表示轮次已结束并附带结果。只有 <code>success</code> 表示已回复，<code>shared</code> 表示消息加入了由另一条消息开启的轮次。<code>timed_out</code> 表示仍在排队或运行，<code>unproven</code> 表示 Orca 无法判断由哪一轮处理，<code>fenced</code> 表示聊天的对话已被替换，<code>refused</code> 表示智能体在开始任何轮次前就拒绝了消息。等待不会重启已暂停的队列。请在 Orca 中打开聊天，在 <strong>Resume</strong>（继续）可用时选择它，然后用同一个请求 ID 再次等待。只有 <code>done</code> 的退出码为 0，<code>timed_out</code> 为 2，其余为 1。</p>
 <h2 id="bots">机器人</h2>
 <p>机器人命令在当前运行时选定的主机上执行。应用内操作流程见<a href="45.html">机器人快速入门</a>。</p>
 <div class="sample"><pre><code class="language-bash">orca bot list --json
@@ -366,7 +366,7 @@ orca skills update --all
 </code></pre></div>
 <p><code>install</code> 和 <code>update</code> 在执行命令的机器上使用 Orca 自带的技能安装器，与应用中<strong>更新技能</strong>使用相同的安装规划逻辑。它们不连接 Orca 运行时，也不需要 <code>npx</code>。参见 <a href="61.html#keep-skills-up-to-date">Orca 技能</a>。</p>
 <h2 id="account-host-local-runtime">账号（主机本地运行时）</h2>
-<p>在运行 Orca（<code>orca serve</code> 或桌面应用）的无图形界面主机上，如果远程客户端无法使用<strong>添加账号</strong>（远程运行时范围会禁用此按钮），可用以下命令添加托管的 Claude 或 Codex 账号。</p>
+<p>在运行 Orca（<code>orca serve</code> 或桌面应用）的无图形界面主机上，可以从该主机的 Shell 中添加由 Orca 托管的 Claude 或 Codex 账号。</p>
 <div class="sample"><pre><code class="language-bash">orca account list
 orca account add                 # Claude by default
 orca account add --agent codex

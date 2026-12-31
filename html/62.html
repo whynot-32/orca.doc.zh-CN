@@ -14,7 +14,7 @@
 <p>如果你安装了旧版 Android 应用，请单独安装新的 <code>dev.orca.app</code>。旧应用无法直接更新为新包。</p>
 <h2 id="what-you-can-do-from-mobile">移动端能做什么</h2>
 <ul>
-<li>在 <strong>Agents</strong> 标签页查看所有已连接桌面端的智能体，将它们标为已读或从列表中清除。活动状态由各桌面端提供。</li>
+<li>在 <strong>Threads</strong>（对话串）标签页查看所有已连接桌面端的智能体，将它们标为已读或从列表中清除。活动状态由各桌面端提供。</li>
 <li>查看每个工作树、其中的智能体及当前状态（工作中、已完成或等待输入）。移动端在同一视图中列出所有已连接主机（本地桌面和远程 Orca 服务器）的工作树，切换工作树无须切换设备。SSH 主机上的工作区会在对应行的标记中显示主机健康状况，措辞与桌面端一致，一眼就能看出哪台机器掉线。</li>
 <li>在工作区列表中查看桌面端的项目组。</li>
 <li>在手机上浏览工作区的完整文件树，包括嵌套很深的路径，随时跳转到任意文件，无须等到回到电脑前。视频和音乐文件可以在手机预览界面中播放。在 iPhone、iPad 或搭载 Android 10 及更高版本的设备上，打开工作区视频的预览菜单，选择 <strong>Save video</strong>（保存视频），即可将视频复制到“照片”或手机相册。iPhone 和 iPad 上的 WebM 视频没有此选项，请改用 <strong>Share</strong>（分享）。一旦复制开始，即使取消操作也无法中止复制。</li>
@@ -24,11 +24,11 @@
 <li>使用终端辅助按键栏输入手机键盘不方便输入的按键，包括 <code>Tab</code>、<code>Shift+Tab</code> 和可保持按下状态的 Shift、Ctrl、Alt。可启用 Smart 工具栏执行智能体操作。若要让输入的每个字符都直接进入当前终端，请切换到 <strong>Live</strong> 模式。</li>
 <li>智能体等待输入时，可发送简短回复（<code>continue</code>、<code>yes</code> 或自由文本），附加照片或文件，或点击麦克风口述回复。在 <strong>Live</strong> 模式下，听写文字会插入当前终端，系统不会代你按回车。在 Chat UI 中，附加图片会以缩略图显示在消息中，可以单独发送，也可附带文字。</li>
 <li>在工作区中执行 <strong>Quick Commands</strong>，使用与桌面端列表同步的已保存终端命令或智能体提示词。</li>
-<li>打开会话侧边栏切换标签页、关闭已完成的标签页，或进入 Source Control 和 Files。长按会话标签页可批量关闭标签页，操作包括 <strong>Close Other Tabs</strong>、<strong>Close Tabs to the Left</strong> 和 <strong>Close Tabs to the Right</strong>。系统会跳过尚未保存的 Markdown 标签页及已固定的标签页。</li>
+<li>打开会话侧边栏切换标签页、关闭已完成的标签页，或进入 Source Control 和 Files。长按会话标签页，选择 <strong>Close other tabs</strong>（关闭其他标签页），即可批量关闭其余标签页。系统会跳过尚未保存的 Markdown 标签页及已固定的标签页。</li>
 <li>需要通过手机检查响应式网页时，可以在 <strong>Web</strong> 或 <strong>Mobile</strong> 视图中打开浏览器会话。即使桌面窗口已最小化或电脑进入屏幕保护状态，从手机打开的浏览器标签页仍会继续加载。</li>
 <li>打开工作树或文件夹工作区的 Source Control，在手机上审查变更文件、暂存或取消暂存，并提交更改。</li>
 <li>随时切换智能体当前使用的账号，查看用量和速率限制状态。Codex 获得重置点数后，可以在账号页面使用。</li>
-<li>在手机上创建工作区，使用与桌面端相同的来源模式，包括 Smart、GitHub、Linear、GitLab、Branch 和 Name。如果<strong>连接了多个桌面端</strong>，<strong>New Workspace</strong> 会先询问由哪台主机创建。只连接一台主机时会跳过选择步骤。</li>
+<li>在手机上创建工作区，使用与桌面端相同的来源模式，包括 Smart、GitHub、Linear、GitLab、Branch 和 Name。如果<strong>连接了多个桌面端</strong>，<strong>New workspace</strong> 会先询问由哪台主机创建。只连接一台主机时会跳过选择步骤。</li>
 <li>长按工作区并选择 <strong>Hand over</strong>，可将工作区交给托管智能体，按需附带一个目标。Orca 会与该智能体开启新聊天。</li>
 <li>通过手机在工作区中启动智能体。它的标签页会立刻出现在桌面端，桌面窗口不会因此切换到该工作区。</li>
 <li>打开主机卡片上的 <strong>⋯</strong> 菜单，可执行 <strong>Edit</strong>、<strong>Connect</strong>、<strong>Remove</strong> 等操作。长按仍可快速打开菜单。</li>
@@ -38,7 +38,7 @@
 <li>智能体完成工作时可收到与<a href="64.html">桌面通知</a>同步的推送通知。如果有更新的移动端安装包，应用也会发出提示并提供对应版本的链接。</li>
 </ul>
 <p>移动应用与负责管理会话的桌面端或服务器配合使用。部分功能需使用匹配的移动端版本，并更新主机。</p>
-<p>在 Home 页面可以跨配对电脑浏览 <strong>Threads</strong>（对话串）和 <strong>Workspaces</strong>，在 <strong>Feed</strong> 中搜索，固定常用标签页。打开 <strong>Activity</strong> 可以回顾事件并筛选未读项。<strong>Activity</strong> 默认是第四个标签页。打开 <strong>More</strong> 可以查看 <strong>Usage</strong> 或自定义标签栏。要使用这些 Home 和 Activity 功能，需要同时更新移动应用和桌面端。</p>
+<p>在 Home 页面可以跨配对电脑浏览 <strong>Threads</strong>（对话串）和 <strong>Workspaces</strong>，在 <strong>Feed</strong> 中搜索，固定常用标签页。打开 <strong>Activity</strong> 可以回顾事件并筛选未读项。标签栏默认显示 <strong>Feed</strong>、<strong>Bots</strong>、<strong>Threads</strong>、<strong>Workspaces</strong> 和 <strong>More</strong>。打开 <strong>More</strong> 可以查看 <strong>Activity</strong> 和 <strong>Usage</strong>，也可以自定义标签栏。你已保存的标签页顺序会保留。使用由电脑提供的 Home 页面需要兼容的移动应用和更新后的桌面端。如果你使用的是旧版移动应用内置的 Home 页面，则需要更新移动应用。</p>
 <h2 id="files-and-projects">文件和项目</h2>
 <p>从会话侧边栏打开 <strong>Files</strong> 可以搜索和预览工作区文件，也可编辑并保存文本文件。通过 Files 菜单可以在工作区根目录下创建文件或文件夹。长按文件或文件夹可以重命名或删除，还可以复制或分享文件，或在文件夹中创建新文件和子文件夹。在主机上删除内容是永久操作，系统会要求确认。也可以将手机中的文件上传到工作区文件夹。</p>
 <p>在受支持的配对电脑上，打开 <strong>New workspace</strong> 并选择 <strong>Add project…</strong>，即可打开已有文件夹、通过 URL 克隆仓库或创建 Git 仓库。有多台符合条件的主机时，需要选择电脑。普通文件夹会作为文件夹项目添加，不包含工作树和源代码管理功能。桌面端视图参见<a href="38.html">文件资源管理器</a>。</p>
@@ -67,7 +67,7 @@
 <p>对于受支持的智能体，移动端可选择在 <strong>Chat UI</strong> 中打开会话，也可以使用原始终端。移动端和桌面端的<a href="22.html">聊天界面</a>采用相同的设计，提供易读的对话记录、消息输入框、权限请求、问题卡片和图片附件。</p>
 <ul>
 <li><strong>设备默认值。</strong> 首次启动时，移动端会询问在本机上以哪种方式打开对话串。稍后可在 <strong>Settings → Default agent view</strong>（设置 → 默认智能体视图） 中更改。选择 Chat UI 之前，默认使用终端。</li>
-<li><strong>按会话设置。</strong> 长按会话标签页，选择 <strong>Switch to chat view</strong> 或 <strong>Switch to terminal view</strong>。选择只在该标签页中保留，不改变设备默认值。</li>
+<li><strong>按会话设置。</strong> 长按会话标签页，选择 <strong>Switch to chat</strong> 或 <strong>Switch to terminal</strong>。选择只在该标签页中保留，不改变设备默认值。</li>
 <li><strong>消息输入框。</strong> 输入回复，用 <code>@</code> 引用工作区文件或文件夹，使用共享目录中适用于当前智能体的 <code>/</code> 斜杠命令（Claude 和 Codex 分别提供各自的命令集及说明），附加照片或使用听写功能。图片附件会以可移除的缩略图显示，并随消息一同发送。支持只发图片和一次附加多张图片。</li>
 <li><strong>模型和会话选项。</strong> 输入框中有一排标签，显示当前模型和会话选项。轻点即可选择模型或选项，包括直接选择 Codex 模型，以及在当前模型支持时使用相应服务商的 <strong>Fast mode</strong>。无须切换到原始终端。</li>
 <li><strong>智能体仍由桌面端管理。</strong> Chat UI 是已配对桌面会话的一个视图，不会额外创建云端智能体。</li>
@@ -90,16 +90,16 @@
 <p>如果配对的桌面端版本太旧，启动器会保持禁用，直到桌面端更新。</p>
 <h2 id="session-tabs">会话标签页</h2>
 <p>点击会话标题栏中的标签页数量打开侧边栏。标签页按需要你处理、工作中和空闲分组。点击标签页即可打开。侧边栏还提供 <strong>Source Control</strong>、<strong>Files</strong>、<strong>Checks</strong> 和 <strong>New tab</strong> 入口。</p>
-<p>轻点当前标签页的标题或长按侧边栏中的标签页，可查看 <strong>Close</strong>、<strong>Close Other Tabs</strong>、<strong>Close Tabs to the Left</strong> 和 <strong>Close Tabs to the Right</strong> 等操作。批量关闭会跳过有未保存更改的 Markdown 标签页和已固定的标签页，因为移动端关闭时没有保存提示。对于支持聊天的智能体标签页，还可在同一面板中切换聊天界面与终端。对于 Pi 终端，选择 <strong>Resume in new chat</strong> 可以将对话带入聊天。在 Pi 聊天中则可以选择 <strong>Open a copy in terminal</strong>。如何在不同视图间移动对话，参见<a href="22.html">聊天界面</a>。</p>
+<p>轻点当前标签页的标题或长按侧边栏中的标签页，可查看 <strong>Close tab</strong>（关闭标签页）和 <strong>Close other tabs</strong>（关闭其他标签页）等操作。批量关闭会跳过有未保存更改的 Markdown 标签页和已固定的标签页，因为移动端关闭时没有保存提示。对于支持聊天的智能体标签页，还可在同一面板中切换聊天界面与终端。对于 Pi 终端，选择 <strong>Resume in new chat</strong> 可以将对话带入聊天。在 Pi 聊天中则可以选择 <strong>Open a copy in terminal</strong>。如何在不同视图间移动对话，参见<a href="22.html">聊天界面</a>。</p>
 <h2 id="account-switcher">账号切换器</h2>
 <p>移动应用提供与桌面端状态栏相同的账号切换器，也能直接查看非活动账号的用量。服务商提供会话或每周计量窗口的重置时间戳时，账号页面会显示重置倒计时。在这里切换账号也会切换配对桌面端的账号。</p>
 <p>当 Claude 或 Codex 聊天达到用量上限时，可以从聊天中的限额卡片切换账号，并选择是否自动继续。要使用这些控件，请同时更新移动应用及其配对主机。</p>
 <p>如果当前 Codex 账号获得了<strong>速率限制重置</strong>点数，账号页面会显示可用数量、下一点的到期时间和 <strong>Use reset</strong> 操作。确认后会为当前 Codex 目标（主机或 WSL 发行版）消耗一个点数，并刷新符合条件的速率限制窗口。与桌面端一样，电脑会跟踪这次操作。如果连接不稳定，重试会显示实际结果，绝不会重复扣除点数。可能的结果包括成功、没有符合重置条件的窗口、点数已用完，或已经执行过重置。另见<a href="26.html">用量与速率限制跟踪</a>。</p>
 <h2 id="create-a-workspace">创建工作区</h2>
-<p>在移动端主屏幕打开 <strong>Create Workspace</strong> 或 <strong>New Workspace</strong>，选择来源模式。<strong>Smart</strong> 跨受支持的任务服务商和分支进行搜索。其他模式可以将创建来源限定为 GitHub、Linear、GitLab、某个分支或一个普通工作区名称。选择来源后，在配对的桌面端创建工作区之前，可先通过 <strong>Advanced</strong> 调整命名和分支选项。如果连接了多台桌面电脑，请先选择主机。选择器会显示每个端点，便于区分名称相近的主机。没有已连接的桌面端时，创建操作保持禁用。</p>
+<p>在移动端主屏幕打开 <strong>Create workspace</strong> 或 <strong>New workspace</strong>，选择来源模式。<strong>Smart</strong> 跨受支持的任务服务商和分支进行搜索。其他模式可以将创建来源限定为 GitHub、Linear、GitLab、某个分支或一个普通工作区名称。选择来源后，在配对的桌面端创建工作区之前，可先通过 <strong>Advanced</strong> 调整命名和分支选项。如果连接了多台桌面电脑，请先选择主机。选择器会显示每个端点，便于区分名称相近的主机。没有已连接的桌面端时，创建操作保持禁用。</p>
 <p>要在基于文件夹的项目组中创建文件夹工作区，请在项目选择器中选中该组并输入工作区名称。在 Tasks 的 GitHub Projects 视图中，如果某个事项的仓库尚未加入 Orca，请选择 <strong>Clone to</strong> 将其克隆到电脑，或选择 <strong>Choose its folder…</strong> 添加其文件夹，然后继续创建工作区。这些选项需要主机支持。</p>
 <h2 id="edit-a-paired-host">编辑配对主机</h2>
-<p>在主机列表中，点击主机卡片的 <strong>⋯</strong> 按钮或长按卡片，然后选择 <strong>Edit host</strong>。</p>
+<p>在主机列表中，点击主机卡片的 <strong>⋯</strong> 按钮或长按卡片，然后选择 <strong>Edit computer</strong>。</p>
 <ul>
 <li><strong>Name</strong> 只设置这部手机上的显示名称。它会覆盖桌面电脑的机器名。清空后即可恢复使用桌面电脑的名称。</li>
 <li><strong>Address</strong> 可以填写 IP、<code>host:port</code> 或 <code>ws://</code> / <code>wss://</code> 地址。未指定端口时，保留当前端口，或默认使用 <code>6768</code>。修改地址只会改变这部手机的连接目的地，<strong>不会</strong>重新配对。如果同一台桌面电脑改用其他路径访问，例如从家庭局域网切换到 Tailscale，可以使用此功能。</li>
@@ -108,19 +108,19 @@
 <p>在受支持的电脑上，<strong>Edit computer</strong> 还可用于更新 Orca 和智能体命令行工具。有 Orca 更新可用时，选择 <strong>Update</strong> 下载更新，并查看重启会停止哪些工作。只有你确认后，电脑才会执行重启。不支持这种更新方式的主机会显示手动更新说明。参见<a href="02.html#updates">安装 → 更新</a>。</p>
 <p><strong>Updates</strong> 区域还可能提供该电脑能访问的服务器的更新。支持自行更新的服务器会打开更新面板，基于 SSH 管理的服务器则由电脑执行更新。如果 SSH 管理的服务器上有终端正在运行，请先查看提示，再决定是否选择 <strong>Update anyway</strong>。</p>
 <h2 id="source-control-on-mobile">移动端源代码管理</h2>
-<p>在工作树会话中打开会话侧边栏，点击 <strong>Source Control</strong>。这里适合处理小幅后续改动。可以检查分支状态、查看变更路径、暂存或取消暂存文件，并在准备就绪后提交已暂存的内容。还可以浏览分支提交，在差异视图中打开对应的变更文件。查看差异时，可以在文件间跳转、折叠上下文，并在代码旁阅读或添加拉取请求审查评论。你也可以解决冲突并完成合并。如果分支已经有 GitHub 拉取请求，请在尚未关联 PR 的空白状态中使用 <strong>Link an existing PR</strong> 关联已有 PR，无须再新建。</p>
+<p>在工作树会话中打开会话侧边栏，点击 <strong>Source Control</strong>。这里适合处理小幅后续改动。可以检查分支状态、查看变更路径、暂存或取消暂存文件，并在准备就绪后提交已暂存的内容。还可以浏览分支提交，在差异视图中打开对应的变更文件。查看差异时，可以在文件间跳转、折叠上下文，并在代码旁阅读或添加拉取请求审查评论。你也可以解决冲突并完成合并。如果分支已经有 GitHub 拉取请求，请在尚未关联 PR 的空白状态中使用 <strong>Link pull request</strong> 关联已有 PR，无须再新建。</p>
 <p>PR 面板也支持 GitLab 合并请求，包括自行托管的实例。打开合并请求，可查看其状态、评论、流水线作业和审查人，或执行可用的审查和合并操作。参见<a href="32.html">拉取请求和合并请求</a>。</p>
 <h2 id="browser-links">浏览器链接</h2>
 <p>在手机的 <strong>Settings → Browser → Open links</strong> 中，可以为聊天和终端输出中的网页链接选择 <strong>Ask each time</strong>（每次询问）、<strong>Orca browser on desktop</strong>（桌面端 Orca 浏览器）或 <strong>Phone browser</strong>（手机浏览器）。选择每次询问时，还会提供 <strong>Copy link</strong>。如果桌面端无法打开浏览器标签页，Orca 会改用手机浏览器。请同时更新手机应用和桌面端，以使用这项共享设置。</p>
 <p>手机控制桌面浏览器标签页时，在桌面端提示栏中选择 <strong>Take back all</strong> 即可收回所有控制权。</p>
 <h2 id="browser-view-on-mobile">移动端浏览器视图</h2>
-<p>移动浏览器窗格提供 <strong>Web / Mobile</strong> 切换开关。使用 <strong>Web</strong> 查看普通网页，使用 <strong>Mobile</strong> 则会要求配对的桌面端浏览器提供手机大小的响应式视口。</p>
+<p>移动端浏览器窗格的 <strong>⋯</strong> 菜单中有 <strong>Desktop site</strong>（桌面版网站）开关。开启后可查看普通网页，关闭后则会要求配对的桌面端浏览器提供手机大小的响应式视口。</p>
 <h2 id="appearance-and-language">外观和语言</h2>
 <p>在移动端 <strong>Settings</strong> 中，从 Appearance 下选择 <strong>Light</strong>、<strong>Dark</strong> 或 <strong>System</strong>，在 Language 下选择显示语言。要使用最新的移动端设置，请更新 Orca Mobile 以及桌面端或服务器。</p>
 <h2 id="terminal-settings">终端设置</h2>
 <p>移动终端提供专门的 <strong>Terminal settings</strong> 页面（Settings → Terminal）。</p>
 <ul>
-<li><strong>Text size</strong> 设置 50% 至 200% 的基础缩放比例。WebView 在适应宽度的基础上应用该比例。在终端中双指捏合缩放也会对齐到相同的预设值，并保存设置。此设置按设备生效，不影响桌面终端。</li>
+<li><strong>Font and size</strong> 设置 50% 至 200% 的基础缩放比例。WebView 在适应宽度的基础上应用该比例。在终端中双指捏合缩放也会对齐到相同的预设值，并保存设置。此设置按设备生效，不影响桌面终端。</li>
 <li><strong>Predictive local echo</strong> 可以为手机终端选择 Off、Auto 或 Always，并设置预测文本的样式。Auto 会在高延迟连接下预测输入。参见<a href="50.html#predictive-typing-on-remote-terminals">预测输入</a>。</li>
 <li><strong>Autocomplete &amp; autocorrect</strong> 默认关闭，防止操作系统改写命令栏中的命令、参数或路径。开启后可使用手机常见的输入辅助功能。无论是否开启，实时键盘捕获输入仍会传输原始按键。</li>
 </ul>

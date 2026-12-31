@@ -24,7 +24,7 @@
 <li>窗格中已没有活跃的子智能体或团队成员。只要仍有关联的子任务，仅凭服务商报告“done”还不足以休眠。</li>
 </ul>
 <p>任何一项检查不通过，终端都会继续运行。每个智能体窗格单独检查、独立休眠。已完成任务的窗格可以休眠，同一工作树中的其他窗格或标签页可以继续运行。</p>
-<p>手动休眠会一次性停止整个工作树。在侧边栏中让工作树休眠，若有嵌套的子工作树，请使用 <strong>Sleep → With Descendants</strong>。参见<a href="05.html">工作树</a>。手动休眠会保留<strong>已完成</strong>和<strong>已中断</strong>的可恢复会话，以便重新打开工作树时仍能用原来的恢复参数启动。即使窗格已不再活动，这些会话记录也不会被清除。</p>
+<p>手动休眠会一次性停止整个工作树。在侧边栏中让工作树休眠，若有嵌套的子工作树，请使用 <strong>Sleep → With Descendants (N)</strong>。参见<a href="05.html">工作树</a>。手动休眠会保留<strong>已完成</strong>和<strong>已中断</strong>的可恢复会话，以便重新打开工作树时仍能用原来的恢复参数启动。即使窗格已不再活动，这些会话记录也不会被清除。</p>
 <h2 id="tuning-the-idle-window">调整空闲时长</h2>
 <p>在 <strong>Put idle agents to sleep</strong> 开关下方，使用 <strong>Sleep after</strong> 设置后台智能体完成工作后需空闲多少分钟，Orca 才会将它暂停。</p>
 <ul>
@@ -34,7 +34,7 @@
 </ul>
 <p>时长越长，暂停次数越少，节省的内存也越少。时长越短，暂停越频繁，下次切回时需要花时间恢复。</p>
 <h2 id="finding-sleeping-worktrees">查找休眠中的工作树</h2>
-<p>侧边栏筛选菜单可控制是否显示休眠中的工作树。如果经常隐藏它们，可以在 <a href="71.html">Settings → Keyboard shortcuts</a> 中为 <strong>Toggle Sleeping Workspaces</strong> 指定快捷键，无须打开筛选菜单即可切换显示或隐藏。</p>
+<p>侧边栏筛选菜单可控制是否显示休眠中的工作树。如果经常隐藏它们，可以在 <a href="71.html">Settings → Keyboard shortcuts</a> 中为 <strong>Toggle sleeping workspaces</strong> 指定快捷键，无须打开筛选菜单即可切换显示或隐藏。</p>
 <h2 id="resuming">恢复</h2>
 <p>切回已休眠智能体的标签页时，Orca 会使用与<a href="24.html">智能体会话历史</a>相同的恢复参数重新启动智能体 CLI，例如 <code>claude --resume &lt;id&gt;</code>、<code>codex resume &lt;id&gt;</code> 等。对话、工作目录和服务商会话会从上次停下的地方继续。无须单击任何按钮，将终端切到前台就会自动恢复。</p>
 <p>恢复时还会沿用 Orca 最初打开该智能体时记录的启动命令、参数和私有环境。</p>

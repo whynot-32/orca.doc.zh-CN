@@ -11,34 +11,33 @@
 <h2 id="commit">提交</h2>
 <ol>
 <li>在 Source Control 面板暂存已修改的文件。</li>
-<li>在底部面板编写提交信息，或使用 <strong>Generate with AI</strong>，让 Orca 根据已暂存的更改起草提交信息。</li>
+<li>在底部面板编写提交信息，或使用 <strong>Generate commit message with AI</strong>，让 Orca 根据已暂存的更改起草提交信息。</li>
 <li>焦点位于 Source Control 且主操作为 Commit 时，点击 <strong>Commit</strong>，或在 macOS 上按 <code>Cmd-Enter</code>，在 Windows/Linux 上按 <code>Ctrl-Enter</code>。</li>
 </ol>
 <p>仓库中的提交前钩子会照常运行。钩子失败时，Orca 会直接在面板中显示输出。</p>
 <p>提交失败时，可在失败详情中选择 <strong>Fix with AI</strong>，在当前工作树启动默认智能体，并附上钩子输出、此次尝试使用的提交信息和已暂存的文件列表。提示词仅要求智能体修复问题，不会要求它绕过钩子、提交、推送或发起审查。</p>
 <h2 id="push">推送</h2>
 <p><strong>Push</strong> 会将工作树的分支推送到 <code>origin</code>，首次推送时还会设置上游分支。如果本地分支落后，Orca 不会擅自强制推送。</p>
-<p>当你通过变基、修订或压缩提交等方式改写历史，并且远端只有本地提交的旧版本时，Source Control 面板会提供单独的 <strong>Force push with lease</strong> 操作，须由你明确选择。常规 Push 失败后不会自动改用此操作。按钮会标明即将替换的提交数量和上游分支名称，便于你确认影响范围。强制推送使用 <code>--force-with-lease</code>。如果本地记录的远端状态已过时，推送会中止，避免覆盖他人的提交。</p>
+<p>当你通过变基、修订或压缩提交等方式改写历史，并且远端只有本地提交的旧版本时，Source Control 面板会提供单独的 <strong>Force Push</strong> 操作，须由你明确选择。常规 Push 失败后不会自动改用此操作。将鼠标悬停在按钮上，提示框会显示即将替换的提交数量和上游分支名称，便于你确认影响范围。强制推送使用 <code>--force-with-lease</code>。如果本地记录的远端状态已过时，推送会中止，避免覆盖他人的提交。</p>
 <h2 id="open-a-hosted-review">在托管平台发起审查</h2>
 <p>推送分支后，使用 Source Control 面板中的托管审查操作创建拉取请求（PR）或合并请求（MR）。提交前请确认基准分支、标题、描述和草稿状态。Bitbucket Cloud 可以使用同一表单创建拉取请求。它不支持草稿 PR，因此表单中会隐藏 Draft。对于 GitHub，如果所选基准分支已有打开的 PR，可以选择 <strong>Stack this PR above #N</strong>。参见<a href="32.html#stacked-pull-requests">堆叠式拉取请求</a>。</p>
 <p>对于已推送的分支，<strong>Create PR</strong> 会在提交前运行已配置的生成智能体，起草标题和描述，避免发送占位标题和空正文。即使智能体返回的草稿状态不同，Orca 仍会保留你选择的 Draft 状态。</p>
 <p>如果 Create PR 流程需要补做一次提交，而提交因钩子拒绝或工作树处于无法提交的状态而失败，对话框会给出详细的失败摘要，并显示钩子输出和后续操作按钮，方便你了解情况。使用摘要中的 <strong>Fix with AI</strong> 可将失败交给智能体处理，也可以自行解决后重新执行。</p>
 <p>在创建审查的对话框中，使用 <strong>Generate pull request details with AI</strong>，可以让 Orca 根据分支差异和提交起草标题、描述和草稿状态。生成的文案会尽量用简短易懂的段落解释问题和解决方法，并指导如何引用关联的议题（关联 GitHub 议题时应使用 <code>Fixes</code> 还是 <code>Refs</code>）。Orca 会保留你选择的基准分支。如果描述为空，则拒绝提交并明确提示错误，方便重试，避免发出空正文。创建审查前请核对各个字段。如果将 OMP 选为操作智能体，Source Control AI 可以通过 OMP 执行这些生成操作。</p>
 <h2 id="per-repo-ai-action-recipes">按仓库配置 AI 操作方案</h2>
-<p><strong>Generate with AI</strong>、<strong>Generate pull request details with AI</strong>、<strong>Fix with AI</strong> 和 <strong>Resolve with AI</strong> 都是 Source Control AI 操作。每项操作都有对应的<strong>操作方案</strong>，用于指定触发操作时 Orca 使用的智能体、CLI 参数和提示词模板。可在 <a href="71.html">Settings → Git &amp; review</a> → <strong>Action recipes</strong> 中编辑，设为全局默认值或仅应用于当前仓库。对于提交信息、拉取请求详情、分支名称和聊天名称，可在操作卡片中选择智能体、<strong>Model</strong> 和 <strong>Effort</strong> 并保存。其他文本操作若未指定模型，默认使用提交信息的模型。原有的 Arguments 仍然有效。如果选择器替代了已识别的模型或推理强度参数，Orca 会在保存时移除对应参数。</p>
+<p><strong>Generate commit message with AI</strong>、<strong>Generate pull request details with AI</strong>、<strong>Fix with AI</strong> 和 <strong>Resolve with AI</strong> 都是 Source Control AI 操作。每项操作都有对应的<strong>操作方案</strong>，用于指定触发操作时 Orca 使用的智能体、CLI 参数和提示词模板。可在 <a href="71.html">Settings → Git &amp; review</a> → <strong>Action recipes</strong> 中编辑，设为全局默认值或仅应用于当前仓库。对于提交信息、拉取请求详情、分支名称和聊天名称，可在操作卡片中选择智能体、<strong>Model</strong> 和 <strong>Effort</strong> 并保存。其他文本操作若未指定模型，默认使用提交信息的模型。原有的 Arguments 仍然有效。如果选择器替代了已识别的模型或推理强度参数，Orca 会在保存时移除对应参数。</p>
 <p>提交信息模板可以使用 <code>{basePrompt}</code>、<code>{branch}</code>、<code>{stagedFiles}</code>、<code>{stagedPatch}</code> 和 <strong><code>{linkedIssue}</code></strong> 等变量。PR 详情还支持 <code>{baseBranch}</code>、<code>{currentTitle}</code>、<code>{currentBody}</code>、<code>{commitSummary}</code>、<code>{changedFiles}</code> 和 <code>{patch}</code>。</p>
 <p><code>{linkedIssue}</code> 会展开为工作区关联的 <strong>GitHub 议题编号</strong>。未关联时为空，包括仅使用 Linear 或 GitLab 的工作区。建议在提示词中用文字说明使用条件。直接写 <code>Fixes #{linkedIssue}</code> 会在未关联时变成 <code>Fixes #</code>。</p>
 <p>如果仓库为某项操作设置了自己的方案，保存对全局默认值的更改不会影响它。设置窗格中的 <strong>Repository overrides</strong> 会列出哪些仓库使用了不同的配置，以及覆盖了哪些项目（智能体、CLI 参数或命令模板）。使用 <strong>Review</strong> 链接可以跳转到相应仓库的设置，更新或移除覆盖项。</p>
-<h2 id="amend">修订提交</h2>
-<p>修订提交需要明确选择 <strong>Commit → Amend</strong>。未经确认，Orca 不会修订已推送的提交。</p>
+<p><a id="amend"></a></p>
 <h2 id="source-control-panel">源代码管理面板</h2>
-<p>侧边栏的 <strong>Source Control</strong> 面板让你在当前视图中就能执行上述操作，包括暂存或放弃文件更改、编写提交信息，以及一键 <strong>Commit</strong>、<strong>Push</strong>、<strong>Pull</strong> 或 <strong>Sync</strong>。即使路径包含非 ASCII 字符，也会按 UTF-8 显示。即使变更文件列表有显示数量上限，<strong>Stage all</strong> 仍会暂存所有更改，因为主机会解析完整路径集合。</p>
+<p>侧边栏的 <strong>Source Control</strong> 面板让你在当前视图中就能执行上述操作，包括暂存或放弃文件更改、编写提交信息，以及一键 <strong>Commit</strong>、<strong>Push</strong>、<strong>Pull</strong> 或 <strong>Sync</strong>。即使路径包含非 ASCII 字符，也会按 UTF-8 显示。即使变更文件列表有显示数量上限，<strong>Stage All</strong> 仍会暂存所有更改，因为主机会解析完整路径集合。</p>
 <p>顶部的分支信息行在对比基准上方显示当前分支或分离的 HEAD（<code>branch → base</code>），旁边是 <strong>Create PR</strong> 或现有 PR 的链接。在创建 PR 或执行远程操作时，你始终能看到自己所在的分支。如果分支有可用的合并基点，一个小标签会显示相对于该分叉点新增和删除的总行数。这个数字来自一次范围差异对比，不会把暂存和未暂存区域的行数简单相加。如果主机提供分类统计，将鼠标悬停在标签上可查看 <strong>Code breakdown</strong>，包括 <strong>Source</strong>、<strong>Tests</strong> 和 <strong>Generated</strong>（仅在非零时显示）。分类仅根据路径推断，不分析文件内容。过长的分支名会截断，以免遮住标签。</p>
 <p><strong>Committed</strong> 显示从当前分支与所选基准分支的共同祖先起算的更改，排除仅发生在基准分支上的改动。如果未跟踪文件与自该共同祖先以来被删除或重命名的文件路径重叠，行数统计标签会清除原来的数字，直到重新得到准确总数。暂存该文件即可恢复准确统计。</p>
 <p>单击 Source Control 中的分支名，可以直接切换或创建分支。文件夹工作区也提供 Source Control，每个已关联的仓库对应一张卡片。</p>
 <p>从变更文件区的标题栏或其 <strong>More</strong> 菜单中打开 <strong>Graph</strong>，可浏览本地和远程分支、标签、提交及变更文件。选中一条提交后，可以检出它、拣选它或撤销它。</p>
 <p>使用变更文件区的标题栏按钮可以切换 <strong>View as tree</strong> 和 <strong>View as list</strong>。右键单击已更改的文件，可选择 <strong>Copy Path</strong> 或 <strong>Copy Relative Path</strong>（相对于工作树根目录）。</p>
-<p>面板底部的主按钮会随状态变化，让你单击一次即可执行下一步。有未暂存的更改时显示 <strong>Stage Files</strong>，然后变为 <strong>Commit</strong>，接着根据分支与上游的关系显示 <strong>Push</strong>、<strong>Pull</strong> 或 <strong>Sync</strong>。</p>
+<p>面板底部的主按钮会随状态变化，让你单击一次即可执行下一步。有未暂存的更改时显示 <strong>Stage All</strong>，然后变为 <strong>Commit</strong>，接着根据分支与上游的关系显示 <strong>Push</strong>、<strong>Pull</strong> 或 <strong>Sync</strong>。</p>
 <p>当合并、变基、拣选或还原操作因冲突而暂停时，分支行会显示当前操作和下一项可用操作。如果已启用 AI 操作，可使用 <strong>Resolve with AI</strong>（<strong>Resolve</strong>）将冲突交给智能体处理，也可选择 <strong>Review conflicts</strong> 自行检查。准备好后使用 <strong>Continue</strong>。如果某一步失败，该行可能提供 <strong>Retry</strong>。要停止不再需要的进行中操作，请打开其 <strong>⋯</strong> 菜单，连续选择两次 <strong>Abort</strong>（<strong>Abort merge</strong> / <strong>Abort rebase</strong>）确认中止。</p>
 <h2 id="next-steps">后续步骤</h2>
 <ul>
@@ -47,4 +46,4 @@
 </ul>
 <div class="next"><a href="30.html"><small>上一篇</small>代码来源归属</a><a href="32.html"><small>下一篇</small>托管平台上的代码审查、议题与 Actions</a></div>
 <footer><a href="../index.html">文档目录</a> · <a href="../LICENSE">MIT 许可</a> · 非官方中文译本　<a href="#top">回到顶部 ↑</a></footer>
-</article><aside><span>本页目录</span><a class="h2" href="#commit">提交</a><a class="h2" href="#push">推送</a><a class="h2" href="#open-a-hosted-review">在托管平台发起审查</a><a class="h2" href="#per-repo-ai-action-recipes">按仓库配置 AI 操作方案</a><a class="h2" href="#amend">修订提交</a><a class="h2" href="#source-control-panel">源代码管理面板</a><a class="h2" href="#next-steps">后续步骤</a></aside></main></body></html>
+</article><aside><span>本页目录</span><a class="h2" href="#commit">提交</a><a class="h2" href="#push">推送</a><a class="h2" href="#open-a-hosted-review">在托管平台发起审查</a><a class="h2" href="#per-repo-ai-action-recipes">按仓库配置 AI 操作方案</a><a class="h2" href="#source-control-panel">源代码管理面板</a><a class="h2" href="#next-steps">后续步骤</a></aside></main></body></html>

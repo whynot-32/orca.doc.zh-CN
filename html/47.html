@@ -91,7 +91,7 @@
 </ul>
 <p>如果 Orca 能识别出是他人发起的请求，它会在机器人通过 Orca 撰写的 Linear 新评论、Gmail 草稿、带描述的新日历活动和 Google 文档评论中，添加类似“asked by Maya via Scout”（Maya 通过 Scout 提出请求）的一行文字。除非有人事先编辑，否则这行文字会随草稿一起发送。Orca 还会在机器人创建的云端硬盘文件、文件夹和 Google 文档的描述以及云端硬盘共享邮件中注明请求人。无法识别请求人时不会添加说明。编辑现有内容时（如更改议题）也不会添加。要查看并调整机器人的具体访问范围，请参阅<a href="49.html">安全性</a>。</p>
 <h2 id="how-a-request-reaches-your-computer">请求如何到达你的计算机</h2>
-<p>使用云端连接器时，你的计算机会主动连接 Orca Cloud 获取新请求，无需接受外部传入的连接。如果计算机正在休眠或离线，用户请求最多会等待一天，等计算机恢复在线后再执行。机器人会在收到请求的消息串、拉取请求或议题中答复。</p>
+<p>使用云端连接器时，你的计算机会主动连接 Orca Cloud 获取新请求，无需接受外部传入的连接。如果计算机正在休眠或离线，来自 GitHub 或 Linear 的用户请求最多会等待一天，来自 Slack 或 Discord 的请求只会短暂等待。机器人会在收到请求的对话串、拉取请求或议题中答复。</p>
 <h2 id="telegram">Telegram</h2>
 <p>打开 <strong>Connectors → Add → Telegram</strong>，扫描二维码或选择 <strong>Open in Telegram</strong>（在 Telegram 中打开），然后在 Telegram 中创建机器人。也可以选择 <strong>Use a BotFather token instead</strong>（改用 BotFather 令牌）来连接现有机器人。如果它已使用 Webhook，Orca 会先询问你是否断开。Telegram 由你的计算机或已配对的主机连接，未登录 Orca 时也可以使用令牌。</p>
 <p>给机器人发私信，或将它加入群组后提及它。在群组中，沿同一条回复链发送的消息会延续对话。在论坛话题中提及机器人，即可在该话题中发起对话。默认只有机器人在 Telegram 上的所有者能向它提问或批准操作。使用连接器上的 <strong>Who can ask</strong>（谁可以提问）添加曾给机器人发消息的人。添加的人员也能回答提示问题、批准操作和停止当前轮次。</p>
@@ -100,7 +100,9 @@
 <p>如果群组隐私模式仍处于开启状态，请在 <code>@BotFather</code> 中用 <code>/setprivacy</code> 将其关闭，或将机器人设为群管理员。对于关闭隐私模式前已加入的群组，请先移除机器人再重新添加，然后在连接器卡片上选择 <strong>Check</strong>（检查）。如果其他应用也在轮询同一个机器人，请停止该应用，再选择 <strong>Retry</strong>（重试）。</p>
 <h2 id="feishu-and-lark">飞书和 Lark</h2>
 <p>打开 <strong>Connectors → Add → Feishu / Lark</strong>，选择你使用的服务并按提示设置。若出现二维码，可扫码配置，也可以手动设置应用。你的组织可能需要管理员启用应用。</p>
-<p>给机器人发私信或在群里提及它。通过连接器上的 <strong>Who can ask</strong> 向个人或群组授权。在获准的群组中，提及机器人即可提问。根据组织批准的权限，后续每次追问可能都要重新提及它。在私信里，新开的话题各自对应一段独立对话，机器人会在相应话题中回复。</p>
+<p>给机器人发私信或在群里提及它。通过连接器上的 <strong>Who can ask</strong> 向个人或群组授权。</p>
+<p>在群里，机器人会引用你的消息作答。要继续对话，请引用它的回复。任务耗时超过 20 秒时，群里会出现一张带有 <strong>Stop</strong>（停止）按钮的卡片。在卡片出现之前，引用你自己的问题并回复“stop”也能停止任务。在对话串或话题群中，机器人会在相应的对话串里回复。</p>
+<p>在获准的群组中，提及机器人即可提问。根据组织批准的权限，后续每次追问可能都要重新提及它。在私信里，新开的话题各自对应一段独立对话，机器人会在相应话题中回复。</p>
 <p>在群组中，默认只有提及机器人时，它才会回应。如果希望它也处理其他消息，可以让它设置自动化任务，例如“有人在 Support Desk 群发消息时，判断消息是否在报告软件缺陷”。你和机器人共同加入的群组中有成员发送新消息时，自动化任务就能触发，机器人会在原消息的话题中回复。每条匹配的消息都会触发一次运行，计入你的智能体套餐用量，因此请指定群组，消息较多时还可以限定关键词或发送者。此功能需要 <code>im:message.group_msg</code> 权限，你的计算机也必须保持开机。</p>
 <h2 id="imessage">iMessage</h2>
 <p>在 Mac 上打开 <strong>Connectors → Add → iMessage</strong>，按步骤授权访问“信息”。你可以给自己发消息，也可以在另一台 Mac 或另一个 Mac 用户账号下使用单独的机器人地址。使用单独地址时，请按设置对话框中的配对说明操作。</p>
@@ -108,7 +110,7 @@
 <p>每个机器人都有自己的 Slack 应用，在其他人眼中显示为 <code>@bot-name</code>。大家可以在频道里提及它，或给它发私信。收到消息后，机器人会在它所在的计算机上开始工作。</p>
 <p>首次向 Slack 工作区添加机器人时，Orca 会要求提供 Slack <strong>App Configuration Token</strong>（应用配置令牌）。Slack 将此令牌提供给你，让工具能代你创建应用。Orca 会用它为每个机器人创建独立的 Slack 应用，各自使用自己的名称和头像。</p>
 <ol>
-<li>在 Orca 中选择 <strong>Get your configuration token</strong>（获取配置令牌）。在 Slack 应用设置中找到 <strong>Your App Configuration Tokens</strong>（你的应用配置令牌），选择 <strong>Generate Token</strong>（生成令牌）。</li>
+<li>在 Orca 中选择 <strong>Get config token</strong>（获取配置令牌）。在 Slack 应用设置中找到 <strong>Your App Configuration Tokens</strong>（你的应用配置令牌），选择 <strong>Generate Token</strong>（生成令牌）。</li>
 <li>选择机器人的目标工作区。</li>
 <li>复制 <strong>Refresh Token</strong>（刷新令牌，以 <code>xoxe-</code> 开头），粘贴到 Orca 中。</li>
 </ol>
@@ -128,7 +130,7 @@
 <h2 id="github">GitHub</h2>
 <ol>
 <li>登录 Orca。在机器人的 <strong>Connectors</strong> 中选择 GitHub，再选择 <strong>Connect GitHub</strong>（连接 GitHub）。在浏览器中使用 GitHub 登录。</li>
-<li>选择 <strong>Install the Orca app</strong>（安装 Orca 应用），在允许机器人工作的仓库中安装。组织仓库可能需要组织所有者批准。</li>
+<li>选择 <strong>Install app</strong>（安装应用），在允许机器人工作的仓库中安装 Orca 应用。组织仓库可能需要组织所有者批准。</li>
 <li>为机器人选择 <strong>Turn on</strong>（开启）。</li>
 </ol>
 <p>要关联其他 GitHub 账号，请在连接器所在行的菜单中选择 <strong>Add another GitHub account</strong>（添加其他 GitHub 账号）。在 <strong>Settings → Bots</strong> 中账号的 <strong>GitHub</strong> 区域，可管理各个已关联账号。</p>

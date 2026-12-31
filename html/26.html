@@ -25,7 +25,7 @@
 <li><strong>OpenCode Go</strong> 的用量来自控制台 API，需要在 <strong>Settings → AI Provider Accounts → OpenCode Go → OpenCode Go session cookie</strong> 中提供完整的 <code>opencode.ai</code> Cookie 请求头，包括 <code>__Host-console_session</code>。仅有 <code>auth</code> Cookie 不够。</li>
 <li><strong>Cursor</strong> 使用电脑上现有的 Cursor 登录状态。Orca 会在状态栏、Usage 弹窗和 <strong>Settings → AI Provider Accounts → Cursor</strong> 中显示套餐月用量。Orca 不会代你登录。如果保存的会话过期，请运行 <code>cursor-agent login</code>。用量请求遭拒会显示为用量获取失败，不会被视为登录已过期。</li>
 <li><strong>DeepSeek 预付费余额</strong> 需要在 <strong>Settings → AI Provider Accounts → DeepSeek API</strong> 中添加 API 密钥。若未在 Orca 中保存密钥，Orca 也会使用 <code>DEEPSEEK_API_KEY</code>。余额显示在 Usage 弹窗和已配对移动端的 Accounts 页面中。</li>
-<li><strong>Copilot</strong> 的 AI 点数显示在状态栏和 Accounts 中。</li>
+<li><strong>GitHub Copilot</strong> 的 AI 点数显示在状态栏和 Accounts 中。</li>
 <li><strong>ZCode</strong> 的 <strong>Coding Plan</strong> 额度与从磁盘对话记录中读取的会话历史一起显示。</li>
 <li><strong>GLM Coding Plan</strong> 可直接在 <strong>Settings → AI Provider Accounts → GLM Coding Plan</strong> 中关联。选择套餐所属站点（Z.AI 或智谱 BigModel），保存套餐 API 密钥即可。无须登录 ZCode CLI。已保存的密钥优先于 ZCode CLI 登录状态。该套餐和其他服务商一样出现在用量列表中。</li>
 </ul>
@@ -53,7 +53,7 @@
 <li><strong>Detailed</strong> 显示每个计量窗口的完整用量条、标签和百分比。</li>
 <li><strong>Compact</strong> 仅显示各服务商最接近上限的窗口。空间充足时，数字旁还会显示窗口名称（<code>5h</code>、<code>wk</code>）。</li>
 </ul>
-<p>在 <a href="71.html">Settings → Appearance → Status bar → Usage percentages</a> 中选择 <strong>% used</strong>（已用百分比）或 <strong>% remaining</strong>（剩余百分比），即可指定这些数字的显示方式。</p>
+<p>在 <a href="71.html">Settings → Appearance → Status bar → Usage percentages</a> 中选择 <strong>Used</strong>（已用百分比）或 <strong>Remaining</strong>（剩余百分比），即可指定这些数字的显示方式。</p>
 <p>没有实时数据的行会显示简短状态，例如 <strong>Loading usage…</strong>、<strong>not signed in</strong>、<strong>Usage unavailable</strong>、<strong>No usage data</strong> 或服务商特有的错误。可以从 Claude 和 Codex 所在行进入账号切换界面，选择 <strong>Manage Accounts…</strong> 则会打开设置。</p>
 <h3 id="mobile">移动端</h3>
 <p>在配套应用中，打开主机的 <strong>Accounts</strong> 页面即可使用同样的账号切换器并查看用量。如果 Codex 获得了<strong>速率限制重置</strong>点数，可以在该页面消费一个点数进行重置（参见<a href="62.html">移动端配套应用</a>）。</p>

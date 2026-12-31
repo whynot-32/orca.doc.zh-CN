@@ -18,7 +18,7 @@ Claude Code 是 Anthropic 的命令行智能体。Orca 可在[聊天界面](22-�
 
 ## 启动
 
-在任意工作树的工作区启动器或终端的**智能体组合框**中选择 **Claude Code**。Orca 会在工作树目录内启动它，并接入状态钩子，让侧边栏实时显示工作中、等待回应和已完成等状态。在 **Settings → Agents** 的 Claude Code 行中选择 **Chat** 或 **CLI**，可以决定新会话是在聊天界面还是终端中打开。
+在任意工作树的工作区启动器中选择 **Claude Code**，或打开终端标签栏的 **New tab** 菜单，选择或搜索 **Claude Code**。Orca 会在工作树目录内启动它，并接入状态钩子，让侧边栏实时显示工作中、等待回应和已完成等状态。在 **Settings → Agents** 的 Claude Code 行中选择 **Chat** 或 **CLI**，可以决定新会话是在聊天界面还是终端中打开。
 
 <a id="usage--rate-limits"></a>
 

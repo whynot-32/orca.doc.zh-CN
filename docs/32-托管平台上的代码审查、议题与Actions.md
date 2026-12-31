@@ -27,11 +27,11 @@
 - 推送工作树中的分支后，从 Source Control 面板发起托管审查。创建前请确认基准分支、标题、描述和草稿状态。
 - 创建或打开托管审查时，Source Control 的分支信息行始终显示当前分支。Create PR 操作不会取代分支标签。
 - 已关联的审查会连同状态一起显示在侧边栏，便于判断分支的审查仍然开放、已经合并还是已经关闭。
-- 如果 Orca 已获取关联 PR 或 MR 的 URL，分支信息行会显示一个小巧的 **Open review page in browser** 链接。单击即可跳转至 GitHub、GitLab、Bitbucket、Azure DevOps 或 Gitea 上的审查页面，无须打开内置 PR 视图。
+- 如果 Orca 已获取关联 PR 或 MR 的 URL，分支信息行会显示简短的 **PR #N** 或 **MR #N** 链接。
 - 从已关联的审查或议题的更多操作菜单中选择 **Open in Orca browser**，即可在当前工作树的浏览器标签页中打开相应 URL，无须离开终端或任务视图。
 - 对于 GitHub 拉取请求，可以在侧边栏的 PR 操作菜单中复制审查链接，或在确认状态变更后关闭或重新打开审查。
-- 对于处于草稿状态的 GitHub 拉取请求和 GitLab 合并请求，可使用侧边栏操作 **Mark ready for review** 或 **Close**。前者会移除 GitLab 的 Draft/WIP 状态。审查仍是草稿时，合并和自动合并均不可用。
-- 如需更改已关联的 GitLab 合并请求，可打开 Checks 侧边栏中的审查链接菜单，选择 **Unlink MR** 或 **Link another MR**。
+- 对于处于草稿状态的 GitHub 拉取请求和 GitLab 合并请求，可在侧边栏选择 **Mark ready for review** 标记为可审查，或选择 **Close PR** / **Close MR** 关闭请求。标记为可审查会移除 GitLab 的 Draft/WIP 状态。审查仍是草稿时，合并和自动合并均不可用。
+- 如需更改已关联的 GitLab 合并请求，可打开 Checks 侧边栏中的审查链接菜单，选择 **Unlink MR from workspace** 或 **Link another MR**。
 - 在 SSH 工作区中，GitLab 合并请求和议题操作根据工作区主机的 `GITLAB_HOST` 进行路由，确保写入正确的服务器。
 - GitHub 检查、审查和评论可直接在 PR 标签页中打开。GitLab 合并请求和议题也在同一审查界面中打开。
 - GitHub PR 页面的标签页下方有状态栏，显示审查状态和下一步可用操作。Files 工具栏用于控制文件树、统一或分栏布局、空白字符、自动换行及文件折叠。将文件标记为 **Viewed** 后，等 GitHub 确认变更，文件就会自动折叠。
@@ -39,7 +39,7 @@
 - 在 Checks 面板中，可以回复审查讨论中的任意评论，包括根评论下的回复。
 - GitHub PR 的对话评论和行内审查讨论中的评论都有表情回应选择器，提供与 GitHub 相同的八种回应（👍 👎 😄 😕 ❤️ 🎉 🚀 👀）。已经显示的表情标签可以点击来添加或取消回应。GitLab 评论不受影响。
 - PR 评论分组按从新到旧排列，有新回复的讨论会排到顶部。Timeline 标签页仍按从旧到新排列。
-- 当 GitHub 拉取请求有检查失败时，在 PR 视图中使用 **Fix broken checks**，可将失败的检查名称和链接交给智能体。
+- 当 GitHub 拉取请求有检查失败时，在 PR 视图中使用 **Fix checks**，可将失败的检查名称和链接交给智能体。
 - 使用 PR 视图顶部的 **Review** 提交 GitHub 审查。先写摘要，选择 **Comment**、**Approve** 或 **Request changes**，然后提交（`⌘ Enter` / `Ctrl+Enter`）。Comment 和 Request changes 必须填写摘要。Approve 和 Request changes 要求文件已加载且提交已确定。提交这两种审查结论前，Orca 会检查当前提交。如果提交发生变化，需先刷新并审查新改动。自己的拉取请求只能使用 **Comment**，因为 GitHub 会拒绝其他两项。如果已在 github.com 开始审查，必须先在那里完成。同一对话框中的 **Review on GitHub** 会打开该 PR 的 Files 页面，供你逐行审查。没有可用于发送审查的本地仓库或配对服务器时，**Review** 会直接打开该页面。
 - 若想在合并控件附近直接批准审查，可使用状态栏中合并按钮旁的 **Approve**。它会打开一个小框，让你填写可选评论后发送批准。批准生效后显示 **Approved**。此操作不适用于自己的拉取请求。在狭窄的 PR 视图中，这个控件会为合并按钮让出空间，请改用 **Review**。
 

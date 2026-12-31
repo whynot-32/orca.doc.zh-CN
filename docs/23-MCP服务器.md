@@ -60,7 +60,7 @@ Grok、Cursor、Droid 和 Antigravity 终端（`agy`）仅读取自己的 MCP �
 
 ## 仓库和机器人的配置
 
-**Project Settings → MCP servers** 会列出主机上的服务器，并为每台服务器提供针对该仓库或文件夹项目的开关。该开关与服务器页面 Workspaces 列表中的勾选项同步。**From this repo's files** 以只读方式列出仓库自身的 `.mcp.json`（或 `.cursor/mcp.json`）中定义的服务器，并提供打开文件的按钮。
+**Project Settings → MCP servers** 会列出主机上的服务器，并为每台服务器提供针对该仓库或文件夹项目的开关。该开关与服务器页面 Workspaces 列表中的勾选项同步。**From this repo’s files** 以只读方式列出仓库自身的 `.mcp.json`（或 `.cursor/mcp.json`）中定义的服务器，并提供打开文件的按钮。
 
 在机器人的 **Tools** 中开启 **Your MCP servers** 后，机器人即可使用主机上的服务器，范围遵循 **Workspaces added later** 设置。此选项默认关闭。关闭时会立即撤销机器人对主机服务器的访问权限，机器人独有的工具保持不变。参见[机器人连接器](47-机器人的连接器.md)。
 
@@ -68,7 +68,7 @@ Grok、Cursor、Droid 和 Antigravity 终端（`agy`）仅读取自己的 MCP �
 
 ## 问题排查
 
-服务器无法工作时，对应行会显示原因，例如 **Needs sign-in**（需要登录）、**Command not found**（找不到命令）、**Can't reach**（无法连接）或启动错误。可以在详情页或通过 **Refresh** 重新检查。某个智能体也可能被整体禁用，例如受到组织的 Claude 设置限制，服务器页面上相应的智能体行会说明情况。
+服务器无法工作时，对应行会显示原因，例如 **Needs sign-in**（需要登录）、**Command not found on &lt;host&gt;**（在指定主机上找不到命令）、**Can’t reach &lt;host&gt;**（无法连接到指定主机）或启动错误。可以在详情页或通过 **Refresh** 重新检查。某个智能体也可能被整体禁用，例如受到组织的 Claude 设置限制，服务器页面上相应的智能体行会说明情况。
 
 <a id="related"></a>
 
