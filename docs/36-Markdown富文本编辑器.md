@@ -48,13 +48,13 @@ GitHub 风格的提醒会显示为带标题的彩色提示框。如果引用块�
 
 在 Orca 的富文本编辑器中审查 Markdown 时，选中渲染后的文本即可添加标注，无须切回 Markdown 源码。Orca 会将备注与选中的源码范围关联，让你在继续编辑渲染后文档的同时查看评论。
 
-**Add Review Note** 的默认快捷键是 `Cmd+Shift+A` / `Ctrl+Shift+A`，可在 [Settings → Keyboard shortcuts](71-设置参考.md) 中重新绑定。
+**Add review note** 的默认快捷键是 `Cmd+Shift+A` / `Ctrl+Shift+A`，可在 [Settings → Keyboard shortcuts](71-设置参考.md) 中重新绑定。
 
 <a id="front-matter"></a>
 
 ## 文档头部元数据
 
-富文本编辑器和渲染预览默认显示 YAML 和 TOML 格式的头部元数据（front matter），这样无须切换到 Markdown 源码即可查看文档和静态网站文章的元数据。如果只想看正文，打开编辑器的 **More actions**（`…`）菜单，选择 **Hide front matter**。使用同一菜单中的 **Show front matter** 可恢复显示。此开关按文件生效，隐藏某篇文档的元数据不会影响其他文档。
+富文本编辑器和渲染预览默认显示 YAML 和 TOML 格式的头部元数据（front matter），这样无须切换到 Markdown 源码即可查看文档和静态网站文章的元数据。如果只想看正文，打开编辑器的 **More actions**（`…`）菜单，取消勾选 **Front Matter**。在同一菜单中重新勾选即可恢复显示。此开关按文件生效，隐藏某篇文档的元数据不会影响其他文档。
 
 <a id="tables"></a>
 

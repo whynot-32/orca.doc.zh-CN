@@ -14,7 +14,7 @@
 1. 点击 **Add Codex account**，在浏览器中完成 Codex 登录。
 1. 为每个账号重复上述步骤。Orca 添加的每个账号都保留独立的登录上下文，因此添加新账号不会让其他账号退出登录。
 
-添加账号是可选操作。如果没有添加账号，Orca 会使用你平时登录的 Codex 账号（**System default**）。
+添加账号是可选操作。如果没有添加账号，Orca 会使用你平时登录的 Codex 账号（**Codex CLI login**）。
 
 <a id="swap-accounts"></a>
 
@@ -32,9 +32,11 @@
 
 <a id="system-default"></a>
 
-## 系统默认账号
+<a id="codex-cli-login"></a>
 
-**System default** 这一行代表当前主机 `~/.codex` 下登录的 Codex 账号。在 Orca 中添加的托管账号都在各自独立的主目录中运行，不会改写该登录信息。若希望启动时与 Orca 外部终端中的 `codex` 保持一致，请选择 System default。
+## Codex CLI 登录账号
+
+**Codex CLI login** 这一行代表当前主机 `~/.codex` 下登录的 Codex 账号。在 Orca 中添加的托管账号都在各自独立的主目录中运行，不会改写该登录信息。若希望启动时与 Orca 外部终端中的 `codex` 保持一致，请选择 Codex CLI login。
 
 <a id="mcp-sign-ins"></a>
 

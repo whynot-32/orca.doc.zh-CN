@@ -44,20 +44,20 @@
 <p>Droid 和 Kimi 终端会话同样可以使用 <strong>Resume in New Chat</strong>，聊天会在会话原来的文件夹中恢复。Hermes 终端会话可以在原工作区和原配置下使用 <strong>Resume in New Chat</strong>。参见 <a href="22.html#structured-chat">Hermes 聊天要求</a>。</p>
 </li>
 <li>
-<p><strong>Copy resume command</strong> 将同一条 Shell 命令复制到剪贴板，供外部终端使用。</p>
+<p><strong>Copy Resume Command</strong> 将同一条 Shell 命令复制到剪贴板，供外部终端使用。</p>
 </li>
 <li>
-<p><strong>Copy session ID</strong> / <strong>Copy log path</strong> 复制会话 ID 或日志路径，便于编写脚本或将对话记录附在错误报告中。</p>
+<p><strong>Copy Session ID</strong> / <strong>Copy Log Path</strong> 复制会话 ID 或日志路径，便于编写脚本或将对话记录附在错误报告中。</p>
 </li>
 <li>
-<p><strong>Open log</strong> / <strong>Reveal log</strong> 在 Orca 中打开原始对话记录文件，或在系统文件管理器中定位该文件。</p>
+<p><strong>Open Log</strong> / <strong>Reveal Log</strong> 在 Orca 中打开原始对话记录文件，或在系统文件管理器中定位该文件。</p>
 </li>
 <li>
-<p><strong>Open cwd</strong> 将会话的工作目录作为工作区打开。</p>
+<p><strong>Open Working Directory</strong> 在系统文件管理器中显示该会话的工作目录。</p>
 </li>
 </ul>
 <blockquote>
-<p><strong>Resume 需要本地工作区。</strong> Resume 在显示 Orca 界面的电脑上运行智能体 CLI。如果连接着远程工作区，请先切回本地工作区再单击 <strong>Resume</strong>。也可以选择 <strong>Copy resume command</strong>，自行在远程主机上执行。</p>
+<p><strong>Resume 需要本地工作区。</strong> Resume 在显示 Orca 界面的电脑上运行智能体 CLI。如果连接着远程工作区，请先切回本地工作区再单击 <strong>Resume</strong>。也可以选择 <strong>Copy Resume Command</strong>，自行在远程主机上执行。</p>
 </blockquote>
 <h2 id="where-the-transcripts-come-from">对话记录的来源</h2>
 <p>Orca 读取各智能体自己保存在磁盘上的会话数据，包括 Codex 的 <code>~/.codex/sessions</code>、Claude 的 <code>~/.claude</code> 历史记录、Muse Code 的 <code>~/.local/share/muse/sessions</code>、Cursor 的会话日志、OpenCode 的旧版会话文件或 <code>~/.local/share/opencode/opencode.db</code>、CodeBuddy 在 <code>.codebuddy/projects</code> 下的项目对话记录、ZCode 存储的记录、Qoder 的 <code>~/.qoder/projects</code> 记录等。无须额外启用功能。只要 CLI 写入了对话记录，下次扫描后就能在面板中看到。使用标题栏的 <strong>Refresh Session History</strong> 按钮可随时重新扫描。</p>

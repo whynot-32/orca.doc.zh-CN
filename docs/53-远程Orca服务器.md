@@ -29,7 +29,7 @@ Server computer · Orca server
 
 请在**服务器计算机**上安装 Codex、Claude Code、OpenCode、`git` 以及使用的各服务商 CLI，并完成身份验证。笔记本电脑上的登录状态不会自动带到服务器。
 
-在无图形界面的 `orca serve` 主机上，请通过服务器的 shell 注册由 Orca 管理的 Claude / Codex 账号（远程客户端的 **Add account** 按钮已禁用）。
+在无图形界面的 `orca serve` 主机上，请通过服务器的 shell 注册由 Orca 管理的 Claude / Codex 账号。
 
 ```bash
 orca account add --agent claude
@@ -105,7 +105,7 @@ Tailscale 会为服务器分配一个专用地址，通常以 `100.` 开头。Or
 
 *在客户端为服务器命名，粘贴访问链接并添加。示例中的配对码已隐去。*
 
-添加服务器后，Orca 会保存它，新项目仍可选择其他主机。仅当希望需要路由到服务器的项目、终端、服务商检查，以及浏览器或移动端交接默认使用该服务器时，才需更改 **Settings → Remote hosts** 中的 **New projects open on**（新项目打开位置）。
+添加服务器后，Orca 会保存它，新项目仍可选择其他主机。如果希望经由服务器运行的项目、终端、服务商检查以及浏览器或移动端交接都默认使用这台服务器，请打开 **Settings → Remote hosts**，在该服务器的 **⋯** 菜单中选择 **Open new projects here**（在此处打开新项目）。
 
 <a id="use-the-remote-server"></a>
 
@@ -269,13 +269,17 @@ cli="$HOME/.local/share/orca-server/bin/orca-ide"
 
 也可以先将 `"$HOME/.local/share/orca-server/bin"` 加到 `PATH` 的最前面，再运行 `orca-ide serve service install` 和 `orca-ide pair --address <server-tailscale-ip-or-lan-address>`。默认配置支持 Tailscale 和局域网客户端。若要通过公网地址配对，请为 `serve service install` 加上 `--pairing-address <public-hostname>` 或 `--allow-public`。仅安装服务器时，不提供浏览器窗格、听写或配对 Web 客户端，这些功能随桌面应用提供。
 
-在 Linux x64 上，如果服务器使用默认的 `orcad` 运行时，通过 `--supervise` 运行（例如使用 `orca-ide serve service install`），且数据目录可写，则已配对的桌面端以及通过这些桌面端连接的手机都可以更新服务器。这适用于通过服务器压缩包（Node 或独立 Bun 版本）、AppImage、`.deb` 或 `.rpm` 软件包安装的服务器。此类 `orcad` 更新无需 `sudo`，更新文件会在数据目录内的 `.orca-remote/` 下准备并启用，不会改动基础安装目录或已有的 `systemd` 用户服务单元。如果 `orcad` 服务器未使用 `--supervise` 运行，或 `orcad` 安装在 `arm64` Linux 上，仍需手动更新。在 Linux 上通过 `.deb` 或 `.rpm` 安装且使用桌面图形界面（**Share this computer**）或 `ORCA_SERVE_RUNTIME=electron` 运行的服务器，也需要手动更新。早于远程更新功能的版本需要先手动升级一次。
+在 Linux x64 上，如果服务器使用默认的 `orcad` 运行时，通过 `--supervise` 运行（例如使用 `orca-ide serve service install`），且数据目录可写，则已配对的桌面端以及通过这些桌面端连接的手机都可以更新服务器。这适用于通过服务器压缩包（Node 或独立 Bun 版本）、AppImage、`.deb` 或 `.rpm` 软件包安装的服务器。这些服务器也会自动更新。新稳定版发布后，服务器会下载新版本，等到没有任务运行时再重启并切换到新版本。要关闭自动更新，可在手机的 **Edit computer**（编辑计算机）中关闭 **Update automatically**（自动更新），也可在桌面端的 **Settings → General → Updates** 中选择该服务器进行设置。
+
+此类 `orcad` 更新无需 `sudo`，更新文件会在数据目录内的 `.orca-remote/` 下准备并启用，不会改动基础安装目录或已有的 `systemd` 用户服务单元。如果 `orcad` 服务器未使用 `--supervise` 运行，或 `orcad` 安装在 `arm64` Linux 上，仍需手动更新。在 Linux 上通过 `.deb` 或 `.rpm` 安装且使用桌面图形界面（**Share this computer**）或 `ORCA_SERVE_RUNTIME=electron` 运行的服务器，也需要手动更新。早于远程更新功能的版本需要先手动升级一次。
 
 手动升级前，请先停止服务器。若使用压缩包安装，请将校验过的发行包解压到新目录，再将启动命令或现有服务指向新的启动程序。若使用软件包或 AppImage，请原地升级。保留原有的服务账号、参数、环境和配置目录路径，以便服务器继续使用已有数据和配对信息。如果编辑了 systemd 用户单元，请先运行 `systemctl --user daemon-reload`，再重启服务器。
 
 通过已配对客户端更新 `orcad` 后，服务器会从数据目录内 `.orca-remote/` 下的当前活动副本启动，不再从基础安装目录或软件包启动。以后启动支持选择版本槽位的基础发行版时，只有当基础版本高于当前版本，服务器才会启动这个较新的版本并继续支持远程更新。较旧的基础版本会被忽略并记入启动日志，相同版本也会被忽略，因此仅覆盖基础安装目录无法手动降级。通过软件包安装的服务器仍使用已安装的软件包提供浏览器窗格和听写功能。
 
-如果新版本未能通过启动检查，服务器会尝试自动回滚到上一版本。若恢复失败，监控进程会停止运行，服务器会保持停止状态，直到运维人员将其恢复。如果更新后的服务器随后反复崩溃（15 分钟内失败 6 次），监控进程也会停止重启服务器，直到有人介入。排除故障后，只有在自动生成的服务未被修改且仍使用原始选项时，才能使用 `orca-ide serve service install`。如果未使用系统服务，请运行 `orca-ide serve --supervise --force`。
+如果新版本未能通过启动检查，服务器会尝试自动回滚到上一版本。若恢复失败，监控进程会停止运行，服务器会保持停止状态，直到运维人员将其恢复。
+
+如果服务器在更新后的一周内反复崩溃（15 分钟内失败 6 次），它会回滚到此次更新前的版本，并保留当前数据。如果旧版本无法接替运行，或最近一周内没有更新，监控进程就不再尝试重启，服务器会保持停止状态，直到有人介入。排除故障后，只有在自动生成的服务未被修改且仍使用原始选项时，才能使用 `orca-ide serve service install`。如果未使用系统服务，请运行 `orca-ide serve --supervise --force`。
 
 <a id="orca-serve-as-a-service"></a>
 

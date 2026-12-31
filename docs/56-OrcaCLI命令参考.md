@@ -154,7 +154,7 @@ orca worktree create --repo id:<repoId> --name fix-login --json
 orca worktree create --name child-task --agent codex --prompt "Investigate the flaky login test" --json
 orca worktree set --worktree active --comment "reproduced failure; testing token refresh fix" --json
 orca worktree set --worktree active --workspace-status in-review --unread --json
-orca worktree rm --worktree id:<worktreeId> --force --json
+orca worktree rm --worktree "id:<worktreeId>" --json
 ```
 
 在 Orca 托管的工作树内执行 `worktree create` 时，如果 Orca 能推断出父子关系，就会把新工作树记录为子工作树。可传入 `--parent-worktree active` 明确指定父工作树，独立任务则传入 `--no-parent`。
@@ -338,9 +338,9 @@ orca agent wait 0d6f3f0e-6b0d-4b8e-9d4c-3f2a1b0c9d8e --timeout 300 --json
 
 `agent read` 读取聊天历史或终端智能体自身的对话记录，不读取屏幕。智能体无需运行，读取也不会启动它。只要 Orca 知道记录位置，就能读取终端智能体（已打开或在工作区中休眠。在 Windows 上，休眠的 WSL 智能体需重新打开标签页后才能读取）。开头可能出现对话历史中最新一轮的状态（`state` 字段，见 `--json` 输出）。`working` 表示该轮尚未完成，可能还看不到回复。`done` 表示该轮已结束且结果包含回复。中途退出的终端智能体可能一直显示 `working`，请用 `orca agent show` 检查。没有状态表示未知，不能当作已完成。`agent list` 和 `agent show` 报告 Orca 最后获知的状态，可能与历史记录不同。要给智能体发送 Orca 邮件，请用 `orca orchestration send`，提供终端句柄（终端智能体）或 `orca_session_id:<id>`（聊天），请勿使用 `orca terminal send`。休眠的终端智能体无法接收消息，需先重新打开其工作区。
 
-`agent send` 将消息发给运行在相应主机上的聊天智能体（配对主机加 `--environment <host>`）。聊天忙碌时消息会排到当前轮次之后，使用 `--now` 则可直接引导正在进行的轮次。命令报告消息已接收并输出请求 ID。接收只表示聊天已收下消息，无法保证智能体已阅读或回复。终端智能体不接受此操作。如果响应丢失，给完全相同的命令加上 `--retry-request <request-id>` 重试。它只重放该请求的结果，不会重复发送。主机不再保留回执时会拒绝重试（一般最长约 30 天，需同一主机和同一调用方）。
+`agent send` 将消息发给运行在相应主机上的聊天智能体（配对主机加 `--environment <host>`）。聊天忙碌时，消息会进入队列。如果上一轮失败，新消息会排在所有暂缓发送的消息之后。旧版配对主机可能会让新消息插队，请更新主机上的 Orca 以保持发送顺序。当 Orca 中出现 **Resume**（继续）选项时，选择它即可按顺序继续处理消息。使用 `--now` 可单独发送一条用于恢复的消息，或引导正在进行的轮次。命令报告消息已接收并输出请求 ID。接收只表示聊天已收下消息，无法保证智能体已阅读或回复。终端智能体不接受此操作。如果响应丢失，给完全相同的命令加上 `--retry-request <request-id>` 重试。它只重放该请求的结果，不会重复发送。主机不再保留回执时会拒绝重试（一般最长约 30 天，需同一主机和同一调用方）。
 
-`agent wait <request-id>` 在发送消息的同一主机等待接收该消息的轮次，最多等待 `--timeout` 秒（默认 60，上限 600）。`done` 表示轮次已结束并附带结果。只有 `success` 表示已回复，`shared` 表示消息加入了由另一条消息开启的轮次。`timed_out` 表示仍在排队或运行，`unproven` 表示 Orca 无法判断由哪一轮处理，`fenced` 表示聊天的对话已被替换，`refused` 表示智能体在开始任何轮次前就拒绝了消息。只有 `done` 的退出码为 0，`timed_out` 为 2，其余为 1。
+`agent wait <request-id>` 在发送消息的同一主机等待接收该消息的轮次，最多等待 `--timeout` 秒（默认 60，上限 600）。`done` 表示轮次已结束并附带结果。只有 `success` 表示已回复，`shared` 表示消息加入了由另一条消息开启的轮次。`timed_out` 表示仍在排队或运行，`unproven` 表示 Orca 无法判断由哪一轮处理，`fenced` 表示聊天的对话已被替换，`refused` 表示智能体在开始任何轮次前就拒绝了消息。等待不会重启已暂停的队列。请在 Orca 中打开聊天，在 **Resume**（继续）可用时选择它，然后用同一个请求 ID 再次等待。只有 `done` 的退出码为 0，`timed_out` 为 2，其余为 1。
 
 <a id="bots"></a>
 
@@ -594,7 +594,7 @@ orca skills update --all
 
 ## 账号（主机本地运行时）
 
-在运行 Orca（`orca serve` 或桌面应用）的无图形界面主机上，如果远程客户端无法使用**添加账号**（远程运行时范围会禁用此按钮），可用以下命令添加托管的 Claude 或 Codex 账号。
+在运行 Orca（`orca serve` 或桌面应用）的无图形界面主机上，可以从该主机的 Shell 中添加由 Orca 托管的 Claude 或 Codex 账号。
 
 ```bash
 orca account list

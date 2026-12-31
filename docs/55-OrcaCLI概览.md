@@ -45,7 +45,7 @@ orca worktree current --json
 orca worktree set --worktree active --comment "reproduced bug" --json
 orca worktree set --worktree active --gitlab-issue 42 --gitlab-mr 77 --json
 orca worktree set --worktree active --pr null --json
-orca worktree rm --worktree id:<id> --force --json
+orca worktree rm --worktree "id:<id>" --json
 ```
 
 有关选择器、设置选项、父子工作树和更完整的命令列表，请参阅 [Orca CLI 参考](56-OrcaCLI命令参考.md)。

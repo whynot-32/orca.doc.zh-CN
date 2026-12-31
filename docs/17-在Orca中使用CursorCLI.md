@@ -18,7 +18,7 @@ Cursor CLI 是 Cursor 的命令行智能体。Orca 可在[聊天界面](22-聊�
 
 ## 启动
 
-在工作区启动器或终端的**智能体组合框**中选择 **Cursor**。Orca 会在当前工作树中启动它，在侧边栏跟踪工作中、等待回应和已完成等状态。在 **Settings → Agents** 的 Cursor 行中选择 **Chat** 或 **CLI**，即可指定新会话默认使用的界面。
+在工作区启动器中选择 **Cursor**，或打开终端标签栏的 **New tab** 菜单，选择或搜索 **Cursor**。Orca 会在当前工作树中启动它，在侧边栏跟踪工作中、等待回应和已完成等状态。在 **Settings → Agents** 的 Cursor 行中选择 **Chat** 或 **CLI**，即可指定新会话默认使用的界面。
 
 <a id="model-selection"></a>
 

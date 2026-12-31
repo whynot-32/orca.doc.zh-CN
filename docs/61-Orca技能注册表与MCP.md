@@ -51,14 +51,14 @@ orca skills get orchestration --full
 
 ## 保持技能为最新版本
 
-Orca 能自行更新自带技能，无需 `npx`、Git、Node 或网络。只有文件夹中仅包含 `SKILL.md`，且内容与 Orca 曾发布的版本一致，才会被视为未修改的 Orca 副本。只有这类副本会被原地重写，包括共享位置 `~/.agents/skills/<name>`，或智能体技能目录中的实际文件夹，例如 `~/.claude/skills/<name>`。其他副本会原样保留，并报告**你修改过此副本**或**其他技能已占用此名称**。Orca 不会删除并非由它创建的文件夹。
+Orca 能自行更新自带技能，无需 `npx`、Git、Node 或网络。只有文件夹中仅包含 `SKILL.md`，且内容与 Orca 曾发布的版本一致，才会被视为未修改的 Orca 副本。只有这类副本会被原地重写，包括共享位置 `~/.agents/skills/<name>`，或智能体技能目录中的实际文件夹，例如 `~/.claude/skills/<name>`。其他副本会原样保留，并提示 **This copy differs from Orca's**（此副本与 Orca 的副本不同）或 **A different skill uses this name**（其他技能占用此名称）。Orca 不会删除并非由它创建的文件夹。
 
 当你使用的 Orca 版本 随附了某个已安装技能的新版本时，应用会执行以下操作。
 
 - 显示**有可用更新**的提示和徽标。更新只处理已有该技能的位置，不会为其他智能体新增技能。
-- 打开 **Update skills**（更新技能），列出所有位置和对应操作，包括**无变化**、**将更新**、**将创建链接**或**保持原样**及原因。保留的副本可以选择 **Replace**（替换），默认关闭。替换时先将该副本移到 `~/.agents/.orca-skill-backups/`，再将 Orca 的副本放到原位置。
+- 打开 **Update skills**（更新技能），列出所有位置和对应操作，包括 **No change**（无变化）、**Update**（更新）、**Link**（创建链接）或 **Update skipped**（跳过更新）及跳过原因。保留的副本可以选择 **Replace**（替换），默认关闭。替换时先将该副本移到 `~/.agents/.orca-skill-backups/`，再将 Orca 的副本放到原位置。
 - 严格执行你检查过的计划。如果打开对话框后文件夹发生变化，该技能会提示**自检查后已更改**，不会向该位置写入任何内容。
-- 逐一显示技能更新结果，例如 `Updated · 1 left alone: You've changed this copy`（已更新，1 个已修改的副本保持原样）。运行时在状态栏显示进度。
+- 逐一显示技能更新结果，例如先显示 **Updated**（已更新），接着显示 **Update skipped: This copy differs from Orca's**（已跳过更新，此副本与 Orca 的副本不同）。运行时在状态栏显示进度。
 
 以上功能适用于本机安装的技能。应用暂不检查 WSL 项目、SSH 主机和配对 Orca 服务器，请在这些环境中运行 `orca skills update`。
 
@@ -93,7 +93,7 @@ orca skills update --all --force                         # also replace copies l
 
 打开 **Skills → Share skills**（技能 → 共享技能），可以通过一个不公开列出、可撤销的链接发布单个技能或技能包。发布需要 Orca 账号。请先检查包含的文件、脚本、可执行文件、摘要及可选发行说明。已发布的每个版本都不可变，后续本地编辑不会悄悄改变接收者安装的内容。
 
-任何持有效链接的人都能免登录查看和安装所分享的技能，请像保管凭据一样保护链接。接收者先核对具体版本，选择全部或部分技能，再为本机、已配对的 Orca 运行时、WSL 或 SSH 主机选择全局或工作区范围。已在本地修改的技能默认为 **Keep local**（保留本地）。用 **Skills → Manage installs** 更新、回滚或移除 Orca 安装的副本，用 **Settings → Share Skills** 复制或撤销有效链接。撤销会阻止后续访问，已安装的副本仍会保留。
+任何持有效链接的人都能免登录查看和安装所分享的技能，请像保管凭据一样保护链接。接收者先核对具体版本，选择全部或部分技能，再为本机、已配对的 Orca 运行时、WSL 或 SSH 主机选择全局或工作区范围。对于你修改过的本地副本，以及由其他方式安装的本地副本，Orca 默认都会保留。只勾选你愿意丢弃并替换的副本。用 **Skills → Manage installs** 更新、回滚或移除 Orca 安装的副本，用 **Settings → Share Skills** 复制或撤销有效链接。撤销会阻止后续访问，已安装的副本仍会保留。
 
 另有一项默认关闭的独立权限 **Settings → Share Skills → Allow agents and the Orca CLI to publish skill links**（允许智能体和 Orca CLI 发布技能链接）。开启后，智能体可以通过 CLI 发布明确指定的一组技能。
 

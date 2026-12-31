@@ -12,9 +12,9 @@
 <ol>
 <li>在侧边栏打开 <strong>Tasks</strong>，从来源选择器中选取 <strong>Jira</strong>。即使尚未保存凭据，Jira 也默认与 GitHub 和 Linear 并列。</li>
 <li>单击 <strong>Connect Jira</strong>。此时会弹出 <strong>Connect Jira site</strong> 对话框。</li>
-<li>选择 <strong>Cloud</strong> 或 <strong>Self-hosted (Server / Data Center)</strong>。</li>
+<li>选择 <strong>Atlassian Cloud</strong> 或 <strong>Self-hosted</strong>。</li>
 </ol>
-<p><strong>Cloud（云端）</strong></p>
+<p><strong>Atlassian Cloud</strong>（云端）</p>
 <ul>
 <li><strong>Jira Cloud site URL</strong> 填写 Jira Cloud 站点 URL，例如 <code>https://example.atlassian.net</code>。</li>
 <li><strong>Atlassian email</strong> 填写 Atlassian 账号的邮箱地址。使用限定权限范围的令牌时，此项可选。留空则使用 Bearer 身份验证。</li>
@@ -25,11 +25,11 @@
 <p>使用 SSH 连接时，令牌和 API 请求由远程运行时管理。旧版远程运行时仍要求提供邮箱和不限定权限范围的令牌。更新远程运行时即可使用限定权限范围的令牌。</p>
 <p><strong>Self-hosted（自托管）</strong></p>
 <ul>
-<li><strong>Jira base URL</strong> 填写 Server/DC 的基础 URL。如果 Jira 不在 根路径 <code>/</code> 下，还需包含具体路径。</li>
+<li><strong>Jira site URL</strong> 填写 Server/DC 的基础 URL。如果 Jira 不在根路径 <code>/</code> 下，还需包含具体路径。</li>
 <li>可选的身份验证方式如下。
 <ul>
 <li><strong>Personal access token</strong> 使用 Bearer 个人访问令牌（PAT），较新的 Server/DC 推荐此方式。</li>
-<li><strong>Username and password</strong> 使用基本身份验证，适用于不支持 PAT 的旧版实例。</li>
+<li><strong>Username &amp; password</strong> 使用基本身份验证，适用于不支持 PAT 的旧版实例。</li>
 </ul>
 </li>
 </ul>
@@ -48,9 +48,9 @@
 <li>打开议题，可在侧边抽屉中查看完整描述、评论和元数据。可直接编辑状态（通过可用的状态转换）、优先级、负责人和自定义字段。</li>
 <li>使用抽屉中的评论输入框添加评论。</li>
 <li>如果误关 <strong>New Jira issue</strong> 对话框，包括按 Escape、选择 Cancel、单击外部或关闭按钮，标题和描述都会保留。在同一次应用运行期间重新打开对话框即可恢复文字。创建成功后草稿会清除，应用重启后不保留。议题类型等选择器仍使用打开时的常规默认值。</li>
-<li>同一对话框还允许你预先指定负责人。可选 <strong>Automatic</strong>（项目默认值）、<strong>me</strong>，或搜索任意可指派的用户。仅当 Jira 的创建界面允许填写负责人时才会显示此选择器，范围限定在所选项目和站点内。</li>
+<li>同一对话框还允许你预先指定负责人。可选 <strong>Automatic</strong>（项目默认值）、<strong>Assign to me</strong>（<code>&lt;name&gt;</code>），或搜索任意可指派的用户。仅当 Jira 的创建界面允许填写负责人时才会显示此选择器，范围限定在所选项目和站点内。</li>
 <li>从 Jira 议题创建工作树会预填任务名称，并将工作树关联到该议题，使代码审查与议题保持关联。</li>
-<li>在 <strong>Create workspace</strong> 对话框中，也可将 Jira 议题 URL（<code>https://…/browse/ABC-123</code>）粘贴到名称字段，或将字段切换为 <strong>Jira</strong> 搜索，按文本选择议题。Orca 会填写工作区名称、关联议题，并在工作树卡片上显示议题键、摘要和 <strong>View on Jira</strong> 操作。粘贴时支持匹配多个站点。如果多个已连接站点与 URL 同源，Orca 会询问使用哪个站点。如果没有匹配项，则会提示该站点尚未连接。</li>
+<li>在 <strong>Create workspace</strong> 对话框中，也可将 Jira 议题 URL（<code>https://…/browse/ABC-123</code>）粘贴到名称字段，或将字段切换为 <strong>Jira</strong> 搜索，按文本选择议题。Orca 会填写工作区名称、关联议题，并在工作树卡片上显示议题键和摘要。单击议题标题即可打开相应链接。粘贴时支持匹配多个站点。如果多个已连接站点与 URL 同源，Orca 会询问使用哪个站点。如果没有匹配项，则会提示该站点尚未连接。</li>
 <li>Orca 按仓库记住上次使用的任务来源。以 Jira 为任务来源的仓库下次打开时会默认选择 Jira。</li>
 </ul>
 <blockquote>

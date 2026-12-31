@@ -124,7 +124,7 @@ drop CONDUCTOR_PORT, and list the run actions so I can save them as Quick Comman
 <p><strong>两种方案都用了？</strong> 如果在添加 <code>orca.yaml</code> 前已点击卡片上的保存按钮，项目的 <strong>Command source &amp; orca.yaml</strong> 设置（位于 <strong>Project Settings → Hooks &amp; cleanup</strong>）会是 <strong>Local only</strong>，从而忽略 <code>orca.yaml</code> 中的脚本。请改为 <strong>orca.yaml only</strong>。这里请勿选择 <strong>Run both</strong>，否则 Orca 会依次运行本地命令和 <code>orca.yaml</code> 脚本，导致同一批迁移过来的命令运行两遍。</p>
 </blockquote>
 <h3 id="run-button-and-actions-quick-commands">将 Run 按钮和操作改为快捷命令</h3>
-<p>Conductor 的 Run 按钮和命名操作都可改用<a href="50.html#quick-commands">快捷命令</a>。对每一项，在 <strong>Settings → Quick Commands</strong> 中点击 <strong>Add Command</strong>，或在工作树标签栏的 Quick Commands 菜单中点击 <strong>+ Command</strong>，保存标签和命令（如 <code>bun dev</code> 或 <code>bun test</code>）即可。作用范围选 <strong>Project</strong> 时只在本仓库的工作树中显示，选 <strong>Global</strong> 时对所有仓库可见。</p>
+<p>Conductor 的 Run 按钮和命名操作都可改用<a href="50.html#quick-commands">快捷命令</a>。对每一项，在 <strong>Settings → Quick Commands</strong> 中点击 <strong>Add command</strong>，或在工作树标签栏的 Quick Commands 菜单中点击 <strong>Add command…</strong>，保存标签和命令（如 <code>bun dev</code> 或 <code>bun test</code>）即可。作用范围选 <strong>Project</strong> 时只在本仓库的工作树中显示，选 <strong>Global</strong> 时对所有仓库可见。</p>
 <p>点击任意工作树标签栏上的 Quick Commands 按钮，选择一条命令，Orca 就会在该工作树中新开一个终端标签页并执行命令。也可右键点击终端，将命令直接插入其中。<a href="62.html#quick-commands">Orca 移动端</a>提供同一份列表，在<a href="53.html">远程 Orca 服务器</a>的工作树中也能使用。</p>
 <h3 id="variables-and-ports">变量和端口</h3>
 <p>读取 <code>CONDUCTOR_ROOT_PATH</code> 的脚本仍可正常使用，Orca 会将它设为与 <code>ORCA_ROOT_PATH</code> 相同的路径。请把 <code>CONDUCTOR_WORKSPACE_PATH</code> 换成 <code>ORCA_WORKTREE_PATH</code>（也可直接使用当前目录），把 <code>CONDUCTOR_WORKSPACE_NAME</code> 换成 <code>ORCA_WORKSPACE_NAME</code>。</p>

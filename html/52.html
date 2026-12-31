@@ -16,7 +16,7 @@
 <h2 id="add-an-ssh-target">添加 SSH 目标</h2>
 <ol>
 <li>打开 <a href="71.html">Settings → Remote hosts</a>。</li>
-<li>点击 <strong>Add Target</strong>（添加目标）。主机表单会在独立的模态对话框中打开，不会嵌在列表下面。因此即使主机列表很长，也能方便地访问 Host（主机）、Advanced（高级）和 Save（保存）。编辑目标使用同一个对话框，显示目标名称和 <code>user@host:port</code>。</li>
+<li>点击 <strong>Add host</strong>（添加主机）。主机表单会在独立的模态对话框中打开，不会嵌在列表下面。因此即使主机列表很长，也能方便地访问 Host（主机）、Advanced（高级）和 Save（保存）。编辑目标使用同一个对话框，显示目标名称和 <code>user@host:port</code>。</li>
 <li>填写主机、用户、端口和可选的身份文件，或打开同一对话框中的 <strong>OpenSSH config</strong>（OpenSSH 配置）选择器，搜索 <code>~/.ssh/config</code>（包括通过 <code>Include</code> 引入的文件），选取一台主机自动填充表单。已保存在 Orca 中的主机会显示 <strong>In Orca</strong>（已在 Orca 中）标记。如果界面提供批量导入入口，也可以继续从配置文件批量导入主机。</li>
 <li>如果密钥受口令保护，Orca 会在首次连接时提示输入口令。</li>
 <li>点击 <strong>Test</strong>（测试）验证连接，然后点击 <strong>Save</strong>（保存）。</li>
@@ -38,7 +38,7 @@
 <p>首次连接时，Orca 会通过你自己的 SSH 连接在主机上安装由 Orca 管理的服务器。可以在设置的 <strong>Orca on your SSH hosts</strong>（SSH 主机上的 Orca）下查看这些服务器。代码和文件保留在原处，只有 Orca 的项目、标签页和终端列表会迁到主机上。</p>
 <p>由于 Orca 管理的服务器运行在 SSH 主机上，只要主机、客户端和智能体都支持结构化会话，就可以用<a href="22.html">结构化聊天界面</a>打开会话，智能体在 SSH 主机上运行。如果通过 SSH 直连且未使用 Orca 托管服务器，会话会使用基于终端的聊天界面或直接使用终端。所选智能体或启动方式不支持结构化会话时也是如此。</p>
 <h2 id="advanced-connection-options">高级连接选项</h2>
-<p>如果主机需要代理、跳板机，或要单独调整 SSH 多路复用设置，请打开 <strong>Settings → Remote hosts</strong>，编辑目标并展开 <strong>Advanced Connection</strong>（高级连接）。Orca 默认启用 <strong>Reuse SSH connection for faster setup</strong>（复用 SSH 连接以加快设置）。该功能在 macOS 和 Linux 上使用 OpenSSH 连接复用，免去每条设置命令重新进行 SSH 握手的开销。仅当主机的 SSH 策略拒绝复用会话时才需关闭。</p>
+<p>如果主机需要代理、跳板机，或要单独调整 SSH 多路复用设置，请打开 <strong>Settings → Remote hosts</strong>，编辑目标并展开 <strong>Advanced</strong>（高级）。Orca 默认启用 <strong>Reuse SSH connection for faster setup</strong>（复用 SSH 连接以加快设置）。该功能在 macOS 和 Linux 上使用 OpenSSH 连接复用，免去每条设置命令重新进行 SSH 握手的开销。仅当主机的 SSH 策略拒绝复用会话时才需关闭。</p>
 <p><strong>Reconnect on launch</strong>（启动时重新连接）默认开启，退出时仍连接的主机会在 Orca 启动时重新连接。对于只想按需连接的主机（如经常休眠或离线的机器），可以关闭此选项。这样，Orca 启动时会让该主机及通过它访问的所有 Orca 服务器保持断开，相关工作区会显示 <strong>Connect</strong>（连接），直到你主动连接。在此之前，该主机上的定时自动化任务会被跳过。</p>
 <h2 id="passphrases">密钥口令</h2>
 <p>口令在 Orca 会话期间保存在内存中，关闭 Orca 即可清除。也可以在 SSH 设置中选择更长的有效期（TTL）。</p>
@@ -53,7 +53,7 @@
 <p>SSH 重连和应用重启后，已打开的文件、活动中的智能体标签页，以及暂停的 Claude 或 Codex 会话的恢复提示都会保留，工作区会恢复为离开时的样子。连接中断期间输入的按键会在连接恢复后按顺序送达，每个按键只发送一次。窗格的回滚历史和尺寸也会保留。托管服务器更新后，已打开的标签页会重新连接。很久以前关闭的标签页不会再以空 shell 的形式重新出现。若已关闭某棵 SSH 工作树的最后一个标签页，再点击该工作树会打开一个新终端。</p>
 <p>会输出文字的 shell 启动文件、包含数万个条目的文件夹和 64 位 ARM Linux 服务器都不再导致连接失败或中断。如果两台计算机中存在相同的路径，文件、浏览器标签页、链接及拖放操作仍会留在各自所属的计算机上。</p>
 <h2 id="the-orca-cli-on-an-ssh-host">SSH 主机上的 orca CLI</h2>
-<p>默认情况下，在 SSH 主机上执行的 <code>orca</code> 命令只能访问该主机自己的终端和编排消息。远端智能体仍可向派发它的协调者汇报，但不能访问你的其他主机、桌面控制功能、账号或设置。若要让该主机的智能体通过 <code>orca</code> 创建工作树、打开终端或分派工作，请为该主机开启 <strong>Allow this host's orca CLI to control Orca</strong>（允许此主机的 orca CLI 控制 Orca），路径为 Settings → Remote hosts → 编辑该主机 → Advanced Connection。自 v1.4.224 沿用的终端没有 <code>orca</code>。请在同一主机上打开新终端运行 <code>orca</code> 命令。</p>
+<p>默认情况下，在 SSH 主机上执行的 <code>orca</code> 命令只能访问该主机自己的终端和编排消息。远端智能体仍可向派发它的协调者汇报，但不能访问你的其他主机、桌面控制功能、账号或设置。若要让远端智能体使用这台 SSH 主机工作区中的浏览器标签页，请打开 Settings → Remote hosts，编辑该主机，在 Advanced（高级）中开启 <strong>Browser tab control</strong>（浏览器标签页控制）。自 v1.4.224 沿用的终端没有 <code>orca</code>。请在同一主机上打开新终端运行 <code>orca</code> 命令。</p>
 <p>如果删除 SSH 工作区时 Orca 无法在主机上删除它，选择 <strong>Remove from Orca</strong>（从 Orca 中移除）即可将它从应用中移除，同时保留主机上的文件。</p>
 <h2 id="downloading-remote-files-and-folders">下载远程文件和文件夹</h2>
 <p>在 SSH 工作树的文件浏览器中单击右键。</p>

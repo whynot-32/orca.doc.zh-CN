@@ -31,7 +31,7 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Value (This device)</strong>（本设备上的值）</td>
+<td><strong>Value</strong> (This device)（本设备上的值）</td>
 <td>创建进程前，从本地主机的密钥库读取并在内存中解密。</td>
 <td>通过操作系统钥匙串或 Electron 的 <code>safeStorage</code> 加密存储在本机。绝不写入 <code>orca.yaml</code>，也不会同步到其他主机。</td>
 </tr>
@@ -49,7 +49,7 @@
 </table></div>
 <h3 id="caching-timeouts-and-readiness-checks">缓存、超时与就绪检查</h3>
 <ul>
-<li>查询外部密钥（AWS Secrets Manager 和 1Password）的结果会在内存中短暂缓存。进程启动阶段的超时上限为 3.5 秒，避免离线或响应缓慢的 CLI 阻塞终端启动。</li>
+<li>外部密钥的查询结果会在内存中短暂缓存。每次调用 CLI 时，AWS Secrets Manager 的超时上限为 20 秒，1Password 为 45 秒。</li>
 <li>点击 <strong>Secrets</strong> 标题栏中的 <strong>Check</strong>，可在选定主机上重新执行完整的解析流程。每个密钥都会显示 <strong>Ready</strong>（就绪）或 <strong>Failed</strong>（失败），对应行的下方会列出具体的 CLI 错误。</li>
 <li>若项目已在多台主机上配置（例如 <strong>This device</strong> 和一台已配对的远程主机），使用 <strong>Check</strong> 旁的主机选择器，即可为每台主机单独查看和绑定密钥值。</li>
 </ul>

@@ -11,7 +11,7 @@
 ## 提交
 
 1. 在 Source Control 面板暂存已修改的文件。
-1. 在底部面板编写提交信息，或使用 **Generate with AI**，让 Orca 根据已暂存的更改起草提交信息。
+1. 在底部面板编写提交信息，或使用 **Generate commit message with AI**，让 Orca 根据已暂存的更改起草提交信息。
 1. 焦点位于 Source Control 且主操作为 Commit 时，点击 **Commit**，或在 macOS 上按 `Cmd-Enter`，在 Windows/Linux 上按 `Ctrl-Enter`。
 
 仓库中的提交前钩子会照常运行。钩子失败时，Orca 会直接在面板中显示输出。
@@ -24,7 +24,7 @@
 
 **Push** 会将工作树的分支推送到 `origin`，首次推送时还会设置上游分支。如果本地分支落后，Orca 不会擅自强制推送。
 
-当你通过变基、修订或压缩提交等方式改写历史，并且远端只有本地提交的旧版本时，Source Control 面板会提供单独的 **Force push with lease** 操作，须由你明确选择。常规 Push 失败后不会自动改用此操作。按钮会标明即将替换的提交数量和上游分支名称，便于你确认影响范围。强制推送使用 `--force-with-lease`。如果本地记录的远端状态已过时，推送会中止，避免覆盖他人的提交。
+当你通过变基、修订或压缩提交等方式改写历史，并且远端只有本地提交的旧版本时，Source Control 面板会提供单独的 **Force Push** 操作，须由你明确选择。常规 Push 失败后不会自动改用此操作。将鼠标悬停在按钮上，提示框会显示即将替换的提交数量和上游分支名称，便于你确认影响范围。强制推送使用 `--force-with-lease`。如果本地记录的远端状态已过时，推送会中止，避免覆盖他人的提交。
 
 <a id="open-a-hosted-review"></a>
 
@@ -42,7 +42,7 @@
 
 ## 按仓库配置 AI 操作方案
 
-**Generate with AI**、**Generate pull request details with AI**、**Fix with AI** 和 **Resolve with AI** 都是 Source Control AI 操作。每项操作都有对应的**操作方案**，用于指定触发操作时 Orca 使用的智能体、CLI 参数和提示词模板。可在 [Settings → Git & review](71-设置参考.md) → **Action recipes** 中编辑，设为全局默认值或仅应用于当前仓库。对于提交信息、拉取请求详情、分支名称和聊天名称，可在操作卡片中选择智能体、**Model** 和 **Effort** 并保存。其他文本操作若未指定模型，默认使用提交信息的模型。原有的 Arguments 仍然有效。如果选择器替代了已识别的模型或推理强度参数，Orca 会在保存时移除对应参数。
+**Generate commit message with AI**、**Generate pull request details with AI**、**Fix with AI** 和 **Resolve with AI** 都是 Source Control AI 操作。每项操作都有对应的**操作方案**，用于指定触发操作时 Orca 使用的智能体、CLI 参数和提示词模板。可在 [Settings → Git & review](71-设置参考.md) → **Action recipes** 中编辑，设为全局默认值或仅应用于当前仓库。对于提交信息、拉取请求详情、分支名称和聊天名称，可在操作卡片中选择智能体、**Model** 和 **Effort** 并保存。其他文本操作若未指定模型，默认使用提交信息的模型。原有的 Arguments 仍然有效。如果选择器替代了已识别的模型或推理强度参数，Orca 会在保存时移除对应参数。
 
 提交信息模板可以使用 `{basePrompt}`、`{branch}`、`{stagedFiles}`、`{stagedPatch}` 和 **`{linkedIssue}`** 等变量。PR 详情还支持 `{baseBranch}`、`{currentTitle}`、`{currentBody}`、`{commitSummary}`、`{changedFiles}` 和 `{patch}`。
 
@@ -52,15 +52,11 @@
 
 <a id="amend"></a>
 
-## 修订提交
-
-修订提交需要明确选择 **Commit → Amend**。未经确认，Orca 不会修订已推送的提交。
-
 <a id="source-control-panel"></a>
 
 ## 源代码管理面板
 
-侧边栏的 **Source Control** 面板让你在当前视图中就能执行上述操作，包括暂存或放弃文件更改、编写提交信息，以及一键 **Commit**、**Push**、**Pull** 或 **Sync**。即使路径包含非 ASCII 字符，也会按 UTF-8 显示。即使变更文件列表有显示数量上限，**Stage all** 仍会暂存所有更改，因为主机会解析完整路径集合。
+侧边栏的 **Source Control** 面板让你在当前视图中就能执行上述操作，包括暂存或放弃文件更改、编写提交信息，以及一键 **Commit**、**Push**、**Pull** 或 **Sync**。即使路径包含非 ASCII 字符，也会按 UTF-8 显示。即使变更文件列表有显示数量上限，**Stage All** 仍会暂存所有更改，因为主机会解析完整路径集合。
 
 顶部的分支信息行在对比基准上方显示当前分支或分离的 HEAD（`branch → base`），旁边是 **Create PR** 或现有 PR 的链接。在创建 PR 或执行远程操作时，你始终能看到自己所在的分支。如果分支有可用的合并基点，一个小标签会显示相对于该分叉点新增和删除的总行数。这个数字来自一次范围差异对比，不会把暂存和未暂存区域的行数简单相加。如果主机提供分类统计，将鼠标悬停在标签上可查看 **Code breakdown**，包括 **Source**、**Tests** 和 **Generated**（仅在非零时显示）。分类仅根据路径推断，不分析文件内容。过长的分支名会截断，以免遮住标签。
 
@@ -72,7 +68,7 @@
 
 使用变更文件区的标题栏按钮可以切换 **View as tree** 和 **View as list**。右键单击已更改的文件，可选择 **Copy Path** 或 **Copy Relative Path**（相对于工作树根目录）。
 
-面板底部的主按钮会随状态变化，让你单击一次即可执行下一步。有未暂存的更改时显示 **Stage Files**，然后变为 **Commit**，接着根据分支与上游的关系显示 **Push**、**Pull** 或 **Sync**。
+面板底部的主按钮会随状态变化，让你单击一次即可执行下一步。有未暂存的更改时显示 **Stage All**，然后变为 **Commit**，接着根据分支与上游的关系显示 **Push**、**Pull** 或 **Sync**。
 
 当合并、变基、拣选或还原操作因冲突而暂停时，分支行会显示当前操作和下一项可用操作。如果已启用 AI 操作，可使用 **Resolve with AI**（**Resolve**）将冲突交给智能体处理，也可选择 **Review conflicts** 自行检查。准备好后使用 **Continue**。如果某一步失败，该行可能提供 **Retry**。要停止不再需要的进行中操作，请打开其 **⋯** 菜单，连续选择两次 **Abort**（**Abort merge** / **Abort rebase**）确认中止。
 

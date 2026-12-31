@@ -62,7 +62,7 @@
 <p>已有配置 ID 时请使用 <code>--project-host-setup &lt;id&gt;</code>。可选的 <code>--source-context '&lt;json&gt;'</code> 将任务或服务商数据绑定到主机或账号（编辑时传入 <code>null</code> 可清除）。</p>
 <h2 id="manage-automations-across-hosts">跨主机管理自动化</h2>
 <p>桌面端的 <strong>Automations</strong>（自动化）页面将本机和已连接且受支持的 Orca 主机上的计划汇总到同一张表中。<strong>Host</strong>（主机）列显示自动化保存和调度的位置。通过 <strong>Filters → Host</strong> 选择一台或多台主机，也可切回 <strong>All hosts</strong>（全部主机）。</p>
-<p>在桌面界面创建自动化时，先通过 <strong>Create on</strong> 选择主机，再选择项目。项目选择器会显示目标主机上可用的项目。需要更新 Orca 服务器的已连接主机仍会列出，但无法选择，并显示 <strong>Update server</strong>（更新服务器）提示。</p>
+<p>在桌面界面创建自动化时，先在 <strong>Host</strong>（主机）字段中选择主机，再选择项目。项目选择器会显示目标主机上可用的项目。需要更新 Orca 服务器的已连接主机仍会列出，但无法选择，并显示 <strong>Update server</strong>（更新服务器）提示。</p>
 <h2 id="missed-run-grace">错过计划时间后的宽限期</h2>
 <div class="sample"><pre><code class="language-bash">orca automations edit &lt;automationId&gt; --missed-run-grace-minutes 30 --json
 </code></pre></div>

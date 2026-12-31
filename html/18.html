@@ -14,14 +14,15 @@
 <li>点击 <strong>Add Codex account</strong>，在浏览器中完成 Codex 登录。</li>
 <li>为每个账号重复上述步骤。Orca 添加的每个账号都保留独立的登录上下文，因此添加新账号不会让其他账号退出登录。</li>
 </ol>
-<p>添加账号是可选操作。如果没有添加账号，Orca 会使用你平时登录的 Codex 账号（<strong>System default</strong>）。</p>
+<p>添加账号是可选操作。如果没有添加账号，Orca 会使用你平时登录的 Codex 账号（<strong>Codex CLI login</strong>）。</p>
 <h2 id="swap-accounts">切换账号</h2>
 <p>点击状态栏的 Codex 按钮打开账号切换器，或在设置中选择账号。此后新启动的 Codex 会话都使用该账号。已打开的 Codex 聊天会在下一条消息前切换过去（正在生成的回复会先完成）。手动切换时，已在运行的终端会话会继续使用原账号，直到重启。</p>
 <p>如果希望在确认一个账号达到用量上限时让 Orca 代为切换，请在 <strong>Settings → AI Provider Accounts</strong> 下启用 <strong>Switch accounts automatically</strong>。本轮结束后，Orca 可以使用下一个已保存的账号重启符合条件的 Codex 终端和执行者。切换期间，当前聊天会显示账号切换情况。</p>
 <h2 id="running-accounts-side-by-side">同时使用多个账号</h2>
 <p>每个添加的账号都有独立的主目录，因此两个 Codex 终端会话可以同时使用不同账号运行。先启动一个会话，切换账号，再启动下一个即可。每个终端会话都会保留启动时的账号，聊天则始终跟随当前选中的账号。用量仍分别计入各自账号的套餐，Orca 不会合并账号之间的配额。</p>
-<h2 id="system-default">系统默认账号</h2>
-<p><strong>System default</strong> 这一行代表当前主机 <code>~/.codex</code> 下登录的 Codex 账号。在 Orca 中添加的托管账号都在各自独立的主目录中运行，不会改写该登录信息。若希望启动时与 Orca 外部终端中的 <code>codex</code> 保持一致，请选择 System default。</p>
+<p><a id="system-default"></a></p>
+<h2 id="codex-cli-login">Codex CLI 登录账号</h2>
+<p><strong>Codex CLI login</strong> 这一行代表当前主机 <code>~/.codex</code> 下登录的 Codex 账号。在 Orca 中添加的托管账号都在各自独立的主目录中运行，不会改写该登录信息。若希望启动时与 Orca 外部终端中的 <code>codex</code> 保持一致，请选择 Codex CLI login。</p>
 <h2 id="mcp-sign-ins">MCP 登录</h2>
 <p>新增的账号会从 <code>~/.codex/config.toml</code> 获得 MCP 服务器配置。如果 Codex 将登录信息存放在文件里（各账号主目录中的 <code>.credentials.json</code>），这些信息不会一同继承。设置 <code>mcp_oauth_credentials_store = "file"</code> 时，或在没有可用密钥环的主机上（如大多数无图形界面的 Linux 服务器），就属于这种情况。在新建或重新创建的账号中，这些服务器初始处于未登录状态，会话无法使用其工具。可通过以下任一方式解决。</p>
 <ul>
@@ -47,4 +48,4 @@
 </ul>
 <div class="next"><a href="17.html"><small>上一篇</small>在 Orca 中使用 Cursor CLI</a><a href="19.html"><small>下一篇</small>设置 Antigravity CLI</a></div>
 <footer><a href="../index.html">文档目录</a> · <a href="../LICENSE">MIT 许可</a> · 非官方中文译本　<a href="#top">回到顶部 ↑</a></footer>
-</article><aside><span>本页目录</span><a class="h2" href="#add-accounts">添加账号</a><a class="h2" href="#swap-accounts">切换账号</a><a class="h2" href="#running-accounts-side-by-side">同时使用多个账号</a><a class="h2" href="#system-default">系统默认账号</a><a class="h2" href="#mcp-sign-ins">MCP 登录</a><a class="h2" href="#when-config-edits-seem-ignored">修改配置似乎没有效果时</a><a class="h2" href="#rules--gotchas">规则与注意事项</a><a class="h2" href="#other-providers">其他服务商</a></aside></main></body></html>
+</article><aside><span>本页目录</span><a class="h2" href="#add-accounts">添加账号</a><a class="h2" href="#swap-accounts">切换账号</a><a class="h2" href="#running-accounts-side-by-side">同时使用多个账号</a><a class="h2" href="#codex-cli-login">Codex CLI 登录账号</a><a class="h2" href="#mcp-sign-ins">MCP 登录</a><a class="h2" href="#when-config-edits-seem-ignored">修改配置似乎没有效果时</a><a class="h2" href="#rules--gotchas">规则与注意事项</a><a class="h2" href="#other-providers">其他服务商</a></aside></main></body></html>

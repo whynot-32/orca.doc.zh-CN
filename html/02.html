@@ -28,11 +28,11 @@
 <li>显示空白起始页，供你添加第一个仓库。</li>
 </ul>
 <h2 id="updates">更新</h2>
-<p>Orca 默认检查<strong>稳定通道</strong>的更新。在 <strong>Settings → General → Updates</strong> 中，选择 <strong>Check</strong> 可仅检查更新，选择 <strong>Install</strong> 可在后台下载更新，下载完成后点击 <strong>Restart to Update</strong> 重启并安装。选择 <strong>Off</strong> 可停止后台检查。已有安装默认使用 Check。选了 Off 仍可手动检查，除非团队策略禁用了该功能。团队要求的强制更新可以覆盖本地设置。自动安装遵循你设置的检查频率、更新通道和延迟时间。如果安装会终止正在运行或启动的进程内终端、WSL 正在迁移或窗口状态无法保存，Orca 会等待。智能体 CLI 更新检查在 <strong>Settings → Agents</strong> 中有单独的开关。</p>
+<p>Orca 默认检查 <strong>stable</strong>（稳定）通道的更新。在 <strong>Settings → General → Updates</strong> 中，选择 <strong>Check</strong> 可仅检查更新，选择 <strong>Install</strong> 可在后台下载符合条件的更新，选择 <strong>Off</strong> 可停止后台检查。未保存过更新偏好时，默认选择 <strong>Install</strong>。已有的偏好设置会保留。使用 macOS 版或 AppImage 时，已下载的更新可在退出 Orca 时安装。在 Windows 上，请点击 <strong>Restart to Update</strong> 重启并安装。选了 Off 仍可手动检查，除非团队策略禁用了该功能。团队要求的强制更新可以覆盖本地设置。自动安装遵循你设置的检查频率、更新通道和延迟时间。如果安装会终止正在运行或启动的进程内终端、WSL 正在迁移或窗口状态无法保存，Orca 会等待。智能体 CLI 更新检查在 <strong>Settings → Agents</strong> 中有单独的开关。</p>
 <p>有智能体需要恢复或有更新需要处理时，状态栏会显示一个胶囊形按钮。点击它即可恢复智能体，查看 Orca、服务器、技能和智能体 CLI 的更新。</p>
 <p>稳定版经过审核。<strong>RC（候选发布版）</strong> 会率先推出新功能，通常每天都有更新。</p>
 <p>在 Linux 上，Orca 能否自行安装更新取决于你使用的安装包。选择前请参见 <a href="#linux">Linux</a>。</p>
-<p>应用内无法永久订阅 RC 通道。可以在 <a href="71.html">Settings → General → Updates</a>、应用菜单或帮助菜单中，按住修饰键点击 <strong>Check for Updates</strong>。</p>
+<p>应用内无法永久订阅 RC 通道。按住下表中的修饰键，点击 <a href="71.html">Settings → General → Updates</a> 中的 <strong>Check</strong>、应用菜单或 Help 菜单中的 <strong>Check for Updates...</strong>，或侧边栏 Help 菜单中的 <strong>Check for Updates</strong>。</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -100,16 +100,14 @@
 </table></div>
 <p>AppImage 的每种架构都有固定的下载链接，x64 为 <a href="https://github.com/stablyai/orca/releases/latest/download/orca-linux.AppImage"><code>orca-linux.AppImage</code></a>，arm64 为 <a href="https://github.com/stablyai/orca/releases/latest/download/orca-linux-arm64.AppImage"><code>orca-linux-arm64.AppImage</code></a>。由于 GitHub 发布附件不保留权限位，首次运行前需执行 <code>chmod +x</code>。<code>.deb</code> 和 <code>.rpm</code> 的文件名中包含版本和架构，两种格式对架构的写法也不同（前者为 <code>orca-ide_&lt;version&gt;_amd64.deb</code> 或 <code>_arm64.deb</code>，后者为 <code>orca-ide-&lt;version&gt;.x86_64.rpm</code> 或 <code>.aarch64.rpm</code>），请从 <a href="https://github.com/stablyai/orca/releases">Releases 页面</a> 下载这两种包，避免使用固定网址。</p>
 <h4 id="how-updating-works">更新流程</h4>
-<p><strong>AppImage 可以自行更新。</strong> 如需自动更新，请选择它。Orca 检查到新版本后，你只需点击 <strong>Update</strong>，应用就会原地替换 AppImage。流程与 macOS 和 Windows 相同。</p>
+<p><strong>AppImage 可以自行更新。</strong> Orca 可以在后台下载符合条件的更新，并在你退出时安装。你也可以点击 <strong>Restart to Update</strong> 重启并安装。</p>
 <p><strong><code>.deb</code> 和 <code>.rpm</code> 无法自行更新。</strong> Orca 仍会检测新版并下载安装包，随后显示 <strong>Copy command</strong> 按钮。建议直接复制命令，避免手动输入。Orca 会将每个程序解析为受信任系统目录中的绝对路径，并用单引号括起安装包路径。粘贴的命令类似下面这样。</p>
 <div class="sample"><pre><code>/usr/bin/sudo /usr/bin/apt -o Binary::file::APT::Sandbox::User=root install -- '/home/you/.cache/orca-updater/pending/orca-ide_1.4.194_amd64.deb'
 </code></pre></div>
 <p>命令中的包管理器取决于系统上已安装的工具。对于 <code>.deb</code>，优先使用 <code>apt</code>，其次是 <code>dpkg -i</code>。对于 <code>.rpm</code>，依次尝试 <code>zypper</code>、<code>dnf</code>、<code>yum</code> 和 <code>rpm -Uvh</code>。若已设置 <code>XDG_CACHE_HOME</code>，就使用它指定的下载目录，否则使用 <code>~/.cache</code>。</p>
 <p><strong>运行命令前请退出 Orca</strong>，安装完成后再重新打开。更新要替换应用文件，包管理器无法在进程运行时安全完成。Orca 不会自行提升权限来代你安装，因为系统包的安装需要 root 权限，而 <code>orca serve</code> 以非特权用户身份运行，无图形界面的主机也没有可弹出提示的身份验证代理。VS Code 和 Signal 对 <code>.deb</code> 采取相同做法。</p>
 <p><strong>交由发行版管理的版本会保持原样。</strong> 如果你用的是重新打包的 Orca（如 AUR 构建或 Nix 派生包），Orca 会检测到此安装不受任何它能调用的包管理器管理，于是停止提供无法安装的更新包下载。它仍会提示有新版本，你可以按惯常方式更新。</p>
-<blockquote>
-<p><strong>计划推出带签名的 apt/yum 软件仓库。</strong> 可在 <a href="https://github.com/stablyai/orca/issues/18086">#18086</a> 跟踪进展。届时操作系统的包管理器就能像管理其他软件一样管理 Orca 更新。目前仓库尚未上线，<code>.deb</code> 和 <code>.rpm</code> 仍需按上述步骤手动更新。</p>
-</blockquote>
+<p>稳定版 <code>.deb</code> 和 <code>.rpm</code> 安装包还会在安装时尝试注册带签名的 Orca 软件源，保留现有的软件源和密钥配置。软件包更新仍由系统包管理器负责。</p>
 <h4 id="the-cli-command-is-orca-ide">CLI 的命令名是 <code>orca-ide</code></h4>
 <p>在 Linux 上，<a href="56.html">Orca CLI</a> 安装后的命令名是 <strong><code>orca-ide</code></strong>。Ubuntu 等 GNOME 桌面默认附带的屏幕阅读器 GNOME Orca 已占用 <code>/usr/bin/orca</code>，为避免覆盖它，Orca 不使用 <code>orca</code> 这个名称。出于同样原因，<code>.deb</code> 和 <code>.rpm</code> 包也都叫 <code>orca-ide</code>。</p>
 <ul>

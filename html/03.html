@@ -17,10 +17,10 @@
 <p>点击仓库名旁的 <strong>+</strong>，输入任务名称（例如 <code>fix-login-race</code>，留空可让 Orca 自动命名）。</p>
 <figure><video controls playsinline preload="metadata" poster="../assets/images/default-agent-opening.jpg" src="../assets/videos/default-agent-opening.mp4" aria-label="演示视频，一键启动工作区，可选择智能体，也可打开空白终端。默认选项可在设置中更改。"><a href="../assets/videos/default-agent-opening.mp4">打开本地视频</a></video><figcaption>一键启动工作区，可选择智能体，也可打开空白终端。默认选项可在设置中更改。　<a href="../assets/videos/default-agent-opening.mp4">单独打开视频</a></figcaption></figure>
 
-<p>启动器会预选你的<strong>默认智能体</strong>（可在 <a href="71.html">Settings → Agents</a> 配置）。如果你更喜欢普通 shell，也可默认选择 <strong>Blank Terminal</strong>（空白终端）。</p>
+<p>启动器会预选你在 <a href="71.html">Settings → Agents</a> 中设置的 <strong>Default agent</strong>（默认智能体）。如果你更喜欢普通 shell，也可默认选择 <strong>Blank Terminal</strong>（空白终端）。</p>
 <p>确认 <strong>Branch from</strong> 指定的引用。默认使用基准引用（<code>origin/main</code>），你也可选择任意本地分支、远程分支或提交。提交后，Orca 会在磁盘上创建真正的 Git 工作树，检出新分支并打开工作树。</p>
 <h2 id="3-pick-an-agent">3. 选择智能体</h2>
-<p>在工作区启动器中选择智能体，或者打开终端，从<strong>智能体组合框</strong>中选择 Claude Code、Codex、Cursor CLI 或其他<a href="13.html">支持的智能体</a>。Orca 会沿用已有的 CLI 登录状态，在工作树内启动智能体。你也可以在初始设置或 <strong>Settings → Agents</strong> 中选择 <strong>Chat</strong>，让受支持的智能体在<a href="22.html">聊天界面</a>中打开。</p>
+<p>在工作区启动器中选择智能体，或者打开终端标签栏的 <strong>New tab</strong> 菜单，选择或搜索 Claude Code、Codex、Cursor CLI 或其他<a href="13.html">支持的智能体</a>。Orca 会沿用已有的 CLI 登录状态，在工作树内启动智能体。你也可以在初始设置或 <strong>Settings → Agents</strong> 中选择 <strong>Chat</strong>，让受支持的智能体在<a href="22.html">聊天界面</a>中打开。</p>
 <blockquote>
 <p><strong>找不到智能体？</strong> 先在普通终端里安装对应 CLI 并登录，再打开 <strong>Settings → Agents</strong>，点击 <strong>Refresh</strong>。如果可执行文件不在 <code>PATH</code> 中，请展开对应智能体所在行，在 <strong>Command</strong> 中填写完整路径。</p>
 </blockquote>
