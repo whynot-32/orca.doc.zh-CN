@@ -257,7 +257,7 @@ worktree:
 <p><strong>每行一项</strong>。空行和以 <code>#</code> 开头的行会被忽略，行内注释不会被去掉。仅复制已存在且被 Git 忽略的条目。</p>
 <ul>
 <li><strong>字面路径</strong>指不含 <code>*</code> 或 <code>?</code>，且不以 <code>!</code> 开头的行。它们以仓库根目录为基准，因此 <code>.env</code> 和 <code>/.env</code> 都只指根目录中的 <code>.env</code>。Orca 会规范化反斜杠、开头的 <code>./</code> 或 <code>/</code> 以及末尾的 <code>/</code>，再去重。请使用相对路径，避免目录穿越或包含 <code>.git</code>。</li>
-<li><strong>模式</strong>指其他所有行。Git 按自身的 <code>.gitignore</code> 规则匹配。<code>**/.envrc</code> 可匹配任意深度，开头的 <code>/</code> 表示从根目录开始，末尾的 <code>/</code> 表示仅匹配目录，<code>!</code> 则排除之前模式匹配到的项。请用 <code>/</code> 作分隔符。与 <code>.gitignore</code> 一样，<code>!</code> 无法排除已匹配目录里的单个文件。要使用 <code>!cache/secret.json</code>，前一行应写 <code>cache/*</code>，避免写成 <code>cache/</code>。<code>!</code> 无法移除按字面路径指定的条目。</li>
+<li><strong>模式</strong>指其他所有行。Git 按自身的 <code>.gitignore</code> 规则匹配。<code>**/.envrc</code> 可匹配任意深度，开头的 <code>/</code> 表示从根目录开始，末尾的 <code>/</code> 表示仅匹配目录，<code>!</code> 则排除之前模式匹配到的项。请用 <code>/</code> 作分隔符。与 <code>.gitignore</code> 一样，<code>!</code> 无法排除已匹配目录里的单个文件。要使用 <code>!cache/secret.json</code>，前一行应写 <code>cache/*</code>，避免写成 <code>cache/</code>。如果按字面指定的路径已被 Git 忽略，<code>!</code> 就无法排除该路径。</li>
 </ul>
 <p>只有当模式明确写出某个被 Git 忽略的目录名或其某一级父目录名时，Orca 才会进入该目录搜索。在指明的父目录下，搜索深度不会超过模式能匹配的层级。例如，<code>apps/*/.env</code> 会进入被 Git 忽略的 <code>apps/web/</code>，但不会进入 <code>apps/web/dist/</code>。<code>node_modules/</code> 只有在模式明确写出该目录名时才会被搜索，所以 <code>**/.envrc</code> 不会进入其中，而 <code>**/generated-src/jooq/**</code> 会进入 <code>generated-src/</code>。包含另一个工作树的目录绝不会通过模式复制。</p>
 <p>include 文件必须是大小不超过 256 KiB 的普通文件。Orca 最多处理 1,000 个有效的字面路径，最多复制 10,000 个模式匹配项。</p>

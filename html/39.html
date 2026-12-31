@@ -12,12 +12,12 @@
 
 <h2 id="controls">控件与操作</h2>
 <ul>
-<li>地址栏支持历史记录和 URL 模糊补全。输入的内容不是 URL 时，会使用<a href="71.html">默认搜索引擎</a>搜索，与<a href="12.html#new-tab-omnibox">新标签页综合输入框</a>使用的引擎相同。在 <strong>+</strong> 输入框中为查询内容加上 <code>?</code> 前缀可以强制搜索。和其他浏览器一样，双击单词即可选中它。</li>
+<li>地址栏支持历史记录和 URL 模糊补全。输入的内容不是 URL 时，会使用<a href="71.html">默认搜索引擎（Default search engine）</a>搜索，与<a href="12.html#new-tab-omnibox">新标签页综合输入框</a>使用的引擎相同。在 <strong>+</strong> 输入框中为查询内容加上 <code>?</code> 前缀可以强制搜索。和其他浏览器一样，双击单词即可选中它。</li>
 <li>支持后退、前进、重新加载和停止。将鼠标悬停在重新加载控件上可查看普通刷新的快捷键。右键单击或长按可查看 <strong>Reload</strong> 和 <strong>Hard Reload</strong> 及其快捷键。开发本地前端资源时，强制刷新会跳过缓存。</li>
 <li><code>Cmd-F</code> 在页面内查找。</li>
 <li>打开 <strong>⋯ → Open browser devtools</strong> 可检查当前页面。开发者工具可停靠在窗格一侧，也可调整大小。需要给页面腾出更多空间时，可将工具弹出到独立窗口。</li>
 <li>正在播放声音的标签页会显示扬声器图标。单击它可将该标签页静音或取消静音。将鼠标悬停在链接上或让链接获得焦点时，Orca 会在页面底部显示目标地址。</li>
-<li>使用 <strong>Annotate</strong> 及其箭头菜单可以标注或抓取页面元素，也可以在截图上绘制。<strong>⋯</strong> 菜单包含缩放、<strong>Fit to Width</strong>、视口大小、浏览器配置和扩展程序等操作。<strong>Fit to Width</strong> 会缩放当前站点的内容以适应窗格，并为该站点和浏览器配置保存此设置。再次切换或使用地址栏标签即可停用。非默认的缩放比例和视口尺寸会显示在地址栏中，选择相应标签即可重置。参见<a href="40.html">设计模式</a>。</li>
+<li>使用 <strong>Annotate, grab or draw</strong> 及其箭头菜单可以标注或抓取页面元素，也可以在截图上绘制。<strong>⋯</strong> 菜单包含缩放、<strong>Fit to Width</strong>、视口大小、浏览器配置和扩展程序等操作。<strong>Fit to Width</strong> 会缩放当前站点的内容以适应窗格，并为该站点和浏览器配置保存此设置。再次切换或使用地址栏标签即可停用。非默认的缩放比例和视口尺寸会显示在地址栏中，选择相应标签即可重置。参见<a href="40.html">设计模式</a>。</li>
 <li>在新标签页菜单中粘贴本地 <code>file://</code> 链接，即可在 Orca 浏览器中打开文件或文件夹。</li>
 <li><code>Cmd-T</code> 在当前工作树中新建标签页。在 macOS 上，<code>Cmd-Option-B</code> 会在右侧分屏中打开浏览器标签页，可在 <a href="71.html#shortcuts">Settings → Keyboard shortcuts</a> 中更改此快捷键。</li>
 <li><code>Cmd-Shift-T</code> 重新打开上次关闭的标签页。</li>
@@ -31,14 +31,14 @@
 <figure><video controls playsinline preload="metadata" poster="../assets/images/browser-2-demo.jpg" src="../assets/videos/browser-2-demo.mp4" aria-label="演示视频，每个工作树的浏览器标签页都能保留会话，可一键从 Chrome、Edge 或 Vivaldi 导入 Cookie。Google 登录状态不会导入，请直接在 Orca 中登录 Google。"><a href="../assets/videos/browser-2-demo.mp4">打开本地视频</a></video><figcaption>每个工作树的浏览器标签页都能保留会话，可一键从 Chrome、Edge 或 Vivaldi 导入 Cookie。Google 登录状态不会导入，请直接在 Orca 中登录 Google。　<a href="../assets/videos/browser-2-demo.mp4">单独打开视频</a></figcaption></figure>
 
 <h2 id="memory-saver">内存节省模式</h2>
-<p>默认情况下，Memory Saver 会在符合条件的浏览器页面离开视野四小时后释放其占用的内存。标签页仍会保留，返回时重新加载。标题、历史记录、Cookie 和已保存的站点数据都还在，但滚动位置和仅存在于页面中的状态可能会重置。对于存在未保存编辑或无法安全判断编辑状态的桌面端页面，系统会保持加载状态。可以在 <strong>Settings → Browser &amp; computer use</strong> 中更改空闲时长或关闭 Memory Saver。更新后的 <code>orca serve</code> 主机上符合条件的标签页，以及配对服务器上隐藏的 <strong>This device</strong> 标签页也适用。智能体需要这些标签页时，它们也会重新加载。</p>
+<p>默认情况下，Memory Saver 会在符合条件的浏览器页面离开视野四小时后释放其占用的内存。标签页仍会保留，返回时重新加载。标题、历史记录、Cookie 和已保存的站点数据都还在，但滚动位置和仅存在于页面中的状态可能会重置。对于存在未保存编辑或无法安全判断编辑状态的桌面端页面，系统会保持加载状态。可以在 <strong>Settings → Browser &amp; computer use → Memory Saver</strong> 中更改空闲时长或关闭 Memory Saver。更新后的 <code>orca serve</code> 主机上符合条件的标签页，以及配对服务器上隐藏的 <strong>This device</strong> 标签页也适用。智能体需要这些标签页时，它们也会重新加载。</p>
 <h2 id="remote-workspaces">远程工作区</h2>
 <p>对于已配对<a href="53.html">远程 Orca 服务器</a>上的工作区，新浏览器页面默认在当前桌面端渲染，而 HTTP(S)、WebSocket、DNS 和回环流量仍通过远程主机。输入、选择和弹窗均使用本机原生交互，同时保持页面的网络身份不变。浏览器工具栏中的主机指示器会显示流量经过哪台主机。</p>
 <p>在 <a href="71.html">Settings → Browser &amp; computer use → Remote server workspaces</a> 中，可选择 <strong>This device</strong> 或 <strong>Server (streamed)</strong>。选择只对新页面生效，不会迁移已打开的页面。如果本地渲染的远程页面无法启动，选择 <strong>Reopen on server</strong> 可在服务器上新开页面并访问上次的地址。登录状态或表单状态可能不同。</p>
-<p>对于 SSH 工作区，<strong>Browse through SSH workspace hosts</strong> 决定浏览器流量和 DNS 请求是经过工作区的 SSH 主机，还是经过本机。即使远程页面由客户端承载，下载的文件仍会保存在远程工作区主机上。上传的文件也会先暂存在远程主机上，再交给页面。</p>
+<p>对于 SSH 工作区，<strong>SSH workspaces</strong> 设置决定浏览器流量和 DNS 请求是经过工作区的 SSH 主机，还是经过本机。即使远程页面由客户端承载，下载的文件仍会保存在远程工作区主机上。上传的文件也会先暂存在远程主机上，再交给页面。</p>
 <h2 id="link-routing">链接打开方式</h2>
 <p>在 <a href="71.html">Settings → Browser &amp; computer use → Link routing</a> 中，选择从终端、Markdown 和编辑器打开的 HTTP(S) 链接使用 Orca 工作树专属浏览器还是系统浏览器。</p>
-<p>使用浏览器设置中的 <strong>Open links as</strong>，选择在来源窗格旁以分屏方式打开链接，或在来源窗格内作为新标签页打开。</p>
+<p>在 <strong>Settings → Browser &amp; computer use → Link routing</strong> 下，使用 <strong>Open links as</strong> 选择在来源窗格旁以分屏方式打开链接，或在来源窗格内作为新标签页打开。</p>
 <p>选择 <strong>Split</strong> 后，在 Orca 中打开链接时，系统会优先复用工作区、执行主机和浏览器配置都相同且目标地址完全匹配的现有页面。若无匹配，则在已有浏览器显示的窗格中新建标签页。有多个可见浏览器窗格时，先选当前具有焦点的窗格，其次选最近用过的窗格。被其他标签页遮住的浏览器标签页不会接收新页面。如果没有可见的浏览器，会在来源窗格旁新建分屏，保留来源内容可见。明确选择 <strong>Open in new tab</strong> 时则使用指定窗格。</p>
 <p>下一级的 <strong>Hold Shift…</strong> 开关允许你在单次单击中用平台对应的修饰键反转默认行为，macOS 上为 <code>⇧⌘-click</code>，Windows/Linux 上为 <code>Shift+Ctrl+click</code>。</p>
 <ul>
@@ -47,7 +47,7 @@
 </ul>
 <p>已确认支持这一功能的配对运行时，也可以为终端链接提供相同的 Orca 或系统浏览器选择。旧版运行时的链接仍只能使用系统浏览器。若 SSH 主机已参与路由，其链接会遵循链接打开设置。如果该主机的 SSH 浏览方式设为 <strong>This device</strong>，则只有当链接设为在 Orca 中打开时，才会在由本机访问网络的 Orca 标签页中打开。否则仍仅使用系统浏览器。参见<a href="50.html#link-actions">终端 → 链接操作</a>。</p>
 <h2 id="password-manager">密码管理器</h2>
-<p>在 <strong>Settings → Browser &amp; computer use</strong> 中启用密码管理器，即可在 Orca 浏览器中保存和填写登录信息。登录后，可从地址栏的密码保存提示中保存登录信息。在登录字段中选择已保存的登录项即可填入。使用浏览器设置中的 <strong>Manage</strong> 可编辑登录项，或从 Chrome 等受支持的浏览器或 CSV 文件中导入密码。</p>
+<p>在 <strong>Settings → Browser &amp; computer use → Passwords</strong> 中启用密码管理器，即可在 Orca 浏览器中保存和填写登录信息。登录后，可从地址栏的密码保存提示中保存登录信息。在登录字段中选择已保存的登录项即可填入。使用浏览器设置中的 <strong>Manage</strong> 可编辑登录项，或从 Chrome 等受支持的浏览器或 CSV 文件中导入密码。</p>
 <p>每个浏览器配置都有独立的密码库，使用操作系统的安全存储进行加密。安全存储不可用时，密码库也不可用。密码库适用于桌面浏览器中的本地工作区和 SSH 工作区页面。配对服务器流式传输的页面和网页客户端没有密码库。参见<a href="41.html">浏览器配置</a>。</p>
 <h2 id="chrome-extensions">Chrome 扩展程序</h2>
 <p>要安装扩展程序，请确保 <strong>Settings → Browser &amp; computer use → Extensions</strong> 处于开启状态，然后在 Orca 浏览器标签页中打开 Chrome 应用商店，选择 <strong>Add to Orca</strong>。使用桌面配置的 SSH 工作区标签页也可以运行扩展程序。使用配对服务器 Default 配置的 <strong>This device</strong> 标签页，可以运行桌面端 Default 配置的扩展程序。配对服务器的其他配置以及 <strong>Server (streamed)</strong> 页面不运行这些扩展程序。目前广告拦截器可以安装但还不能拦截广告，一些扩展程序（例如 Tampermonkey）无法使用。</p>

@@ -10,9 +10,7 @@
 <main id="top" class="document"><article><div class="crumb"><a href="../index.html#g55">命令行与自动化</a>　/　57  /  75</div><h1>多智能体编排</h1><p class="summary">通过 Orca 编排 CLI 协调多智能体运行、任务、受监督的执行智能体、消息和决策关卡。</p><p>Orca 的编排功能为多智能体协作提供了结构化机制，包括<strong>运行（Run）</strong>（命名空间和协调者收件箱）、<strong>任务（Task）</strong>、<strong>分派（Dispatch）</strong>、受监督的<strong>执行智能体（worker）</strong>、消息和决策关卡。</p>
 <p>需要明确归属、跟踪完成情况或使用有向无环图（DAG）时可以使用编排。只需单向发消息给另一个智能体时，使用 <code>orca orchestration send --to &lt;terminal handle or orca_session_id:&lt;id&gt;&gt; --subject "&lt;topic&gt;" --body "&lt;message&gt;"</code> 即可，无需创建运行或任务。如需移交全部责任且无需监督，请使用 <code>worktree create --agent</code> 或 <code>agent launch</code>，两者都来自 <code>orca-cli</code> 技能。</p>
 <blockquote>
-<p><strong>实验功能</strong>。使用这些命令前，请在“设置 → 实验功能”中启用编排。实验性的
-编排面板和对应开关暂时不可用。CLI 需要与正在运行的 Orca 通信，
-因此应先确认 <code>orca status --json</code> 执行成功。</p>
+<p><strong>实验功能</strong>。实验性的编排面板和对应开关暂时不可用。CLI 需要与正在运行的 Orca 通信，因此应先确认 <code>orca status --json</code> 执行成功。</p>
 </blockquote>
 <blockquote>
 <p><strong>旧命令已停用</strong>。<code>orca orchestration run</code> 和 <code>run-stop</code>（以及 <code>coordinator-start</code> 和 <code>coordinator-stop</code>）

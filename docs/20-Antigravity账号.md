@@ -11,15 +11,15 @@ Orca 可以记住多个 Antigravity CLI（`agy`）账号并在其间切换。与
 ## 保存账号
 
 1. 在运行智能体的机器上打开终端，运行 `agy`，完成浏览器登录。
-1. 打开 **Settings → AI Provider Accounts → Antigravity**，点击 **Save current account**。
-1. 要添加其他账号，请在 `agy` 中运行 `/logout`，登录下一个账号，点击 **Refresh accounts**，然后再次点击 **Save current account**。
+1. 打开 **Settings → AI Provider Accounts → Antigravity**，点击 **Save**。
+1. 要添加其他账号，请在 `agy` 中运行 `/logout`，登录下一个账号，点击 **Refresh accounts**，然后再次点击 **Save**。
 1. 为每个账号重复上述操作。
 
 <a id="switch-accounts"></a>
 
 ## 切换账号
 
-点击已保存账号上的 **Select**。Orca 会将该登录信息写入本机上 `agy` 自身的凭据存储区，并检查 `agy` 当前返回的账号是否一致。新建的 `agy` 会话将使用选中的账号。正在运行的会话可能继续沿用先前的账号，直至重启。
+点击已保存账号上的 **Switch**。Orca 会将该登录信息写入本机上 `agy` 自身的凭据存储区，并检查 `agy` 当前返回的账号是否一致。新建的 `agy` 会话将使用选中的账号。正在运行的会话可能继续沿用先前的账号，直至重启。
 
 <a id="concurrency-limits"></a>
 

@@ -119,11 +119,14 @@ orca worktree set --worktree active --pr null --gitlab-mr null --json
 <p>省略某个选项会保留对应关联。执行 <code>set</code> 时，字面值 <code>null</code> 只清除指定关联。<code>create</code> 不接受 <code>null</code>。各服务使用独立字段，因此设置 GitLab 议题或合并请求不会影响 GitHub 和 Linear 关联。</p>
 <p>文件夹型仓库可通过这些命令保存编号关联，但编号本身不含服务主机或项目信息。缺少现有来源信息或已保存的远端时，粘贴的 GitLab URL 会被拒绝，也可能无法获取服务详情或可点击的链接。这些选项使用运行时已支持的字段。较旧的运行时可能忽略新字段，因此向旧主机写入后请用 <code>worktree show --json</code> 检查。</p>
 <h3 id="workspace-cleanup">清理工作区</h3>
-<div class="sample"><pre><code class="language-bash">orca workspace cleanup preview --json
-orca workspace cleanup run --json
+<p>下列命令可查看清理情况，不会删除任何内容。添加 <code>--environment &lt;selector&gt;</code> 可指定一台配对服务器。</p>
+<div class="sample"><pre><code class="language-bash">orca workspace cleanup rules --json
+orca workspace cleanup preview --json
 orca workspace cleanup report --json
 </code></pre></div>
-<p><code>preview</code> 会预览当前规则将移除的工作区，并说明其他各工作区保留的原因。<code>run</code> 立即应用规则，每个工作区都会在删除前重新检查，且不会强制删除。<code>report</code> 列出近期运行记录和下次运行时间。没有启用任何规则时，不会移除工作区。在“设置 → 智能体”中启用<strong>删除工作区时删除 Orca 聊天</strong>（新安装默认开启）后，<code>run</code> 还会删除已不存在的工作区中的 Orca 聊天。<strong>删除工作区时删除 Claude Code 和 Codex 历史记录</strong>对这两个智能体的对话记录执行同样的清理。清理规则需在 Orca 设置中自行启用，这些命令不会更改规则。启用前请阅读<a href="05.html#automatic-workspace-cleanup">自动清理工作区</a>。添加 <code>--environment &lt;id&gt;</code> 即可在配对服务器上执行。</p>
+<p><code>rules</code> 显示主机的全局规则，项目单独设置的规则仍然生效。<code>preview</code> 显示按这些规则会删除或保留哪些工作区，并说明原因。<code>report</code> 列出近期运行记录和下次运行时间。</p>
+<p>如果在纯文本预览中找不到某个工作区，可用 <code>orca workspace cleanup preview --json</code> 查看主机返回的全部记录。纯文本视图会略过不在任何清理规则范围内的工作区，例如主工作区，以及已关闭清理功能的项目下的工作区。</p>
+<p><strong>执行清理可能会删除工作区和聊天记录。</strong> <code>orca workspace cleanup run</code> 会立即应用已启用的规则。添加 <code>--json</code> 只会改变输出格式。Orca 会在删除前重新检查每个工作区，绝不会强制删除。即使关闭所有工作区清理规则，清理仍可能永久删除此前删除工作区时保留下来的聊天记录。请检查<a href="05.html#automatic-workspace-cleanup">聊天记录设置</a>。</p>
 <h2 id="ports">端口</h2>
 <div class="sample"><pre><code class="language-bash">orca ports --json
 orca ports --worktree branch:feature/login --json

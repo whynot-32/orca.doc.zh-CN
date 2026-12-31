@@ -11,7 +11,7 @@
 ## 添加账号
 
 1. 打开 [Settings → AI Provider Accounts → Codex](71-设置参考.md#ai-provider-accounts)。
-1. 点击 **Add Account**，在浏览器中完成 Codex 登录。
+1. 点击 **Add Codex account**，在浏览器中完成 Codex 登录。
 1. 为每个账号重复上述步骤。Orca 添加的每个账号都保留独立的登录上下文，因此添加新账号不会让其他账号退出登录。
 
 添加账号是可选操作。如果没有添加账号，Orca 会使用你平时登录的 Codex 账号（**System default**）。

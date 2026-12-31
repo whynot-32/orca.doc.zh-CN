@@ -220,7 +220,30 @@ orca-ide serve --port 6768 --pairing-address 100.64.1.20
 
 ### 在 Linux 上只安装服务器
 
-每次发布时，还会提供适用于 Linux x64 和 arm64 的独立服务器包，其中包含 orcad、所需的运行时和 `orca-ide` CLI。该包无需安装桌面组件（GTK、X11、Xvfb），适合自有的无图形界面 Linux 服务器、虚拟机和容器。全新安装时，请在空的工作目录中下载压缩包，将其解压到一个新建的持久目录中，无需使用 `sudo`。你需要有权在该目录中写入和运行文件。该目录应位于 Orca 配置目录之外，配置目录默认为 `~/.config/orca`，如已设置 `XDG_CONFIG_HOME` 或 `ORCA_USER_DATA_PATH`，则遵循对应设置。如果目标目录已存在，下方示例会停止执行。请将 `100.64.1.20` 替换为服务器的 Tailscale IP 地址或主机名。
+每次发布时，还会提供适用于 Linux x64 和 arm64 的独立服务器包，其中包含 orcad、所需的运行时和 `orca-ide` CLI。该包无需安装桌面组件（GTK、X11、Xvfb），适合自有的无图形界面 Linux 服务器、虚拟机和容器。服务器需要 glibc 2.28 或更高版本（Ubuntu 20.04、Debian 10、RHEL 8 及更高版本），运行时无需使用 `sudo`。
+
+运行以下命令可将最新版本安装到 `~/.local/share/orca-server`，并由安装程序在 `~/.local/bin/orca-ide` 创建和管理启动器。
+
+```bash
+curl -fsSL https://github.com/stablyai/orca/releases/latest/download/install-orca-server.sh | sh
+```
+
+要固定使用某个发行版本，请传入 `--version` 参数。
+
+```bash
+curl -fsSL https://github.com/stablyai/orca/releases/latest/download/install-orca-server.sh | sh -s -- --version v1.4.327
+```
+
+安装程序只安装 `orca-ide` CLI 和服务器运行时，解压前会根据 `orca-server-sha256sums.txt` 校验安装包。它不会修改 Shell 启动文件，也不会启动后台服务。如果 `PATH` 中没有 `~/.local/bin`，安装程序会提示你如何更新 `PATH`。
+
+安装完成后，将服务器作为用户服务启动（也可直接运行 `orca-ide serve --supervise`），然后与客户端配对。在 Linux `x64` 上，启用自我监控后，已配对的客户端即可更新服务器。`arm64` 服务器和未启用自我监控的服务器仍需手动更新。
+
+```bash
+orca-ide serve service install
+orca-ide pair --address <server-tailscale-ip-or-lan-address>
+```
+
+手动安装或离线安装时，请在空的工作目录中下载压缩包，将其解压到一个新建的持久目录中，无需使用 `sudo`。你需要有权在该目录中写入和运行文件。该目录应位于 Orca 配置目录之外，配置目录默认为 `~/.config/orca`，如已设置 `XDG_CONFIG_HOME` 或 `ORCA_USER_DATA_PATH`，则遵循对应设置。如果目标目录已存在，下方示例会停止执行。请将 `100.64.1.20` 替换为服务器的 Tailscale IP 地址或主机名。
 
 ```bash
 arch=$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/')
