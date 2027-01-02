@@ -16,7 +16,7 @@
 <li>确认删除工作树后，Orca 会移除目录和分支。检出目录由 Git 负责移除，聊天和文件操作不会因此停顿。如果 Git 未能完成移除，工作区将保留在列表中，方便你重试。若错误类型允许，Orca 会提供 <strong>Force Delete</strong>（强制删除）选项。<strong>Force Delete</strong> 是分体按钮，点击箭头可在菜单中选择 <strong>Always force delete</strong>，今后每次删除工作区都会沿用此选择。如果 Git 因本地分支可能仍有未合并提交而保留该分支，Orca 可能会提示你检查，参见<a href="#preserved-branches">保留的分支</a>。</li>
 </ul>
 <h2 id="per-feature-lifecycle">一项功能的开发流程</h2>
-<p>在 Projects 标题旁使用 <strong>Card style</strong>，可在精简样式与突出显示 PR 的工作区卡片之间切换。</p>
+<p>在工作区侧边栏中，打开 <strong>Workspace options</strong> 即可选择工作区卡片上显示的内容。</p>
 <ol>
 <li><strong>创建</strong>。输入任务名称，选择起始引用，按需关联 GitHub、Linear、Jira 或 GitLab。</li>
 <li><strong>开发</strong>。智能体终端、编辑器标签页、浏览器标签页和终端窗格都归属于当前工作树。</li>
@@ -81,11 +81,11 @@ worktree:
 <ul>
 <li><strong>Sleeping</strong>（休眠工作区）。启用此筛选时，每个项目的<strong>入口工作区或主工作区</strong>仍然可见，避免检出目录闲置时整行项目一起消失。</li>
 <li><strong>Except default branch</strong>（排除默认分支，仅开启 <strong>Hide sleeping</strong> 时可用）。隐藏休眠工作区时，保留默认分支工作区可见。已显示休眠工作区时，此子选项隐藏。</li>
-<li><strong>Default branch</strong>（默认分支工作区，即主检出目录所在行）。</li>
-<li><strong>Automation-created</strong>（自动化任务创建的工作区）。</li>
-<li><strong>CLI-created</strong>（通过 <code>orca worktree create</code> 创建的工作区）。将指针悬停在卡片上可看到 <strong>Orca CLI</strong> 来源说明。</li>
+<li><strong>Hide default branch</strong>（隐藏默认分支工作区，即主检出目录所在行）。</li>
+<li><strong>Hide automation-created</strong>（隐藏自动化任务创建的工作区）。</li>
+<li><strong>Hide CLI-created</strong>（隐藏通过 <code>orca worktree create</code> 创建的工作区）。将指针悬停在卡片上可看到 <strong>Orca CLI</strong> 来源说明。</li>
 <li><strong>Other-client</strong>（其他客户端创建的工作区）。当共享的<a href="53.html">远程 Orca 服务器</a>上有其他已配对客户端创建的工作区时，菜单会显示 <strong>Hide other-client workspaces</strong>。开启后，本设备的列表只保留在此设备上创建的工作区。跳转面板在搜索框为空时，也会对最近的会话和数字快捷键应用同一筛选条件。输入搜索词仍可找到被隐藏的行。</li>
-<li><strong>Detached HEAD</strong>（HEAD 分离的工作区）。这些工作树直接检出了某个提交，没有检出分支。</li>
+<li><strong>Hide detached HEAD</strong>（隐藏 HEAD 分离的工作区）。这些工作树直接检出了某个提交，没有检出分支。</li>
 </ul>
 <p>筛选控件显示当前生效的筛选条件数量。<strong>Clear</strong> 只重置已开启的条件。对于仅由隐藏开关隐藏的工作区，在文本搜索框或<a href="12.html">工作树跳转面板</a>中输入搜索词仍能找到它们。打开面板时会沿用侧边栏设定的主机和项目范围。按 <strong>Tab</strong> 可临时调整主机和单个仓库的筛选条件。</p>
 <p>如果添加的父文件夹包含多个 Git 仓库，Orca 可将选中的仓库分别导入，也可将它们放入同一个项目组。</p>

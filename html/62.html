@@ -14,27 +14,28 @@
 <p>如果你安装了旧版 Android 应用，请单独安装新的 <code>dev.orca.app</code>。旧应用无法直接更新为新包。</p>
 <h2 id="what-you-can-do-from-mobile">移动端能做什么</h2>
 <ul>
-<li>在 <strong>Threads</strong>（对话串）标签页查看所有已连接桌面端的智能体，将它们标为已读或从列表中清除。活动状态由各桌面端提供。</li>
+<li>在 <strong>Threads</strong>（对话串）标签页中，所有已连接桌面端的智能体都列在一起。等你回答的问题排在最上方，其次是近期工作，每行还会显示相关的拉取请求和失败信息。可以按项目筛选。在某一行上向左滑动，可将对话串设为稍后提醒、标为已完成、唤醒或重新打开。长按还可删除对话串。这些操作会同步到已配对的电脑。活动状态由各桌面端提供。</li>
 <li>查看每个工作树、其中的智能体及当前状态（工作中、已完成或等待输入）。移动端在同一视图中列出所有已连接主机（本地桌面和远程 Orca 服务器）的工作树，切换工作树无须切换设备。SSH 主机上的工作区会在对应行的标记中显示主机健康状况，措辞与桌面端一致，一眼就能看出哪台机器掉线。</li>
 <li>在工作区列表中查看桌面端的项目组。</li>
 <li>在手机上浏览工作区的完整文件树，包括嵌套很深的路径，随时跳转到任意文件，无须等到回到电脑前。视频和音乐文件可以在手机预览界面中播放。在 iPhone、iPad 或搭载 Android 10 及更高版本的设备上，打开工作区视频的预览菜单，选择 <strong>Save video</strong>（保存视频），即可将视频复制到“照片”或手机相册。iPhone 和 iPad 上的 WebM 视频没有此选项，请改用 <strong>Share</strong>（分享）。一旦复制开始，即使取消操作也无法中止复制。</li>
 <li>使用 <strong>Chat UI</strong>（聊天式对话记录）或原始终端打开受支持的智能体对话串。在 Settings → Default agent view 中设置设备默认视图，或长按会话标签页只切换该标签页。</li>
 <li>加载近期终端回滚记录，查看智能体做了什么或提出了什么问题。终端数据流结束后，视图可以接收新快照，避免停留在过时内容上。聊天式视图能够渲染 Markdown 消息中的 <strong>Mermaid</strong> 图表。原生聊天还会显示与桌面端相同的内嵌图形和子智能体行。</li>
 <li>在移动终端视图中选择、复制和粘贴文本。长按选择文本，通过系统分享面板粘贴到回复中。</li>
-<li>使用终端辅助按键栏输入手机键盘不方便输入的按键，包括 <code>Tab</code>、<code>Shift+Tab</code> 和可保持按下状态的 Shift、Ctrl、Alt。可启用 Smart 工具栏执行智能体操作。若要让输入的每个字符都直接进入当前终端，请切换到 <strong>Live</strong> 模式。</li>
-<li>智能体等待输入时，可发送简短回复（<code>continue</code>、<code>yes</code> 或自由文本），附加照片或文件，或点击麦克风口述回复。在 <strong>Live</strong> 模式下，听写文字会插入当前终端，系统不会代你按回车。在 Chat UI 中，附加图片会以缩略图显示在消息中，可以单独发送，也可附带文字。</li>
+<li>使用终端辅助按键栏输入手机键盘不方便输入的按键，包括 <code>Tab</code>、<code>Shift+Tab</code> 和可保持按下状态的 Shift、Ctrl、Alt。Smart 工具栏会根据智能体当前的操作添加相应按键。你输入的文字会直接发送到当前终端。</li>
+<li>智能体等待输入时，可发送简短回复（<code>continue</code>、<code>yes</code> 或自由文本），附加照片或文件，或点击麦克风口述回复。在终端中，系统会插入听写文字，但不会代你按回车。在 Chat UI 中，附加图片会以缩略图显示在消息中，可以单独发送，也可附带文字。</li>
 <li>在工作区中执行 <strong>Quick Commands</strong>，使用与桌面端列表同步的已保存终端命令或智能体提示词。</li>
 <li>打开会话侧边栏切换标签页、关闭已完成的标签页，或进入 Source Control 和 Files。长按会话标签页，选择 <strong>Close other tabs</strong>（关闭其他标签页），即可批量关闭其余标签页。系统会跳过尚未保存的 Markdown 标签页及已固定的标签页。</li>
-<li>需要通过手机检查响应式网页时，可以在 <strong>Web</strong> 或 <strong>Mobile</strong> 视图中打开浏览器会话。即使桌面窗口已最小化或电脑进入屏幕保护状态，从手机打开的浏览器标签页仍会继续加载。</li>
+<li>需要通过手机检查响应式网页时，可以打开浏览器会话，使用窗格 <strong>⋯</strong> 菜单中的 <strong>Desktop site</strong>（桌面版网站）开关切换视图。即使桌面窗口已最小化或电脑进入屏幕保护状态，从手机打开的浏览器标签页仍会继续加载。</li>
 <li>打开工作树或文件夹工作区的 Source Control，在手机上审查变更文件、暂存或取消暂存，并提交更改。</li>
 <li>随时切换智能体当前使用的账号，查看用量和速率限制状态。Codex 获得重置点数后，可以在账号页面使用。</li>
-<li>在手机上创建工作区，使用与桌面端相同的来源模式，包括 Smart、GitHub、Linear、GitLab、Branch 和 Name。如果<strong>连接了多个桌面端</strong>，<strong>New workspace</strong> 会先询问由哪台主机创建。只连接一台主机时会跳过选择步骤。</li>
-<li>长按工作区并选择 <strong>Hand over</strong>，可将工作区交给托管智能体，按需附带一个目标。Orca 会与该智能体开启新聊天。</li>
+<li>在手机上创建工作区，使用与桌面端相同的来源模式，包括 Smart、GitHub、Linear、Jira、GitLab、Branch 和 Name。如果<strong>连接了多个桌面端</strong>，<strong>New workspace</strong> 会先询问由哪台主机创建。只连接一台主机时会跳过选择步骤。</li>
+<li>长按工作区并选择 <strong>Hand off</strong> → <strong>To a bot</strong>（移交 → 交给机器人），可将工作区交给托管机器人，还可以指定目标。Orca 会与该机器人开启新聊天。</li>
 <li>通过手机在工作区中启动智能体。它的标签页会立刻出现在桌面端，桌面窗口不会因此切换到该工作区。</li>
-<li>打开主机卡片上的 <strong>⋯</strong> 菜单，可执行 <strong>Edit</strong>、<strong>Connect</strong>、<strong>Remove</strong> 等操作。长按仍可快速打开菜单。</li>
+<li>长按主机卡片，可执行 <strong>Connect</strong>（连接）、<strong>Edit computer</strong>（编辑电脑）、<strong>Remove</strong>（移除）等操作。</li>
 <li>修改已保存主机的显示名称或连接地址，无须重新配对。例如，桌面端在家庭局域网和 Tailscale 之间切换时可以这样做。</li>
 <li>在主机列表和已打开的会话之间切换时，页面会滑动过渡。使用 <strong>Back</strong> 可沿当前页面的主机导航栈滑回上次所在的位置。</li>
 <li>在 iPad 上，可从同一个侧边栏访问所有主机。在主机列表和会话之间切换时，聊天草稿会保留。</li>
+<li>在聊天中轻点缩略图即可打开照片，也可以在消息的操作面板中选取部分文字。所有页面的文字大小都跟随手机系统设置。</li>
 <li>智能体完成工作时可收到与<a href="64.html">桌面通知</a>同步的推送通知。如果有更新的移动端安装包，应用也会发出提示并提供对应版本的链接。</li>
 </ul>
 <p>移动应用与负责管理会话的桌面端或服务器配合使用。部分功能需使用匹配的移动端版本，并更新主机。</p>
@@ -45,11 +46,11 @@
 <h2 id="pairing">配对</h2>
 <ol>
 <li>在桌面端，从账号或状态菜单进入 Orca 的配对流程。Orca 会显示配对码。请妥善保密，仅与要授权的设备分享。</li>
-<li>在手机上打开 Orca 配套应用，选择 <strong>Pair</strong> 并粘贴配对码。也可以从桌面端提供的深层链接直接进入移动端配对页面。</li>
+<li>在手机上打开 Orca 配套应用，扫描二维码，或选择 <strong>Paste code</strong>（粘贴配对码）。如果手机已有配对的电脑，请先在 <strong>Feed</strong> 中轻点 <strong>Pair a computer</strong>（配对电脑）。如果看不到 <strong>Paste code</strong>，请先打开二维码扫描界面。也可以从桌面端提供的深层链接直接进入移动端配对页面。</li>
 <li>如果可以使用 <strong>Orca Relay</strong>，建议优先使用它进行配对。仅 Relay 需要登录。使用 Relay 时，本地网络地址选择器为可选项。希望优先使用更快的局域网路径时，可展开选择器。使用局域网配对仍需提供地址。</li>
 <li>配对过程会为该手机建立设备令牌。请确保能通过所选路径访问桌面端。如果客户端和桌面端都已更新，配对设备保存自己的登录信息后，配对码就会失效。其他已配对设备不受影响。</li>
 </ol>
-<p>若要从桌面端设置中将手机与<strong>远程 Orca 服务器</strong>配对，请先在设置的主机选择器中选中服务器，打开 <strong>Settings → Mobile</strong>，选择手机访问该服务器的方式。<strong>Relay</strong> 可以通过移动数据或任意 Wi-Fi 网络使用，但要求服务器已登录 Orca。<strong>Local only</strong> 要求手机与服务器位于同一网络，或能通过同一 Tailscale 路径相连。在该页面生成二维码，然后在手机上选择 <strong>Pair</strong>。此页面也会列出已配对的手机，可以在这里撤销某台手机的授权。</p>
+<p>若要从桌面端设置中将手机与<strong>远程 Orca 服务器</strong>配对，请先在设置的主机选择器中选中服务器，打开 <strong>Settings → Mobile</strong>，选择手机访问该服务器的方式。<strong>Relay</strong> 可以通过移动数据或任意 Wi-Fi 网络使用，但要求服务器已登录 Orca。<strong>LAN</strong>（局域网）要求手机与服务器位于同一网络，或能通过同一 Tailscale 路径相连。在该页面生成二维码，然后用手机上的 Orca 应用扫码。此页面也会列出已配对的手机，可以在这里撤销某台手机的授权。</p>
 <p>关闭桌面应用会断开直连或局域网会话，直到重新打开桌面端。通过 Relay 配对时，连接状态取决于桌面端的 Relay 连接。如果主机离线，请重新打开桌面应用。</p>
 <p>配对后，手机会以桌面电脑的机器名命名主机，并显示其操作系统。可在桌面端的 <a href="71.html">Settings → Remote hosts</a>（设置 → 远程主机）中修改机器名。手机重新连接时会获取新名称。</p>
 <p>当前桌面界面生成的配对邀请，移动端的有效期为 10 分钟，运行时客户端的有效期为一小时。即使邀请过期，已配对设备的授权仍然有效，直到被撤销。无界面环境生成的邀请和旧版邀请可能有不同的有效期。不要假定所有配对码都只能使用一次或都会自动失效。如果尚未使用的配对码可能已泄露，请重新生成。</p>
@@ -69,7 +70,7 @@
 <li><strong>设备默认值。</strong> 首次启动时，移动端会询问在本机上以哪种方式打开对话串。稍后可在 <strong>Settings → Default agent view</strong>（设置 → 默认智能体视图） 中更改。选择 Chat UI 之前，默认使用终端。</li>
 <li><strong>按会话设置。</strong> 长按会话标签页，选择 <strong>Switch to chat</strong> 或 <strong>Switch to terminal</strong>。选择只在该标签页中保留，不改变设备默认值。</li>
 <li><strong>消息输入框。</strong> 输入回复，用 <code>@</code> 引用工作区文件或文件夹，使用共享目录中适用于当前智能体的 <code>/</code> 斜杠命令（Claude 和 Codex 分别提供各自的命令集及说明），附加照片或使用听写功能。图片附件会以可移除的缩略图显示，并随消息一同发送。支持只发图片和一次附加多张图片。</li>
-<li><strong>模型和会话选项。</strong> 输入框中有一排标签，显示当前模型和会话选项。轻点即可选择模型或选项，包括直接选择 Codex 模型，以及在当前模型支持时使用相应服务商的 <strong>Fast mode</strong>。无须切换到原始终端。</li>
+<li><strong>模型和会话选项。</strong> 输入框中有一排标签，显示当前模型和会话选项。轻点即可选择模型或选项，包括直接选择 Codex 模型，以及在当前模型支持时使用相应服务商的 <strong>Fast mode</strong>。无须切换到原始终端。如果某个模型需要更高版本的 Claude Code 或 Codex，模型列表和拒绝请求时显示的卡片都会说明这一要求，并在已知具体版本时列出版本号。如果 Orca 能在该主机上安装更新，还会提供 <strong>Update</strong>（更新）按钮。</li>
 <li><strong>智能体仍由桌面端管理。</strong> Chat UI 是已配对桌面会话的一个视图，不会额外创建云端智能体。</li>
 </ul>
 <p>使用匹配的移动端版本时，可以编辑智能体的自动化任务、管理连接器、通过链接分享智能体或从其他应用导入智能体。还可以阅读智能体的个性设定（soul）、编辑记忆、管理技能、指定谁能提问，或将 Agent history（智能体历史记录）中的对话串交给另一个智能体。参见<a href="45.html">机器人快速入门</a>和<a href="24.html">智能体会话历史</a>。</p>
@@ -90,23 +91,23 @@
 <p>如果配对的桌面端版本太旧，启动器会保持禁用，直到桌面端更新。</p>
 <h2 id="session-tabs">会话标签页</h2>
 <p>点击会话标题栏中的标签页数量打开侧边栏。标签页按需要你处理、工作中和空闲分组。点击标签页即可打开。侧边栏还提供 <strong>Source Control</strong>、<strong>Files</strong>、<strong>Checks</strong> 和 <strong>New tab</strong> 入口。</p>
-<p>轻点当前标签页的标题或长按侧边栏中的标签页，可查看 <strong>Close tab</strong>（关闭标签页）和 <strong>Close other tabs</strong>（关闭其他标签页）等操作。批量关闭会跳过有未保存更改的 Markdown 标签页和已固定的标签页，因为移动端关闭时没有保存提示。对于支持聊天的智能体标签页，还可在同一面板中切换聊天界面与终端。对于 Pi 终端，选择 <strong>Resume in new chat</strong> 可以将对话带入聊天。在 Pi 聊天中则可以选择 <strong>Open a copy in terminal</strong>。如何在不同视图间移动对话，参见<a href="22.html">聊天界面</a>。</p>
+<p>轻点当前标签页的标题或长按侧边栏中的标签页，可查看 <strong>Close tab</strong>（关闭标签页）和 <strong>Close other tabs</strong>（关闭其他标签页）等操作。批量关闭会跳过有未保存更改的 Markdown 标签页和已固定的标签页。对于支持聊天的智能体标签页，还可在同一面板中切换聊天界面与终端。对于 Pi 终端，选择 <strong>Resume in new chat</strong> 可以将对话带入聊天。在 Pi 聊天中则可以选择 <strong>Open a copy in terminal</strong>。如何在不同视图间移动对话，参见<a href="22.html">聊天界面</a>。</p>
 <h2 id="account-switcher">账号切换器</h2>
 <p>移动应用提供与桌面端状态栏相同的账号切换器，也能直接查看非活动账号的用量。服务商提供会话或每周计量窗口的重置时间戳时，账号页面会显示重置倒计时。在这里切换账号也会切换配对桌面端的账号。</p>
 <p>当 Claude 或 Codex 聊天达到用量上限时，可以从聊天中的限额卡片切换账号，并选择是否自动继续。要使用这些控件，请同时更新移动应用及其配对主机。</p>
 <p>如果当前 Codex 账号获得了<strong>速率限制重置</strong>点数，账号页面会显示可用数量、下一点的到期时间和 <strong>Use reset</strong> 操作。确认后会为当前 Codex 目标（主机或 WSL 发行版）消耗一个点数，并刷新符合条件的速率限制窗口。与桌面端一样，电脑会跟踪这次操作。如果连接不稳定，重试会显示实际结果，绝不会重复扣除点数。可能的结果包括成功、没有符合重置条件的窗口、点数已用完，或已经执行过重置。另见<a href="26.html">用量与速率限制跟踪</a>。</p>
 <h2 id="create-a-workspace">创建工作区</h2>
-<p>在移动端主屏幕打开 <strong>Create workspace</strong> 或 <strong>New workspace</strong>，选择来源模式。<strong>Smart</strong> 跨受支持的任务服务商和分支进行搜索。其他模式可以将创建来源限定为 GitHub、Linear、GitLab、某个分支或一个普通工作区名称。选择来源后，在配对的桌面端创建工作区之前，可先通过 <strong>Advanced</strong> 调整命名和分支选项。如果连接了多台桌面电脑，请先选择主机。选择器会显示每个端点，便于区分名称相近的主机。没有已连接的桌面端时，创建操作保持禁用。</p>
+<p>在移动端主屏幕打开 <strong>Create workspace</strong> 或 <strong>New workspace</strong>，选择来源模式。<strong>Smart</strong> 跨受支持的任务服务商和分支进行搜索。其他模式可以将创建来源限定为 GitHub、Linear、Jira、GitLab、某个分支或一个普通工作区名称。选择来源后，在配对的桌面端创建工作区之前，可先通过 <strong>Advanced</strong> 调整命名和分支选项。如果连接了多台桌面电脑，请先选择主机。选择器会显示每个端点，便于区分名称相近的主机。没有已连接的桌面端时，创建操作保持禁用。</p>
 <p>要在基于文件夹的项目组中创建文件夹工作区，请在项目选择器中选中该组并输入工作区名称。在 Tasks 的 GitHub Projects 视图中，如果某个事项的仓库尚未加入 Orca，请选择 <strong>Clone to</strong> 将其克隆到电脑，或选择 <strong>Choose its folder…</strong> 添加其文件夹，然后继续创建工作区。这些选项需要主机支持。</p>
 <h2 id="edit-a-paired-host">编辑配对主机</h2>
-<p>在主机列表中，点击主机卡片的 <strong>⋯</strong> 按钮或长按卡片，然后选择 <strong>Edit computer</strong>。</p>
+<p>在主机列表中，长按主机卡片，然后选择 <strong>Edit computer</strong>。</p>
 <ul>
 <li><strong>Name</strong> 只设置这部手机上的显示名称。它会覆盖桌面电脑的机器名。清空后即可恢复使用桌面电脑的名称。</li>
 <li><strong>Address</strong> 可以填写 IP、<code>host:port</code> 或 <code>ws://</code> / <code>wss://</code> 地址。未指定端口时，保留当前端口，或默认使用 <code>6768</code>。修改地址只会改变这部手机的连接目的地，<strong>不会</strong>重新配对。如果同一台桌面电脑改用其他路径访问，例如从家庭局域网切换到 Tailscale，可以使用此功能。</li>
 </ul>
 <p>保存地址更改后，手机会重新连接到新端点。配对令牌保持不变。</p>
-<p>在受支持的电脑上，<strong>Edit computer</strong> 还可用于更新 Orca 和智能体命令行工具。有 Orca 更新可用时，选择 <strong>Update</strong> 下载更新，并查看重启会停止哪些工作。只有你确认后，电脑才会执行重启。不支持这种更新方式的主机会显示手动更新说明。参见<a href="02.html#updates">安装 → 更新</a>。</p>
-<p><strong>Updates</strong> 区域还可能提供该电脑能访问的服务器的更新。支持自行更新的服务器会打开更新面板，基于 SSH 管理的服务器则由电脑执行更新。如果 SSH 管理的服务器上有终端正在运行，请先查看提示，再决定是否选择 <strong>Update anyway</strong>。</p>
+<p>在受支持的电脑上，<strong>Edit computer</strong> 还可用于更新 Orca 和智能体命令行工具。如果手机直接配对的是受支持且在监督模式下运行的 Linux x64 服务器，可以在这里通过 <strong>Update automatically</strong>（自动更新）开关控制服务器是否自行更新。有 Orca 更新可用时，选择 <strong>Update</strong> 下载更新，并查看重启会停止哪些工作。只有你确认后，电脑才会执行重启。不支持这种更新方式的主机会显示手动更新说明。参见<a href="02.html#updates">安装 → 更新</a>。</p>
+<p><strong>Updates</strong> 区域还可能提供该电脑能访问的服务器的更新。选择支持自行更新的服务器会打开更新面板，但这里没有 <strong>Update automatically</strong> 开关。要调整此设置，请将手机与该服务器直接配对，或在桌面端 <strong>Settings → General → Updates</strong> 中选择该服务器。通过 SSH 管理的服务器则由电脑执行更新。如果 SSH 管理的服务器上有终端正在运行，请先查看提示，再决定是否选择 <strong>Update anyway</strong>。</p>
 <h2 id="source-control-on-mobile">移动端源代码管理</h2>
 <p>在工作树会话中打开会话侧边栏，点击 <strong>Source Control</strong>。这里适合处理小幅后续改动。可以检查分支状态、查看变更路径、暂存或取消暂存文件，并在准备就绪后提交已暂存的内容。还可以浏览分支提交，在差异视图中打开对应的变更文件。查看差异时，可以在文件间跳转、折叠上下文，并在代码旁阅读或添加拉取请求审查评论。你也可以解决冲突并完成合并。如果分支已经有 GitHub 拉取请求，请在尚未关联 PR 的空白状态中使用 <strong>Link pull request</strong> 关联已有 PR，无须再新建。</p>
 <p>PR 面板也支持 GitLab 合并请求，包括自行托管的实例。打开合并请求，可查看其状态、评论、流水线作业和审查人，或执行可用的审查和合并操作。参见<a href="32.html">拉取请求和合并请求</a>。</p>
@@ -118,11 +119,10 @@
 <h2 id="appearance-and-language">外观和语言</h2>
 <p>在移动端 <strong>Settings</strong> 中，从 Appearance 下选择 <strong>Light</strong>、<strong>Dark</strong> 或 <strong>System</strong>，在 Language 下选择显示语言。要使用最新的移动端设置，请更新 Orca Mobile 以及桌面端或服务器。</p>
 <h2 id="terminal-settings">终端设置</h2>
-<p>移动终端提供专门的 <strong>Terminal settings</strong> 页面（Settings → Terminal）。</p>
+<p>移动终端有专门的设置页面 <strong>Terminal</strong>（终端），可从 Settings → Terminal 打开。</p>
 <ul>
-<li><strong>Font and size</strong> 设置 50% 至 200% 的基础缩放比例。WebView 在适应宽度的基础上应用该比例。在终端中双指捏合缩放也会对齐到相同的预设值，并保存设置。此设置按设备生效，不影响桌面终端。</li>
+<li><strong>Font and size</strong> 可选择终端字体、字号（8–26 pt）、行距和字重，并实时预览效果。在终端中用双指缩放也能调整字号，调整后的字号按整数磅保存。这些设置按设备生效，不影响桌面终端的字体。</li>
 <li><strong>Predictive local echo</strong> 可以为手机终端选择 Off、Auto 或 Always，并设置预测文本的样式。Auto 会在高延迟连接下预测输入。参见<a href="50.html#predictive-typing-on-remote-terminals">预测输入</a>。</li>
-<li><strong>Autocomplete &amp; autocorrect</strong> 默认关闭，防止操作系统改写命令栏中的命令、参数或路径。开启后可使用手机常见的输入辅助功能。无论是否开启，实时键盘捕获输入仍会传输原始按键。</li>
 </ul>
 <p>键盘会像在原生界面中一样覆盖页面。页面会报告自身高度，确保输入时消息输入框和当前字段始终可见。</p>
 <h2 id="troubleshooting">故障排查</h2>

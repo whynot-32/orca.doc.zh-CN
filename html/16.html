@@ -16,6 +16,30 @@
 </ol>
 <h2 id="launching">启动</h2>
 <p>打开终端标签栏的 <strong>New tab</strong> 菜单，在智能体选择器中选择 <strong>Codex</strong>。Orca 会以工作树作为当前工作目录（<code>cwd</code>）启动 <code>codex</code>，使用当前选中的账号进行身份验证。</p>
+<h2 id="custom-models-in-chat">在聊天中使用自定义模型</h2>
+<p>在运行 Codex 的机器上，编辑 <code>~/.codex/config.toml</code>，注册模型服务商。这项配置也适用于你在 Orca 中添加的账号。如果本地服务器兼容 Responses API，可以这样配置服务商。</p>
+<div class="sample"><pre><code class="language-toml">[model_providers.local]
+name = "Local"
+base_url = "http://127.0.0.1:8080/v1"
+wire_api = "responses"
+</code></pre></div>
+<p>如果在 <code>config.toml</code> 顶层设置了 <code>model</code> 和 <code>model_provider</code>，即使 Codex 返回的模型列表中没有该模型，Orca 也会在新建 Codex 聊天时将它显示为默认模型。保留默认选择即可使用配置的模型和服务商。</p>
+<p>要添加其他可选模型，请在同一文件夹中为每个模型单独创建一个配置文件，例如 <code>local.config.toml</code>，并写入模型 ID 和服务商 ID。要提供特定的推理强度选项，可再加上 <code>model_reasoning_effort</code>。</p>
+<div class="sample"><pre><code class="language-toml">model = "inkling-2-mini"
+model_provider = "local"
+model_reasoning_effort = "xhigh"
+</code></pre></div>
+<p>新建 Codex 聊天，在发送第一条消息前打开输入框中的模型选择器，选择 <strong>inkling-2-mini · Local</strong>。Orca 只从单独的配置文件中读取模型、服务商和推理强度。服务商的接口地址和身份验证信息仍在主配置文件中设置。聊天开始后，可以在同一服务商的模型之间切换。要更换服务商，请新建聊天。</p>
+<p>服务商可以从环境变量读取密钥，并通过 <code>api-key</code> 等请求头发送密钥。在 <code>env_http_headers</code> 中指定请求头名称和对应的环境变量名。</p>
+<div class="sample"><pre><code class="language-toml">[model_providers.gateway]
+name = "Gateway"
+base_url = "https://gateway.example.com/v1"
+wire_api = "responses"
+env_http_headers = { "api-key" = "GATEWAY_API_KEY" }
+</code></pre></div>
+<p>Codex 从自身的运行环境中读取该变量。如果变量未设置，Codex 就不会发送这个请求头。聊天默认会继承登录 shell 导出的环境变量，除非你关闭了 <a href="22.html"><strong>Use your shell environment</strong></a>。</p>
+<p>在 CLI 中也能选择这些模型。运行 <code>orca agent models --agent codex</code> 可列出每个选项及其 ID。将 ID（例如 <code>codex-provider:local/inkling-2-mini</code>）传给 <code>orca agent launch</code> 或 <code>orca orchestration worker-start</code> 的 <code>--model</code> 参数。无论在聊天还是终端中启动，智能体都会使用该服务商。</p>
+<p>机器人也可以使用这些模型。在机器人的模型选择器中选择模型，或将 ID 传给 <code>orca bot set</code> 的 <code>--model</code> 参数。新聊天会使用所选服务商，已开始的聊天仍使用原服务商。要更换服务商，请与机器人新开一次聊天。</p>
 <h2 id="account-hot-swap">账号热切换</h2>
 <p>许多 Codex 用户会使用多个账号，以便在一个账号达到速率限制后继续工作。Orca 的账号切换器能直接更换当前账号，无需重新登录或编辑配置。参见<a href="18.html">热切换 Codex 账号</a>。</p>
 <p><a id="system-default-vs-extra-accounts"></a></p>
@@ -38,7 +62,7 @@
 <td>若上次同步后双方都改动了同一设置，以 <code>~/.codex</code> 为准</td>
 </tr>
 <tr>
-<td><code>AGENTS.md</code>、<code>skills</code>、<code>hooks</code>、<code>plugins</code>、<code>prompts</code>、<code>themes</code></td>
+<td><code>AGENTS.md</code>、<code>AGENTS.override.md</code>、<code>skills</code>、<code>hooks</code>、<code>plugins</code>、<code>prompts</code>、<code>themes</code></td>
 <td>建立链接，失败则复制</td>
 <td>保留账号自己的文件或文件夹</td>
 </tr>
@@ -52,7 +76,7 @@
 <ul>
 <li><strong>在 Codex 内更改的设置</strong>。模型等选项会写回 <code>~/.codex/config.toml</code>。账号内新增的文件夹信任设置和 MCP 服务器保留在该账号内。</li>
 <li><strong>登录与历史记录</strong>。账号之间绝不会共享 <code>auth.json</code>。会话历史通过 <code>~/.codex</code> 共享，除非你关闭 <strong>Settings → Agents → Share Codex history across accounts</strong>。</li>
-<li><strong>WSL 账号</strong>。Orca 只从发行版自己的 <code>~/.codex</code> 镜像同步 <code>config.toml</code> 和 <code>AGENTS.md</code>，两者都用复制方式。</li>
+<li><strong>WSL 账号</strong>。Orca 只从发行版自己的 <code>~/.codex</code> 镜像同步 <code>config.toml</code>、<code>AGENTS.md</code> 和 <code>AGENTS.override.md</code>，三个文件均采用复制方式。</li>
 </ul>
 <h2 id="wrapper-scripts-that-set-codex_home">设置 <code>CODEX_HOME</code> 的包装脚本</h2>
 <p>Orca 将状态钩子安装在每次启动所用的主目录中。<strong>Codex CLI login</strong> 使用 <code>~/.codex</code>，额外账号则使用各自的主目录（通过 <code>CODEX_HOME</code> 传入）。如果 <code>PATH</code> 中优先找到的 <code>codex</code> 包装脚本总是导出另一个 <code>CODEX_HOME</code>，Codex 就会读取一个 Orca 未配置的主目录，导致状态钩子始终不触发，切换账号也不起作用。要保留自定义主目录，请按以下方法处理。</p>
@@ -89,4 +113,4 @@
 <p>在 Windows 上，Orca 可以运行宿主系统中安装的 Codex，也可运行 WSL 发行版中的 Codex。在账号切换器中添加由 WSL 托管的 Codex 账号后，Orca 会在该发行版内创建一个独立的账号主目录（位于 <code>~/.local/share/orca/codex-accounts/&lt;id&gt;/home</code>），将其映射为宿主系统中的 <code>\\wsl.localhost\&lt;distro&gt;\...</code> 路径以读取身份验证信息，并通过选中的发行版启动 Codex、热切换账号和获取速率限制数据。若目标发行版中未安装 Codex，<strong>Add account</strong> 对话框会报告失败，并提示哪个发行版缺少可执行文件，便于你补装。</p>
 <div class="next"><a href="15.html"><small>上一篇</small>如何在 Orca 中使用 GLM-5.4</a><a href="17.html"><small>下一篇</small>在 Orca 中使用 Cursor CLI</a></div>
 <footer><a href="../index.html">文档目录</a> · <a href="../LICENSE">MIT 许可</a> · 非官方中文译本　<a href="#top">回到顶部 ↑</a></footer>
-</article><aside><span>本页目录</span><a class="h2" href="#setup">设置</a><a class="h2" href="#launching">启动</a><a class="h2" href="#account-hot-swap">账号热切换</a><a class="h2" href="#codex-cli-login-vs-extra-accounts">Codex CLI 登录账号与额外账号</a><a class="h2" href="#mirrored-codex-home-files">Codex 主目录中会被镜像同步的文件</a><a class="h2" href="#wrapper-scripts-that-set-codex_home">设置 CODEX_HOME 的包装脚本</a><a class="h2" href="#codex-0157-and-later">Codex 0.157 及更高版本</a><a class="h2" href="#each-codex-terminal-runs-its-own-server">每个 Codex 终端运行独立的服务器</a><a class="h2" href="#nested-task-subagents">嵌套的 Task 子智能体</a><a class="h2" href="#hand-off-to-another-agent">交接给另一个智能体</a><a class="h2" href="#restart-chip">重新启动按钮</a><a class="h2" href="#usage--rate-limits">用量与速率限制</a><a class="h2" href="#codex-on-windows-wsl">在 Windows 上使用 Codex（WSL）</a></aside></main></body></html>
+</article><aside><span>本页目录</span><a class="h2" href="#setup">设置</a><a class="h2" href="#launching">启动</a><a class="h2" href="#custom-models-in-chat">在聊天中使用自定义模型</a><a class="h2" href="#account-hot-swap">账号热切换</a><a class="h2" href="#codex-cli-login-vs-extra-accounts">Codex CLI 登录账号与额外账号</a><a class="h2" href="#mirrored-codex-home-files">Codex 主目录中会被镜像同步的文件</a><a class="h2" href="#wrapper-scripts-that-set-codex_home">设置 CODEX_HOME 的包装脚本</a><a class="h2" href="#codex-0157-and-later">Codex 0.157 及更高版本</a><a class="h2" href="#each-codex-terminal-runs-its-own-server">每个 Codex 终端运行独立的服务器</a><a class="h2" href="#nested-task-subagents">嵌套的 Task 子智能体</a><a class="h2" href="#hand-off-to-another-agent">交接给另一个智能体</a><a class="h2" href="#restart-chip">重新启动按钮</a><a class="h2" href="#usage--rate-limits">用量与速率限制</a><a class="h2" href="#codex-on-windows-wsl">在 Windows 上使用 Codex（WSL）</a></aside></main></body></html>

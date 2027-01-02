@@ -72,7 +72,7 @@ Tailscale 会为服务器分配一个专用地址，通常以 `100.` 开头。Or
 
 1. 打开 Orca 桌面应用。
 1. 打开 **Settings → Remote hosts**（设置 → 远程主机）。
-1. 在 **This computer**（本机）下，点击 **Share this computer**（共享这台计算机）旁的 **Share**（共享）。已有链接后，此按钮会显示为 **Manage**（管理）。
+1. 在 **This computer**（本机）下，点击本机所在行的 **Share**（共享）。已有链接后，此按钮会显示为 **Manage**（管理）。
 1. 在 **Who will open the link**（谁将打开该链接）下选择 **Another device**（另一台设备）。
 1. 在 **Address**（地址）中选择 Tailscale 地址。通常形如 `100.x.y.z`。
 1. 点击 **Create link**（创建链接）。
@@ -356,7 +356,7 @@ orca-ide serve --pairing-address 100.64.1.20 --mobile-pairing
 
 未指定 `--pairing-address` 时，二维码使用本机的局域网或 Tailscale 地址，与 `orca pair --mobile` 选择的地址相同。传入 `--pairing-address` 可以指定其他地址，例如反向代理网址。
 
-让手机保持在同一个 tailnet 中，打开 Orca Mobile，选择 **Pair**（配对），扫描终端中的二维码或粘贴输出的链接。
+让手机保持在同一个 tailnet 中，打开 Orca Mobile，扫描终端中的二维码或粘贴输出的链接。如果手机已有配对的计算机，请先在 **Feed** 中轻点 **Pair a computer**（配对计算机）。参阅[移动端配套应用的配对说明](62-移动端配套应用.md#pairing)。
 
 <a id="pair-without-restarting-the-server"></a>
 

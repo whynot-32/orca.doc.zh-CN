@@ -22,7 +22,7 @@
 
 点击状态栏的 Codex 按钮打开账号切换器，或在设置中选择账号。此后新启动的 Codex 会话都使用该账号。已打开的 Codex 聊天会在下一条消息前切换过去（正在生成的回复会先完成）。手动切换时，已在运行的终端会话会继续使用原账号，直到重启。
 
-如果希望在确认一个账号达到用量上限时让 Orca 代为切换，请在 **Settings → AI Provider Accounts** 下启用 **Switch accounts automatically**。本轮结束后，Orca 可以使用下一个已保存的账号重启符合条件的 Codex 终端和执行者。切换期间，当前聊天会显示账号切换情况。
+如果希望在确认一个账号达到用量上限时让 Orca 代为切换，请在 **Settings → AI Provider Accounts** 下启用 **Switch accounts automatically**。如果已为某个服务商保存了至少两个主机账号，还可以点击该服务商的设置按钮，单独关闭它的自动切换功能。WSL 账号不参与自动切换。本轮结束后，Orca 可以使用下一个已保存的账号重启符合条件的 Codex 终端和执行者。切换期间，当前聊天会显示账号切换情况。
 
 <a id="running-accounts-side-by-side"></a>
 
@@ -36,7 +36,7 @@
 
 ## Codex CLI 登录账号
 
-**Codex CLI login** 这一行代表当前主机 `~/.codex` 下登录的 Codex 账号。在 Orca 中添加的托管账号都在各自独立的主目录中运行，不会改写该登录信息。若希望启动时与 Orca 外部终端中的 `codex` 保持一致，请选择 Codex CLI login。
+**Codex CLI login** 这一行代表当前主机 `~/.codex` 下登录的 Codex 账号。在 Orca 中添加的托管账号都在各自独立的主目录中运行，不会改写该登录信息。若希望启动时与 Orca 外部终端中的 `codex` 保持一致，请选择 Codex CLI login。在这一行选择 **Add to Orca**，即可单独登录该账号并交由 Orca 管理，CLI 的登录状态保持不变。如果 CLI 尚未登录，请选择 **Sign in**。如果主机上的登录已过期，请选择 **Sign in again**。
 
 <a id="mcp-sign-ins"></a>
 

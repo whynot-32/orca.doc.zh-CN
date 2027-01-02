@@ -103,7 +103,7 @@
 <h2 id="shell-history">Shell 历史记录</h2>
 <p>要让新终端使用 shell 平常的历史记录，请关闭 <strong>Settings → Terminal → Advanced → Save shell history by workspace</strong>（按工作区保存 shell 历史记录）。现有终端仍沿用当前行为。</p>
 <h2 id="windows-shell">Windows 的 shell</h2>
-<p>Windows 上可以在 <a href="71.html">Settings → Terminal</a> 中将默认 shell 设置为 PowerShell、命令提示符或 WSL。只要 <code>wsl.exe --status</code> 执行成功，就会自动显示 WSL 选项。此设置仅影响新建的本地窗格，现有窗格和 SSH shell 保持原有行为。标签栏的 <strong>+</strong> 下拉菜单也有子菜单，方便临时用任意 shell 打开一个标签页，无需更改默认设置。</p>
+<p>Windows 上可以在 <a href="71.html">Settings → Terminal</a> 中将默认 shell 设置为 PowerShell、命令提示符或 Git Bash（需已安装）。只有当 WSL 已是默认 shell 时，才会显示 WSL 选项。此设置仅影响新建的本地窗格，现有窗格和 SSH shell 保持原有行为。标签栏的 <strong>+</strong> 下拉菜单也有子菜单，方便临时用任意 shell 打开一个标签页，无需更改默认设置。</p>
 <p>对于位于 WSL 文件系统（<code>\\wsl.localhost\...</code>）中的仓库，Orca 通过 <code>wsl.exe -d &lt;distro&gt;</code> 启动。对于在 WSL 中打开、路径位于 Windows 的仓库，Orca 会将当前工作目录转换成 <code>/mnt/&lt;drive&gt;/...</code>，并进入登录模式的 bash。</p>
 <p>Orca 会在托管的 WSL 终端中自动提供 <a href="55.html">Orca CLI</a>。</p>
 <h2 id="windows-administrator-mode">Windows 管理员模式</h2>
@@ -131,7 +131,7 @@
 
 <p>在 macOS 上使用日文 JIS 键盘时，如果希望实体日元键在终端会话中发送反斜杠，请启用 <strong>Settings → Terminal → JIS Yen (¥) to Backslash (\)</strong>。</p>
 <h2 id="floating-terminal">悬浮终端</h2>
-<p>悬浮终端是一个全局 shell 界面，无论当前处于哪个工作树或标签页，都能用一组快捷键呼出。新安装时默认开启。</p>
+<p>悬浮终端是一个全局 shell 界面，无论当前处于哪个工作树或标签页，都能用一组快捷键呼出。</p>
 <ul>
 <li>按 <code>Cmd+Option+A</code>（macOS）/ <code>Ctrl+Alt+A</code>（Linux / Windows）切换。面板已打开时，同一组合键会让面板获得焦点。面板已有焦点时，再按一次即可收起。</li>
 <li>点击窗口边缘的悬浮按钮，或在 <a href="71.html">Settings → Workspaces &amp; input → Floating workspace</a> 中将入口移到状态栏。</li>

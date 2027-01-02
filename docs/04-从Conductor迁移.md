@@ -34,7 +34,7 @@ Conductor 与 Orca 的工作方式相同。每个任务都有独立分支和对�
 
 ## 1. 添加仓库
 
-[安装 Orca](02-安装.md)，然后点击侧边栏顶部的 **Add project**，选中 **Conductor 原来使用的本地仓库**，不要重新克隆。Conductor 工作区是这个本地仓库的工作树，Orca 通过它查找工作区。
+[安装 Orca](02-安装.md)后，在侧边栏的 **Workspaces** 视图中，将鼠标指针悬停在列表标题上，选择 **Add project → Browse folder…**，再选中 **Conductor 原来使用的本地仓库**，不要重新克隆。Conductor 工作区是这个本地仓库的工作树，Orca 通过它查找工作区。
 
 不确定是哪一个本地仓库？在任意 Conductor 工作区中执行以下命令。
 

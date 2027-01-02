@@ -51,7 +51,7 @@ orca auth status
 <ol>
 <li>打开 Orca 桌面应用。</li>
 <li>打开 <strong>Settings → Remote hosts</strong>（设置 → 远程主机）。</li>
-<li>在 <strong>This computer</strong>（本机）下，点击 <strong>Share this computer</strong>（共享这台计算机）旁的 <strong>Share</strong>（共享）。已有链接后，此按钮会显示为 <strong>Manage</strong>（管理）。</li>
+<li>在 <strong>This computer</strong>（本机）下，点击本机所在行的 <strong>Share</strong>（共享）。已有链接后，此按钮会显示为 <strong>Manage</strong>（管理）。</li>
 <li>在 <strong>Who will open the link</strong>（谁将打开该链接）下选择 <strong>Another device</strong>（另一台设备）。</li>
 <li>在 <strong>Address</strong>（地址）中选择 Tailscale 地址。通常形如 <code>100.x.y.z</code>。</li>
 <li>点击 <strong>Create link</strong>（创建链接）。</li>
@@ -234,7 +234,7 @@ orca-ide serve --pairing-address 100.64.1.20
 orca-ide serve --pairing-address 100.64.1.20 --mobile-pairing
 </code></pre></div>
 <p>未指定 <code>--pairing-address</code> 时，二维码使用本机的局域网或 Tailscale 地址，与 <code>orca pair --mobile</code> 选择的地址相同。传入 <code>--pairing-address</code> 可以指定其他地址，例如反向代理网址。</p>
-<p>让手机保持在同一个 tailnet 中，打开 Orca Mobile，选择 <strong>Pair</strong>（配对），扫描终端中的二维码或粘贴输出的链接。</p>
+<p>让手机保持在同一个 tailnet 中，打开 Orca Mobile，扫描终端中的二维码或粘贴输出的链接。如果手机已有配对的计算机，请先在 <strong>Feed</strong> 中轻点 <strong>Pair a computer</strong>（配对计算机）。参阅<a href="62.html#pairing">移动端配套应用的配对说明</a>。</p>
 <h3 id="pair-without-restarting-the-server">无需重启服务器即可配对</h3>
 <p><code>orca pair</code> 会向本机已经运行的 Orca 请求创建一组新配对，无需停止服务或重启 <code>orca serve</code>。请在服务器上以运行 Orca 的用户身份执行以下命令。带移动端选项的命令会为 Orca Mobile 生成二维码和链接，另一条命令则为其他 Orca 客户端生成访问链接。</p>
 <div class="sample"><pre><code class="language-bash">orca pair --mobile --address 100.64.1.20   # QR code and link for Orca Mobile

@@ -4,7 +4,7 @@
 
 > 在所见即所得的 Markdown 富文本编辑器中使用斜杠菜单、GitHub 提示块、表格、Wiki 链接、审阅批注和成果分享。
 
-Markdown 文件默认在富文本编辑器中打开，提供斜杠菜单、工具栏、图片和代码的内嵌预览以及内部链接自动补全。可在设置中选择默认的 Markdown 视图，或右键单击视图切换器进行设置。随时按 `Cmd-Shift-M` 即可切换到 Monaco 源码编辑器。
+Markdown 文件默认在富文本编辑器中打开，提供斜杠菜单、工具栏、图片和代码的内嵌预览以及内部链接自动补全。可在设置中选择默认的 Markdown 视图，或右键单击视图切换器进行设置。在编辑器标题栏的视图切换器中选择 **Source**，即可在 Monaco 中编辑 Markdown 源码。
 
 在 macOS、Windows 和 Linux 上，Orca 会将自己注册为 Markdown 文件可选的**打开方式**，不会更改现有的默认编辑器。想在富文本编辑器中打开某个文件时，从操作系统的文件关联菜单中选择 Orca 即可。
 
@@ -73,7 +73,9 @@ Markdown 富文本表格支持以下按键。
 
 使用 **Shift-Tab** 可以减少列表项或代码块中选中行的缩进。
 
-光标位于表格内时，富文本编辑器工具栏会显示一键**插入或删除行列**的控件。右键单击表格单元格，在上下文菜单中也能找到这些结构调整命令。Table 子菜单只在目标为表格单元格时出现。
+光标位于表格内时，富文本编辑器工具栏会显示一键**插入或删除行列**的控件。右键单击表格单元格，在上下文菜单中也能找到这些结构调整命令。Table 子菜单只在目标为表格单元格时出现。还可以通过工具栏或任务清单命令在 Markdown 表格的单元格中添加或移除复选框。单击复选框即可勾选或取消勾选。
+
+在 Markdown 预览中，宽表格会根据文字内容调整列宽。表格过宽时可横向滚动查看，各列不会被挤窄。
 
 <a id="table-of-contents"></a>
 
@@ -85,7 +87,7 @@ Markdown 富文本表格支持以下按键。
 
 ## 作为制品分享
 
-在编辑器标题栏选择 **Share as artifact**，即可通过已登录的 Orca 账号，将当前打开的 Markdown 文件发布为公开查看链接。支持最大 **10 MiB** 的文件。需要启用 **Settings → Sharing → Artifacts → Allow publishing public artifact links**（新配置默认开启）。如果 Orca 仍保留文件与链接的映射，重新发布会更新同一个链接。可在侧边栏的 **Artifacts** 页面管理或删除链接。智能体和脚本可使用 `orca artifacts share|update|list|delete`，参见 [CLI 参考 → 制品](56-OrcaCLI命令参考.md#artifacts)。
+单击编辑器标题栏中的 **Share as artifact**，即可通过已登录的 Orca 账号发布当前打开的 Markdown 文件，并自动复制公开查看链接。支持最大 **10 MiB** 的文件。需要启用 **Settings → Sharing → Artifacts → Allow publishing public artifact links**（新配置默认开启）。如果尚未登录或分享功能已关闭，Orca 会先提示你登录或开启分享。只要 Orca 仍保留文件与链接的映射，再次单击该按钮就能将当前版本发布到同一链接。可在侧边栏的 **Artifacts** 页面管理或删除链接。智能体和脚本可使用 `orca artifacts share|update|list|delete`，参见 [CLI 参考 → 制品](56-OrcaCLI命令参考.md#artifacts)。
 
 ---
 

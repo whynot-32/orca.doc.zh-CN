@@ -17,7 +17,7 @@
 <li>智能体处于 <strong>done</strong> 状态，即已完成上一轮工作且未等待输入。</li>
 <li>屏幕上看不到它的终端标签页。当前活动标签页、其他分屏组中显示的标签页，以及 Activity 页面中显示的终端都不能休眠。当前工作树的其他标签页仍可休眠。</li>
 <li>智能体完成工作后，终端未收到任何按键输入。</li>
-<li>智能体支持<a href="24.html">恢复会话</a>，具体包括 Claude、Codex、Gemini、Antigravity、OpenCode、Pi、MiMo Code、Droid、Grok、Devin 和 OMP。</li>
+<li>智能体支持<a href="24.html">恢复会话</a>，具体包括 Claude、Codex、Gemini、Antigravity、OpenCode、Pi、MiMo Code、Droid、Grok、Devin、OMP、Prime Agent、Copilot、Cursor、Hermes、Kimi、Muse、ZCode、CodeBuddy、Qoder、Qwen Code、OpenCode 2、Kiro、DSH 和 JCode。</li>
 <li>空闲时间至少达到所设时长，默认为 30 分钟。</li>
 <li>当前没有移动端会话在控制终端。</li>
 <li>没有仍未结束的<a href="57.html">编排</a>派发任务（Dispatch），即状态不能为 <code>pending</code>、<code>dispatched</code> 或未知。运行时确认状态为 <code>completed</code>、<code>failed</code> 或 <code>circuit_broken</code> 后，才重新允许休眠。</li>
@@ -40,7 +40,7 @@
 <p>恢复时还会沿用 Orca 最初打开该智能体时记录的启动命令、参数和私有环境。</p>
 <p>如果智能体 CLI 因某种原因无法恢复会话，例如对话记录被删除或服务商更换了会话 ID，终端会打开一个新的提示符。之前的对话记录仍可在该智能体的会话历史中查看。</p>
 <h2 id="limitations">限制</h2>
-<p>只有上文列出的可恢复智能体会休眠。Cursor CLI、Hermes、Copilot、Trae 和其他不支持恢复的终端会继续运行。</p>
+<p>只有支持<a href="24.html">恢复会话</a>的智能体才会休眠。Trae 等不支持恢复会话的终端会继续运行。</p>
 <h2 id="next-steps">后续步骤</h2>
 <ul>
 <li><a href="24.html">智能体会话历史</a>介绍如何手动恢复历史会话，包括未由 Orca 休眠的会话。</li>

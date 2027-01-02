@@ -12,9 +12,24 @@
 <p><strong>权限安全提示</strong>。按下列默认设置启动新会话时，Orca 会为每个智能体传入跳过权限确认的标志。工作树只隔离检出目录，不具备安全沙盒的防护能力。智能体仍然能访问其进程有权使用的文件和网络资源。除非你明确决定信任该智能体及任务，否则请在 <strong>Settings → Agents → Permissions</strong> 中选择 <strong>Ask for approval</strong>（请求批准）。</p>
 </blockquote>
 <h2 id="add-custom-agents">添加自定义智能体</h2>
-<p>在 <strong>Settings → Agents</strong> 中选择 <strong>Add agent</strong>，即可浏览 Official ACP Registry（ACP 官方注册表）或添加自定义智能体。若要接入通过标准输入输出（stdio）通信的 ACP 服务器，请选择 <strong>Chat UI (ACP)</strong>。若要添加终端智能体或另一套配置，请选择 <strong>Terminal (CLI)</strong>。你还可以为自定义 CLI 智能体启用钩子，让它报告运行状态。要了解如何在聊天中使用智能体，请参见<a href="22.html">聊天界面</a>。</p>
+<p>在 <strong>Settings → Agents</strong> 中选择 <strong>Add agent</strong>，即可浏览 Official ACP Registry（ACP 官方注册表）或添加自定义智能体。若要接入通过标准输入输出（stdio）通信的 ACP 服务器，请选择 <strong>Chat UI (ACP)</strong>。若要添加终端智能体或另一套配置，请选择 <strong>Terminal (CLI)</strong>。如果自定义 ACP 智能体支持选择模型和推理强度，你就可以在聊天和机器人中设置这两项。你还可以为自定义 CLI 智能体启用钩子，让它报告运行状态。要了解如何在聊天中使用智能体，请参见<a href="22.html">聊天界面</a>。</p>
+<h3 id="context-breakdown-for-custom-acp-agents">自定义 ACP 智能体的上下文用量明细</h3>
+<p>如果适配器支持上下文报告，在桌面端聊天中将鼠标指针悬停在上下文用量上，即可查看消息和其他各类内容分别占用了多少空间。如果智能体只发送 <code>usage_update</code>，Orca 仍会显示估算值。</p>
+<p>适配器开发者可以在 <code>available_commands_update.availableCommands</code> 中加入以下条目，启用上下文报告。</p>
+<div class="sample"><pre><code class="language-json">{
+  "name": "context",
+  "description": "Show context usage",
+  "_meta": { "orca/context-report": "omp-v1" }
+}
+</code></pre></div>
+<p>启用后，Orca 可以在两轮对话之间发送一条隐藏的 <code>/context</code> 命令。仅当适配器能按顺序处理提示，且执行此命令时不调用模型，才可启用这项功能。适配器还必须在单个文本类型的 <code>agent_message_chunk</code> 中返回完整的 OMP 报告，随后发送 <code>end_turn</code>。以下是报告示例。</p>
+<div class="sample"><pre><code class="language-text">Context window: 1000 tokens (30% used)
+  Messages         [███░░░░░░░] 30% 300 tokens
+  Auto-compact buf [█░░░░░░░░░] 10% 100 tokens
+  Free             [██████░░░░] 60% 600 tokens
+</code></pre></div>
 <h2 id="permissions-default">默认权限</h2>
-<p>启动新会话时，Orca 会预填各受支持 CLI 用于跳过权限确认的标志。Claude 使用 <code>--dangerously-skip-permissions</code>，Codex 使用 <code>--dangerously-bypass-approvals-and-sandbox</code>，Gemini、Cursor、Crush、Kimi、Muse、Rovo Dev、Hermes、GitHub Copilot 和 Command Code 使用 <code>--yolo</code>，ZCode 使用 <code>--mode yolo</code>，其他提供类似标志的智能体使用各自对应的选项。加上这些标志后，智能体无需逐条确认 shell 命令就能执行操作，使用前请先评估你愿意信任的范围。</p>
+<p>启动新会话时，Orca 会预填各受支持 CLI 用于跳过权限确认的标志。Claude 使用 <code>--dangerously-skip-permissions</code>，Codex 使用 <code>--dangerously-bypass-approvals-and-sandbox</code>，Gemini、Cursor、Crush、Muse、Rovo Dev、Hermes、GitHub Copilot 和 Command Code 使用 <code>--yolo</code>，Kimi 使用 <code>--auto</code>，ZCode 使用 <code>--mode yolo</code>，其他提供类似标志的智能体使用各自对应的选项。加上这些标志后，智能体无需逐条确认 shell 命令就能执行操作，使用前请先评估你愿意信任的范围。</p>
 <p>在 <strong>Settings → Agents → Permissions</strong> 中，可为所有未自定义启动设置的终端智能体统一选择 <strong>Ask for approval</strong>（请求批准）、<strong>Approve for me</strong>（代我批准）、<strong>Full access</strong>（完全访问）或 <strong>Each agent's own settings</strong>（沿用各智能体自己的设置）。也可以在这里为新建的 Claude、Codex 终端和结构化聊天会话设置默认值，已有聊天会保留原来的模式。如果已为某个智能体单独修改了启动参数或环境，Orca 会保留它的配置，避免全局切换覆盖自定义命令。</p>
 <p>若只想恢复某个智能体的权限提示，可在设置中编辑该智能体的默认参数或环境。Orca 将非空的自定义值视为明确覆盖的配置，今后的权限模式迁移会跳过这个智能体。</p>
 <p>如果智能体 CLI 安装在 <code>PATH</code> 之外，请在 <strong>Settings → Agents</strong> 中展开它所在的行，在 <strong>Command</strong> 中填写可执行文件的完整路径。只要运行工作区的主机上存在该路径，Orca 就会将该智能体列为已安装。</p>
@@ -134,12 +149,12 @@
 </tr>
 <tr>
 <td>Cline</td>
-<td>自动设置</td>
+<td>自动设置、结构化聊天</td>
 <td><a href="https://docs.cline.bot/cline-cli/overview">Cline</a></td>
 </tr>
 <tr>
 <td>CodeBuddy</td>
-<td>自动设置、钩子、状态、会话历史。安装命令为 <code>npm install -g @tencent-ai/codebuddy-code</code></td>
+<td>自动设置、钩子、状态、会话历史、结构化聊天。安装命令为 <code>npm install -g @tencent-ai/codebuddy-code</code></td>
 <td><a href="https://www.codebuddy.ai/cli">CodeBuddy</a></td>
 </tr>
 <tr>
@@ -169,7 +184,7 @@
 </tr>
 <tr>
 <td>ZCode</td>
-<td>深度集成，支持钩子、状态、会话恢复、用量跟踪和受监督的执行者。需使用带 TUI 的 <code>zcode</code> CLI（见下文）</td>
+<td>深度集成，支持钩子、状态、会话恢复、用量跟踪、受监督的执行者和结构化聊天。在终端中使用时需选择带 TUI 的 <code>zcode</code> CLI（见下文）</td>
 <td><a href="https://zcode.z.ai/en/docs">Z.ai</a></td>
 </tr>
 <tr>
@@ -184,7 +199,7 @@
 </tr>
 <tr>
 <td>Devin</td>
-<td>自动设置、账号配置</td>
+<td>自动设置、账号配置、结构化聊天</td>
 <td><a href="https://devin.ai/cli">Devin</a></td>
 </tr>
 <tr>
@@ -214,7 +229,7 @@
 </tr>
 <tr>
 <td>Qoder CLI</td>
-<td>自动设置、钩子、状态、工作区信任、会话恢复、受监督的执行者。包括 Qoder CLI CN</td>
+<td>自动设置、钩子、状态、工作区信任、会话恢复、受监督的执行者、结构化聊天（仅限 Qoder CLI 中国版）。包括 Qoder CLI CN</td>
 <td><a href="https://docs.qoder.com/cli/overview">Qoder</a></td>
 </tr>
 <tr>
@@ -255,4 +270,4 @@
 <p>报告智能体运行框架问题前，请用 <code>zcode --version</code> 检查版本，并确认 <code>zcode</code> 在 Orca 之外能够正常打开会话。</p>
 <div class="next"><a href="12.html"><small>上一篇</small>快速打开与跳转面板</a><a href="14.html"><small>下一篇</small>在 Orca 中使用 Claude Code</a></div>
 <footer><a href="../index.html">文档目录</a> · <a href="../LICENSE">MIT 许可</a> · 非官方中文译本　<a href="#top">回到顶部 ↑</a></footer>
-</article><aside><span>本页目录</span><a class="h2" href="#add-custom-agents">添加自定义智能体</a><a class="h2" href="#permissions-default">默认权限</a><a class="h2" href="#zcode-pick-a-cli-that-ships-the-tui">为 ZCode 选择带 TUI 的 CLI</a></aside></main></body></html>
+</article><aside><span>本页目录</span><a class="h2" href="#add-custom-agents">添加自定义智能体</a><a class="h3" href="#context-breakdown-for-custom-acp-agents">自定义 ACP 智能体的上下文用量明细</a><a class="h2" href="#permissions-default">默认权限</a><a class="h2" href="#zcode-pick-a-cli-that-ships-the-tui">为 ZCode 选择带 TUI 的 CLI</a></aside></main></body></html>

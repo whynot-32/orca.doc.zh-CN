@@ -20,6 +20,47 @@ Codex 是 OpenAI 的命令行智能体。它是 Orca 集成最深入的智能体
 
 打开终端标签栏的 **New tab** 菜单，在智能体选择器中选择 **Codex**。Orca 会以工作树作为当前工作目录（`cwd`）启动 `codex`，使用当前选中的账号进行身份验证。
 
+<a id="custom-models-in-chat"></a>
+
+## 在聊天中使用自定义模型
+
+在运行 Codex 的机器上，编辑 `~/.codex/config.toml`，注册模型服务商。这项配置也适用于你在 Orca 中添加的账号。如果本地服务器兼容 Responses API，可以这样配置服务商。
+
+```toml
+[model_providers.local]
+name = "Local"
+base_url = "http://127.0.0.1:8080/v1"
+wire_api = "responses"
+```
+
+如果在 `config.toml` 顶层设置了 `model` 和 `model_provider`，即使 Codex 返回的模型列表中没有该模型，Orca 也会在新建 Codex 聊天时将它显示为默认模型。保留默认选择即可使用配置的模型和服务商。
+
+要添加其他可选模型，请在同一文件夹中为每个模型单独创建一个配置文件，例如 `local.config.toml`，并写入模型 ID 和服务商 ID。要提供特定的推理强度选项，可再加上 `model_reasoning_effort`。
+
+```toml
+model = "inkling-2-mini"
+model_provider = "local"
+model_reasoning_effort = "xhigh"
+```
+
+新建 Codex 聊天，在发送第一条消息前打开输入框中的模型选择器，选择 **inkling-2-mini · Local**。Orca 只从单独的配置文件中读取模型、服务商和推理强度。服务商的接口地址和身份验证信息仍在主配置文件中设置。聊天开始后，可以在同一服务商的模型之间切换。要更换服务商，请新建聊天。
+
+服务商可以从环境变量读取密钥，并通过 `api-key` 等请求头发送密钥。在 `env_http_headers` 中指定请求头名称和对应的环境变量名。
+
+```toml
+[model_providers.gateway]
+name = "Gateway"
+base_url = "https://gateway.example.com/v1"
+wire_api = "responses"
+env_http_headers = { "api-key" = "GATEWAY_API_KEY" }
+```
+
+Codex 从自身的运行环境中读取该变量。如果变量未设置，Codex 就不会发送这个请求头。聊天默认会继承登录 shell 导出的环境变量，除非你关闭了 [**Use your shell environment**](22-聊天界面（原生聊天）.md)。
+
+在 CLI 中也能选择这些模型。运行 `orca agent models --agent codex` 可列出每个选项及其 ID。将 ID（例如 `codex-provider:local/inkling-2-mini`）传给 `orca agent launch` 或 `orca orchestration worker-start` 的 `--model` 参数。无论在聊天还是终端中启动，智能体都会使用该服务商。
+
+机器人也可以使用这些模型。在机器人的模型选择器中选择模型，或将 ID 传给 `orca bot set` 的 `--model` 参数。新聊天会使用所选服务商，已开始的聊天仍使用原服务商。要更换服务商，请与机器人新开一次聊天。
+
 <a id="account-hot-swap"></a>
 
 ## 账号热切换
@@ -43,12 +84,12 @@ Codex 是 OpenAI 的命令行智能体。它是 Orca 集成最深入的智能体
 | 项目 | 方式 | 两边不一致时 |
 | -------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------- |
 | `config.toml` | 合并后复制 | 若上次同步后双方都改动了同一设置，以 `~/.codex` 为准 |
-| `AGENTS.md`、`skills`、`hooks`、`plugins`、`prompts`、`themes` | 建立链接，失败则复制 | 保留账号自己的文件或文件夹 |
+| `AGENTS.md`、`AGENTS.override.md`、`skills`、`hooks`、`plugins`、`prompts`、`themes` | 建立链接，失败则复制 | 保留账号自己的文件或文件夹 |
 | `rules/*.rules` | 复制并命名为 `_orca-global-*.rules` | 保留账号自己的规则文件 |
 
 - **在 Codex 内更改的设置**。模型等选项会写回 `~/.codex/config.toml`。账号内新增的文件夹信任设置和 MCP 服务器保留在该账号内。
 - **登录与历史记录**。账号之间绝不会共享 `auth.json`。会话历史通过 `~/.codex` 共享，除非你关闭 **Settings → Agents → Share Codex history across accounts**。
-- **WSL 账号**。Orca 只从发行版自己的 `~/.codex` 镜像同步 `config.toml` 和 `AGENTS.md`，两者都用复制方式。
+- **WSL 账号**。Orca 只从发行版自己的 `~/.codex` 镜像同步 `config.toml`、`AGENTS.md` 和 `AGENTS.override.md`，三个文件均采用复制方式。
 
 <a id="wrapper-scripts-that-set-codex_home"></a>
 

@@ -157,6 +157,8 @@ orca worktree set --worktree active --workspace-status in-review --unread --json
 orca worktree rm --worktree "id:<worktreeId>" --json
 ```
 
+`worktree ps` 用 `idle` 表示智能体仍处于打开状态，正在提示符处等待输入。后缀说明上一轮的结果，例如 `idle (failed)`。如果主智能体失败时子智能体仍在工作，该行会保留当前状态并显示 `(lead failed)`。没有标记也可能表示结果未知。`bot work list` 仅在文本输出中显示这些标记。要在程序中检查某一轮的结果，请用 `agent show --json`。
+
 在 Orca 托管的工作树内执行 `worktree create` 时，如果 Orca 能推断出父子关系，就会把新工作树记录为子工作树。可传入 `--parent-worktree active` 明确指定父工作树，独立任务则传入 `--no-parent`。
 
 传入 `--branch DAT-111-fix-login` 就能自行命名 Git 分支，跳过已配置的分支前缀。`--name` 仍用于设置工作区名称，`--base-branch` 指定起始引用。如果分支已存在且无法复用，或工作区路径已被占用，Orca 会像新建工作区界面一样给两者同时加上数字后缀。因此 `--name task --branch exact` 可能生成分支 `exact-2`，即便 `exact` 尚未占用。
@@ -223,7 +225,7 @@ orca ports --worktree branch:feature/login --json
 orca ports --all
 ```
 
-`ports` 会从工作区所在主机列出 Orca 识别为属于该工作区的监听端口。默认选择当前目录所在的工作区。每行包含 `port`、`pid`、`processName`、`connectHost`、`protocol`、Orca 的匹配依据（`owner.confidence` 为 `cwd` 或 `command`），如果开发服务器在 Orca 终端输出了地址，还会包含 `advertisedUrl`。`--all` 列出该主机上的全部监听端口。原生文件夹工作区必须使用 `--all`，因为 Orca 不会把端口与其关联。如果设置了 `unavailableReason`，说明无法在该主机上执行扫描。目前从桌面直接打开的 SSH 工作区会报告此情况，托管 Orca 服务器上的工作区则在对应服务器上扫描。
+`ports` 会从工作区所在主机列出 Orca 识别为属于该工作区的监听端口。默认选择当前目录所在的工作区。每条工作区记录都包含 `port`、`connectHost`、`protocol` 和 Orca 的匹配依据（`owner.confidence` 为 `cwd` 或 `command`）。如果能获取进程信息，还会列出 `pid` 和 `processName`。如果开发服务器在 Orca 终端输出了地址，还会包含 `advertisedUrl`。`--all` 列出该主机上的全部监听端口，包括没有 `owner` 或 `advertisedUrl` 的 `kind: container` 和 `kind: external` 记录。原生文件夹工作区必须使用 `--all`，因为 Orca 不会把端口与其关联。如果设置了 `unavailableReason`，说明无法在该主机上执行扫描。目前从桌面直接打开的 SSH 工作区会报告此情况，托管 Orca 服务器上的工作区则在对应服务器上扫描。
 
 <a id="references"></a>
 
@@ -240,7 +242,7 @@ orca worktree create --name fix --reference https://github.com/acme/api/pull/512
 orca reference find STA-1234 --json
 ```
 
-- **写入**时只接受完整 URL，不支持自定义简写。`remove --key` 支持没有 URL 的旧条目。来源未知的旧关联无法精确匹配 URL，但已存储的原生议题键仍可搜索。重复添加和移除不存在的关联都不会产生变化。无关链接及当前选择均会保留。不支持安全合并增量更新的旧主机会拒绝写入。
+- **写入**时请使用完整 URL，不支持自定义简写。`add` 和 `--reference` 也接受单独的 Jira 议题键。Orca 会在执行主机上选定的 Jira 站点中解析该键，可用 `--reference-site` 指定站点。`remove --key` 支持没有 URL 的旧条目。来源未知的旧关联无法精确匹配 URL，但已存储的原生议题键仍可搜索。重复添加和移除不存在的关联都不会产生变化。无关链接及当前选择均会保留。不支持安全合并增量更新的旧主机会拒绝写入。
 - **创建**时可多次传入 `--reference`，与 `--pr`、`--issue`、`--linear-issue`、`--gitlab-issue` 和 `--gitlab-mr` 不兼容。关联项会在初始化或智能体启动之前保存。
 - **查找**时请提供完整 URL 或原生议题键，不接受纯数字。键会在所有匹配的来源中搜索。查找只读取存储的元数据，不请求服务提供方，也不检索对话。搜索对话文本请使用 `orca search`。
 - **范围**由 `--worktree` 指定，可选择工作树或文件夹工作区。查找时也可改用 `--repo`，并支持 `--include-archived` 和 `--limit`（默认 50 个工作区）。`truncated: true` 表示还有更多匹配结果。远程选择器以执行主机为准，`current` 仅适用于本地。
@@ -283,7 +285,6 @@ orca terminal close --worktree active --all --json
 同时清除其保存的布局和智能体恢复记录。如果之后还需恢复这些终端，
 请让工作区进入休眠。如果执行主机无法确认所有伪终端（PTY）都已停止，
 批量关闭将返回 `unverifiable` 失败结果，无法确认进程已退出。
-保留 `terminal stop` 仅为兼容旧工具。
 
 > **终端句柄**可从 `orca terminal create --json` 返回的 `result.terminal.handle` 字段中获取。将此值传给
 >   同一主机上的 `--terminal`。句柄属于相应的 Orca 运行时。若 Orca 重启
@@ -305,7 +306,7 @@ orca agent installed --json
 orca agent installed --worktree active
 ```
 
-列出 Orca 在该主机检测到且可启动的智能体 CLI。列表排除在“设置 → 智能体”中停用的智能体，包含通过自定义命令配置的智能体。各行 `id` 是 `--agent` 的参数值，可用于 `orca agent launch` 和 `orca worktree create`。`default` 标明默认智能体。查看正在运行的智能体请用 `agent list`。`--worktree` 会在工作区实际运行智能体的地方检查，例如 SSH 主机或 WSL 发行版。检查不会启动已停止的 WSL 发行版。
+列出 Orca 在该主机检测到且可启动的智能体 CLI。列表排除在“设置 → 智能体”中停用的智能体，包含通过自定义命令配置的智能体。在“设置 → 智能体”中添加的自定义 CLI 和 ACP 智能体也会列出。各行的 `id` 都可用作 `orca agent launch` 的 `--agent` 参数值。`orca worktree create` 仅接受内置智能体的 ID。`default` 标明默认智能体。查看正在运行的智能体请用 `agent list`。`--worktree` 会在工作区实际运行智能体的地方检查，例如 SSH 主机或 WSL 发行版。检查不会启动已停止的 WSL 发行版。
 
 <a id="launch-an-agent-in-an-existing-workspace"></a>
 
@@ -317,7 +318,7 @@ orca agent launch --agent codex --model <model-id> --effort high --prompt "Write
 orca agent launch --agent claude --worktree path:/projects/myapp --focus --json
 ```
 
-`agent launch` 与新建智能体标签页的启动方式相同。已开启[聊天界面](22-聊天界面（原生聊天）.md)且智能体和主机均支持时，打开结构化聊天，否则打开终端。结果会说明打开的界面（`outcome.kind`）和原因。`--worktree` 默认选择当前目录所在的工作树或文件夹工作区。需要全新检出时用 `orca worktree create --agent`。`--model` 和 `--effort`（要求同时传入 `--model`）适用于两种界面。除非传入 `--focus`，新标签页不会抢占焦点。如果启动响应丢失，请在同一主机的同一目录下给原命令加上 `--retry-launch <operationId>` 重试，以免启动第二个智能体。
+`agent launch` 与新建智能体标签页的启动方式相同。已开启[聊天界面](22-聊天界面（原生聊天）.md)且智能体和主机均支持时，打开结构化聊天，否则打开终端。结果会说明打开的界面（`outcome.kind`）和原因。`--worktree` 默认选择当前目录所在的工作树或文件夹工作区。需要全新检出时用 `orca worktree create --agent`。对于大多数支持指定模型和推理强度的智能体，`--model` 和 `--effort`（要求同时传入 `--model`）在两种界面中都适用。DeepSeek Harness 和 OpenCode 2 仅在聊天模式（`--surface chat`）下接受这两个参数，自定义 CLI 智能体则会拒绝这两个参数。除非传入 `--focus`，新标签页不会抢占焦点。如果启动响应丢失，请在同一主机的同一目录下给原命令加上 `--retry-launch <operationId>` 重试，以免启动第二个智能体。
 
 <a id="agents-by-id"></a>
 
@@ -334,7 +335,11 @@ orca agent wait 0d6f3f0e-6b0d-4b8e-9d4c-3f2a1b0c9d8e --timeout 300 --json
 
 每个聊天或终端智能体都有 Orca 会话 ID（`orca_session_id:<id>`），可通过 Copy Orca Session ID 复制。`agent list` 列出本机各工作区内的智能体及 ID。终端智能体首次向 Orca 报告后才会显示 ID。执行 `/clear` 后，聊天保留 ID，终端智能体获得新 ID。ID 归运行智能体的主机所有。其他主机的智能体不会出现在列表中，输出会给出这些主机及列出它们所需的 `--environment` 参数。完成任务后进入休眠的终端智能体仍列为 `done`，即使重启 Orca 也一样，除非重新打开后未执行新任务就再次休眠。轮次中途休眠的智能体不会列出。重新打开后，终端智能体再次向 Orca 报告时才会重现（Codex 在下一轮报告）。上述情况都可以用 `agent read` 读取。`agent show` 可显示列表中休眠智能体的最后状态，以及重新打开工作区时它会在哪里唤醒。
 
-在 `agent list --json` 和 `agent show --json` 中，`state` 描述整个会话。例如，`state: "working"`、`workingMode: "monitoring"` 和 `mainAgentState: "done"` 组合起来表示主智能体本轮已完成、后台工作仍在继续，以便与主智能体仍在运行的情况区分。主机会省略未知的详细字段，字段缺失不能说明主智能体已完成。
+在 `agent list --json` 和 `agent show --json` 中，`state` 描述整个会话。例如，`state: "working"`、`workingMode: "monitoring"` 和 `mainAgentState: "done"` 组合起来表示主智能体本轮已完成、后台工作仍在继续，以便与主智能体仍在运行的情况区分。主机会省略未知的详细字段。即使没有 `mainAgentState`，旧版记录也可能报告该轮已取消。
+
+`--state done` 也会列出未成功的轮次。只有 `mainAgentOutcome: "success"` 才能确认主智能体本轮成功。其他可能的结果有 `failure`、`cancellation`、`interruption`、`superseded` 和 `unconfirmed`。如果缺少结果字段，应视为结果未知，旧版主机也一样。
+
+在文本输出中，`failure` 和 `interruption` 显示为 `failed`。会话结束后，已停止或被替代的轮次（`cancellation` 或 `superseded`）显示为 `interrupted`。如果主机无法核实该轮如何结束，已完成的会话会显示 `(unconfirmed)`。如果主智能体失败时子智能体仍在工作，会话会保留当前状态并显示 `(lead failed)`。
 
 `agent read` 读取聊天历史或终端智能体自身的对话记录，不读取屏幕。智能体无需运行，读取也不会启动它。只要 Orca 知道记录位置，就能读取终端智能体（已打开或在工作区中休眠。在 Windows 上，休眠的 WSL 智能体需重新打开标签页后才能读取）。开头可能出现对话历史中最新一轮的状态（`state` 字段，见 `--json` 输出）。`working` 表示该轮尚未完成，可能还看不到回复。`done` 表示该轮已结束且结果包含回复。中途退出的终端智能体可能一直显示 `working`，请用 `orca agent show` 检查。没有状态表示未知，不能当作已完成。`agent list` 和 `agent show` 报告 Orca 最后获知的状态，可能与历史记录不同。要给智能体发送 Orca 邮件，请用 `orca orchestration send`，提供终端句柄（终端智能体）或 `orca_session_id:<id>`（聊天），请勿使用 `orca terminal send`。休眠的终端智能体无法接收消息，需先重新打开其工作区。
 
@@ -604,7 +609,7 @@ orca account add --agent codex
 
 `account add` 会在主机的**当前终端**运行 `claude login` 或 `codex login`，然后将获取的凭据注册到本地运行时。Codex 使用设备授权，可在另一台机器上通过浏览器完成操作。请在账号所在的机器上运行这些命令，仅作为客户端的远程会话无法代办。
 
-对于已保存账号的服务（Claude、Codex、OpenCode、Devin、Antigravity），可切换新智能体启动时使用的账号。
+对于已保存账号的服务（Claude、Codex、OpenCode、Devin、Muse、Antigravity），可切换新智能体启动时使用的账号。
 
 ```bash
 orca account list                                               # ids, emails/labels, and the active one
@@ -633,7 +638,7 @@ orca artifacts delete <id> --json
 ```
 
 - 支持的文件扩展名为 `.html`、`.htm`、`.md`、`.markdown`。
-- 共享的成果文件每个最大 **10 MiB**。
+- 共享的成果文件每个最大 **10 MiB**，但 `orca artifacts share` 和 `update` 每次请求最多发送 **800 KiB**，其中包括 JSON 转义增加的字节。文件较大时，请用桌面应用或浏览器上传页面。
 - `share` 将编辑令牌保存在当前 Orca 配置中，不会输出令牌。`update` 和 `unshare` 根据最初共享时的本地路径和配置定位文件。
 - `list` 支持分页（`nextCursor` → `--cursor`）。`delete` 使用 `list` 返回的成果 ID，无需原文件。
 - 不会上传 HTML 中以相对路径引用的资源。请共享自包含的 HTML 或使用绝对资源 URL。
