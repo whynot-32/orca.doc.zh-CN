@@ -113,7 +113,7 @@ orca orchestration dispatch --task &lt;taskId&gt; --to &lt;workerHandle&gt; --in
 <ul>
 <li>默认情况下，<code>check</code> 从绑定的运行（Run）中取出下一批未读邮件，作为一次投递（Delivery）返回，并标为已处理。选取邮件时，先取紧急邮件，再取高优先级邮件，最后取普通邮件，同一优先级内先取最早到达的邮件。选好后，整批邮件按到达顺序列出。因此，较早到达的普通邮件可能要等到后续调用 <code>check</code> 时才能收到。<code>--ack &lt;deliveryId&gt;</code> 用于确认不会自动标记投递的旧版 Orca 中的消息。单独使用它不会读取新邮件，配合 <code>--wait</code> 则会在确认后等待并取出下一次投递。</li>
 <li><code>--peek</code> 和 <code>--all</code> 不消耗邮件，也不返回 <code>deliveryId</code>，因此无法单独用于清空邮箱。<code>--all</code> 和运行级别的 <code>--peek</code> 最多显示 100 行。要取完邮件，请重复执行不带选项的 <code>check</code>，直到输出 <code>No messages.</code>（使用 <code>--json</code> 时，直到 <code>messages</code> 为空）。旧版 Orca 如要求 <code>--ack &lt;deliveryId&gt;</code>，请先确认每次投递，否则 <code>check</code> 会再次返回同一封邮件。</li>
-<li>群组地址有 <code>@all</code>、<code>@idle</code>、<code>@claude</code>、<code>@codex</code>、<code>@opencode</code>、<code>@gemini</code>、<code>@droid</code>、<code>@grok</code>、<code>@cursor</code>、<code>@worktree:&lt;id&gt;</code>。禁止用于 <code>worker_done</code>。</li>
+<li>群组地址可以是 <code>@all</code>、<code>@idle</code>、<code>@worktree:&lt;id&gt;</code>，也可以用任意智能体的 ID，例如 <code>@claude</code>、<code>@codex</code> 或 <code>@copilot</code>。自定义 ACP 智能体的 ID 区分大小写。<code>worker_done</code> 禁止使用群组地址。</li>
 <li>除 <code>@worktree:&lt;id&gt;</code> 外，所有群组都指向发送者所属运行中仍在活动的分派。邮件投递到分派邮箱，嵌套协调者则投递到子运行邮箱。未加入运行的发送者会被拒绝。<code>--run</code> 必须与收件范围匹配，不能用于获得成员资格。</li>
 <li>运行群组不包含所属协调者。执行智能体上报阻塞问题时应发给 <code>run:&lt;id&gt;</code>。<code>@worktree:&lt;id&gt;</code> 包括该工作区内的协调者。</li>
 <li>在 PowerShell 中，群组地址需用引号包裹，例如 <code>--to "@all"</code>。</li>

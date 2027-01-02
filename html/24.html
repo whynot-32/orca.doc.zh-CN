@@ -13,7 +13,7 @@
 <p>右键单击对话串，选择 <strong>Snooze</strong> 将其暂时搁置，再选择预设时间或自定义唤醒时间。对话结束后，可选择 <strong>Mark as done</strong> 将其标记为已完成。你可以唤醒已搁置的对话串，也可以将已完成的对话串重新标记为未完成。未关联项目的对话串还可以删除。对话串仍是实验性功能。如需搜索磁盘上的对话记录或使用恢复命令，请使用下文介绍的智能体会话历史。</p>
 <h2 id="open-the-panel">打开面板</h2>
 <p>打开右侧边栏，切换到 <strong>Agents</strong> 标签页。面板标题为“Agent Session History”。</p>
-<p>标题栏显示类似 <code>12 shown · 47 recent</code> 的计数和搜索框。输入内容即可按会话标题、工作目录、分支、模型或对话预览文本筛选。</p>
+<p>标题栏显示类似 <code>12/47</code> 的计数和搜索框。输入内容即可按会话标题、工作目录、分支、模型或对话预览文本筛选。</p>
 <p>会话历史还能搜索其他已连接电脑和已配对 Orca 服务器上的已索引对话。在 <strong>Settings → Agent Session Search</strong> 中，为需要搜索的电脑开启 <strong>Search inside sessions</strong>，或使用 <strong>Enable everywhere</strong>。电脑离线或未授予索引权限时，Orca 会提示主机搜索范围受限。可搜索的数据保留在各自的电脑上。本地面板仍然可以浏览尚未加入索引的会话。</p>
 <p>对于脚本和终端工作流，可使用 <a href="56.html#session-search"><code>orca search</code></a> 查询同一索引，无须打开面板。</p>
 <h2 id="scope">范围</h2>
@@ -27,11 +27,11 @@
 <h2 id="view-options">视图选项</h2>
 <p>搜索框旁的视图选项菜单控制扫描哪些智能体，以及如何对会话分组。</p>
 <ul>
-<li><strong>Agents</strong> 可逐个启用或禁用 CLI（Claude、Codex、Muse Code、Hermes、Pi、OMP、Prime Agent、Cursor、Gemini、Antigravity、Rovo Dev、Copilot、OpenCode、Grok、OpenClaw、Devin、Droid、Kimi、Kiro、CodeBuddy、ZCode、Qoder）。扫描时会跳过已禁用的智能体。使用 Agents 标题栏中的 <strong>Select all</strong> / <strong>Clear</strong> 可一次性全选或清空选择。用 <strong>Clear</strong> 清空后，就能只开启你关注的 CLI，无须逐个取消勾选长列表。没有选中任何智能体时，界面会显示 <strong>No agents selected</strong>，以区别于常规的筛选结果为空提示。</li>
+<li><strong>Agents</strong> 可逐个启用或禁用 CLI（Claude、Codex、Muse Code、Hermes、Pi、OMP、Prime Agent、Cursor、Gemini、Antigravity、Rovo Dev、Copilot、OpenCode、Grok、OpenClaw、Devin、Droid、Kimi、Kiro、CodeBuddy、ZCode、Qoder、Cline、Jcode、DeepSeek Harness）。扫描时会跳过已禁用的智能体。使用 Agents 标题栏中的 <strong>Select all</strong> / <strong>Clear</strong> 可一次性全选或清空选择。用 <strong>Clear</strong> 清空后，就能只开启你关注的 CLI，无须逐个取消勾选长列表。没有选中任何智能体时，界面会显示 <strong>No agents selected</strong>，以区别于常规的筛选结果为空提示。</li>
 <li><strong>Group</strong> 可选择按 <code>Project</code>、<code>Folder</code>（每个 <code>cwd</code> 一个标题）或 <code>Agent</code>（每个 CLI 一个标题）分组。</li>
 <li><strong>Hide empty sessions</strong> 会隐藏没有记录任何消息的会话。</li>
 </ul>
-<p>使用会话列表上方的排序控件，浏览时可按 <strong>Last updated</strong> 或 <strong>Created</strong> 排序。搜索时则可选择 <strong>Most relevant</strong> 或 <strong>Newest</strong>。相关度相同时，较新的会话排在前面。搜索排序和浏览排序会分别保存。搜索达到扫描上限时，选择结果下方的 <strong>Show more</strong> 可继续搜索更早的记录。</p>
+<p>使用会话列表上方的排序控件，浏览时可按 <strong>Last updated</strong> 或 <strong>Created</strong> 排序。搜索时则可选择 <strong>Most relevant</strong> 或 <strong>Newest</strong>。相关度相同时，较新的会话排在前面。搜索排序和浏览排序会分别保存。搜索达到扫描上限时，选择结果下方的 <strong>Load more matches</strong> 可继续搜索更早的记录。</p>
 <h2 id="resume-a-session">恢复会话</h2>
 <p>单击会话行打开详情，可查看工作目录、分支、模型、消息数、<strong>First prompt</strong> 和最近几轮对话。展开详情时，<strong>First prompt</strong> 会从对话记录中加载未截断的第一条用户消息。列表行仅保留一小段预览供搜索使用。使用卡片上的 <strong>Copy</strong> 可将完整请求复制到剪贴板，方便复用长提示词，无须重新打开日志。也可以将可用的会话行拖入工作区来恢复会话。每行提供以下操作。</p>
 <ul>

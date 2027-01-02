@@ -12,7 +12,7 @@
 <ul>
 <li><strong>合并差异视图</strong>汇总所有已暂存、未暂存和未跟踪文件的变更。</li>
 <li><strong>行号</strong>可以在两侧显示，也可关闭。</li>
-<li><strong>图片差异</strong>支持并排、滑动对比和洋葱皮叠加三种二进制图片查看模式。</li>
+<li><strong>图片差异</strong>可在并排视图或行内视图（上下排列）中对比原图和修改后的图片。</li>
 <li><strong>HTML 预览</strong>适用于 <strong>View all</strong> 或合并差异视图。对于工作树中仍存在的 HTML 文件，其对应区段在始终可见的打开文件按钮旁会显示 <strong>Open in Orca Browser to the Side</strong>（地球图标）。预览会在侧边浏览器分屏中打开工作树里的 HTML 文件。已删除的 HTML 和仅展示提交内容的合并差异视图不会显示地球图标。</li>
 <li><strong>合并冲突界面</strong>支持三方对比和就地解决冲突。</li>
 <li><strong>暂存文件</strong>可从 Source Control 面板操作。</li>
@@ -23,7 +23,7 @@
 <p>差异视图默认与工作树的起始引用进行比较。在差异工具栏中，可以切换为与任一提交、分支或基准引用进行比较。</p>
 <h2 id="word-wrap">自动换行</h2>
 <p>打开差异自动换行后，长行会在原处折行，阅读较宽的差异时只需上下滚动。此功能默认关闭。可在差异编辑器标题栏的 <strong>⋯</strong> 操作菜单中切换 <strong>Word Wrap</strong>，或前往 <strong>Settings → General → Editor and diffs → Diffs → Wrap lines in diffs</strong> 设置全局默认值。两个控件共用同一设置，在编辑器中切换也会全局生效。</p>
-<p>折叠未更改区域和自动换行适用于单个文件的差异。合并差异视图使用自己的文件树和差异块控件。</p>
+<p>单个文件差异和合并差异都支持自动换行。<strong>Collapse unchanged lines</strong> 设置只对单个文件差异生效。打开合并差异时，未修改的行总是处于折叠状态。</p>
 <h2 id="file-tree">文件树</h2>
 <p>合并差异视图可在差异块旁显示可折叠的文件树。拖动文件树的宽度调节手柄即可设置宽度，也可以在手柄上使用方向键，按住 Shift 可增大每次调整的幅度。宽度会跨会话保存。使用合并差异工具栏可收起或显示文件树。</p>
 <h2 id="keyboard-shortcuts">键盘快捷键</h2>

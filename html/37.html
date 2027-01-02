@@ -20,10 +20,10 @@
 <h2 id="images">图片</h2>
 <p>支持 <code>.png</code>、<code>.jpg</code>、<code>.svg</code>、<code>.webp</code>、<code>.gif</code>。图片差异模式可并排比较同一文件的两个版本。</p>
 <h2 id="audio--video">音频和视频</h2>
-<p>Orca 使用原生控件播放音视频文件，支持 <code>.mp3</code>、<code>.wav</code>、<code>.ogg</code>、<code>.m4a</code>、<code>.aac</code>、<code>.flac</code>、<code>.mp4</code>、<code>.mov</code>、<code>.webm</code>、<code>.mkv</code> 和 <code>.avi</code>。桌面端以流式方式预览本地、SSH 主机和已配对服务器上的文件，因此无须等整个大文件加载完成即可开始播放。对于本地文件，还可以选择 <strong>Open with default app</strong>，改用系统播放器。Orca 无法解码某个文件时，会显示播放错误，避免窗格一片空白。</p>
+<p>Orca 使用原生控件播放音视频文件，支持 <code>.mp3</code>、<code>.wav</code>、<code>.m4a</code>、<code>.aac</code>、<code>.ogg</code>、<code>.oga</code>、<code>.flac</code>、<code>.opus</code>、<code>.mp4</code>、<code>.m4v</code>、<code>.mov</code> 和 <code>.webm</code>。桌面端以流式方式预览本地、SSH 主机和已配对服务器上的文件，因此无须等整个大文件加载完成即可开始播放。对于本地文件，还可以选择 <strong>Open with default app</strong>，改用系统播放器。Orca 无法解码某个文件时，会显示播放错误，避免窗格一片空白。</p>
 <p>要对视频发送反馈，请在编辑器标签页中打开视频，暂停在某一帧并选择 <strong>Annotate</strong>。绘制或输入备注后，可从查看器直接发送给智能体。成功送达的备注会在发送后清除。如何为聊天中链接的视频添加备注，参见<a href="22.html">聊天界面</a>。</p>
 <h2 id="csv--tsv">CSV / TSV</h2>
-<p><code>.csv</code> 和 <code>.tsv</code> 文件会在可直接编辑的表格中打开。单击单元格即可编辑，支持选中区域后复制和粘贴，使用行列菜单可以增删行列。<strong>Columns</strong> 菜单可调整列顺序。可通过排序或筛选查看数据，视图操作不会改写文件中的行顺序。如果整个单元格是一条 <code>http(s)</code> 链接，单击即可打开。数据以原始文件为准。编辑时会保留文件的 BOM、每条记录的行尾格式、引号规则和文件末尾换行。自定义列宽在切换视图和重启应用后仍会保留。此功能适用于测试样本、导出文件和仓库中保存的各类表格数据。</p>
+<p><code>.csv</code> 和 <code>.tsv</code> 文件会在可直接编辑的表格中打开。双击单元格即可编辑，支持选中区域后复制和粘贴，使用行列菜单可以增删行列。<strong>Columns</strong> 菜单可调整列顺序。可通过排序或筛选查看数据，视图操作不会改写文件中的行顺序。如果整个单元格是一条 <code>http(s)</code> 链接，单击即可打开。数据以原始文件为准。编辑时会保留文件的 BOM、每条记录的行尾格式、引号规则和文件末尾换行。自定义列宽在切换视图和重启应用后仍会保留。此功能适用于测试样本、导出文件和仓库中保存的各类表格数据。</p>
 <p>查看器会自动检测分隔符（逗号、分号或制表符）。也可以使用 <strong>Delimiter</strong> 选择器指定 <strong>Auto</strong>、<strong>Comma</strong>、<strong>Semicolon</strong> 或 <strong>Tab</strong>，处理分号分隔的导出文件时尤其方便。使用工具栏可切换到原始文本视图。</p>
 <p>大小达到或超过 1 MiB 的文件会以只读分页预览打开。Orca 会建立文件索引，仅渲染屏幕上的行和列，让大型导出文件保持流畅响应，无须将全部内容加载到内存中。表格编辑要求文件小于这一大小，较大的文件请切换至原始文本视图编辑。</p>
 <h2 id="jupyter-notebooks">Jupyter 笔记本</h2>

@@ -16,10 +16,10 @@
 <h2 id="add-an-ssh-target">添加 SSH 目标</h2>
 <ol>
 <li>打开 <a href="71.html">Settings → Remote hosts</a>。</li>
-<li>点击 <strong>Add host</strong>（添加主机）。主机表单会在独立的模态对话框中打开，不会嵌在列表下面。因此即使主机列表很长，也能方便地访问 Host（主机）、Advanced（高级）和 Save（保存）。编辑目标使用同一个对话框，显示目标名称和 <code>user@host:port</code>。</li>
-<li>填写主机、用户、端口和可选的身份文件，或打开同一对话框中的 <strong>OpenSSH config</strong>（OpenSSH 配置）选择器，搜索 <code>~/.ssh/config</code>（包括通过 <code>Include</code> 引入的文件），选取一台主机自动填充表单。已保存在 Orca 中的主机会显示 <strong>In Orca</strong>（已在 Orca 中）标记。如果界面提供批量导入入口，也可以继续从配置文件批量导入主机。</li>
+<li>点击 <strong>Add host</strong>（添加主机）。主机表单会在独立的模态对话框中打开，不会嵌在列表下面。因此即使主机列表很长，也能方便地访问主机字段、<strong>Advanced</strong>（高级）和保存按钮。新增目标时，保存按钮显示为 <strong>Add host</strong>（添加主机），编辑时则显示为 <strong>Save changes</strong>（保存更改）。编辑目标使用同一个对话框，显示目标名称和 <code>user@host:port</code>。</li>
+<li>填写主机、用户和端口，也可以指定身份文件。若要从 <code>~/.ssh/config</code>（包括通过 <code>Include</code> 引入的文件）自动填充这些字段，请关闭表单，打开侧边栏顶部的 <strong>Add project</strong>（添加项目）。在主机选择器中依次选择 <strong>Add remote host… → Add SSH host → Fill from ~/.ssh/config…</strong>，选取一台主机，然后点击 <strong>Save</strong>（保存）。已保存在 Orca 中的主机会显示 <strong>In Orca</strong>（已在 Orca 中）标记。也可以在选择器中一次添加所有新主机。</li>
 <li>如果密钥受口令保护，Orca 会在首次连接时提示输入口令。</li>
-<li>点击 <strong>Test</strong>（测试）验证连接，然后点击 <strong>Save</strong>（保存）。</li>
+<li>保存后，前往 <strong>Settings → Remote hosts</strong>，打开目标主机的 <strong>⋯</strong> 菜单，选择 <strong>Test connection</strong>（测试连接）验证是否能连通。</li>
 </ol>
 <p>添加或编辑表单有未保存的改动时，点击表单外部不会将其关闭，以免误触丢失已填内容。若要放弃改动，可使用 Escape、Cancel（取消）或 ×。</p>
 <p>对于已有的计算机，Orca 不会重复添加目标。当 Orca 在启动时、通过 <strong>Add all</strong>（全部添加）或从设置中导入 <code>~/.ssh/config</code> 时，它会询问 OpenSSH（<code>ssh -G</code>）每个新别名实际连接的位置，包括主机、端口、用户及跳板机或代理命令。若某个别名与已保存的目标指向同一位置，Orca 会跳过它，并在选择器中标记为 <strong>In Orca</strong>。端口、用户、<code>ProxyJump</code> 或 <code>ProxyCommand</code> 不同时，仍视为独立目标。主机名不区分大小写，SSH 用户名保留大小写。未设置 <code>HostName</code> 的别名使用别名本身进行连接，只有将 <code>HostName</code> 设置为对应的 IP 地址时，才会匹配该 IP 目标。Orca 不通过 DNS 解析名称。若 <code>ssh -G</code> 不可用，则仅按别名匹配。</p>

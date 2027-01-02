@@ -83,7 +83,7 @@ orca skills get orchestration --full
 <ul>
 <li>显示<strong>有可用更新</strong>的提示和徽标。更新只处理已有该技能的位置，不会为其他智能体新增技能。</li>
 <li>打开 <strong>Update skills</strong>（更新技能），列出所有位置和对应操作，包括 <strong>No change</strong>（无变化）、<strong>Update</strong>（更新）、<strong>Link</strong>（创建链接）或 <strong>Update skipped</strong>（跳过更新）及跳过原因。保留的副本可以选择 <strong>Replace</strong>（替换），默认关闭。替换时先将该副本移到 <code>~/.agents/.orca-skill-backups/</code>，再将 Orca 的副本放到原位置。</li>
-<li>严格执行你检查过的计划。如果打开对话框后文件夹发生变化，该技能会提示<strong>自检查后已更改</strong>，不会向该位置写入任何内容。</li>
+<li>严格执行你检查过的计划。如果打开对话框后文件夹发生变化，该技能会显示 <strong>Needs attention</strong>（需要留意），不会向该位置写入任何内容。</li>
 <li>逐一显示技能更新结果，例如先显示 <strong>Updated</strong>（已更新），接着显示 <strong>Update skipped: This copy differs from Orca's</strong>（已跳过更新，此副本与 Orca 的副本不同）。运行时在状态栏显示进度。</li>
 </ul>
 <p>以上功能适用于本机安装的技能。应用暂不检查 WSL 项目、SSH 主机和配对 Orca 服务器，请在这些环境中运行 <code>orca skills update</code>。</p>
